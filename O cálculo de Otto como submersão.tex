@@ -39,6 +39,7 @@
 \newcommand{\tR}{\widetilde R}
 \newcommand{\divg}{\operatorname{div}}
 \newcommand{\Sec}{\mathrm{Sec}}
+\newcommand{\Gram}{\operatorname{Gram}}
 
 \title{O cálculo de Otto como submersão riemanniana\\[3pt] \large Notas de estudo: de onde vêm a conexão de Lott, o tensor $T$ e o termo $3\|T\|^2$}
 \date{}
@@ -49,7 +50,9 @@
 
 \section*{Prefácio}
 
-Estas notas explicam como a estrutura riemanniana de Otto em $\Pinf$ aparece como a base de uma submersão riemanniana cujo espaço total é o grupo de difeomorfismos de $M$ com uma métrica $L^2$. O objetivo é que cada fórmula usada no artigo do círculo e nas notas do caso geral (a conexão, o tensor $T_{\phi\psi}$, o numerador de curvatura com o termo $3\norm{T}^2$, as geodésicas e o papel de $b_1(M)$) apareça como consequência direta da teoria de O'Neill, que é a sua. A Seção 1 revisa essa teoria. As Seções 2 e 3 constroem o espaço total e a submersão. A Seção 4 deduz as fórmulas. A Seção 5 olha os casos da reta, do círculo e do toro. A Seção 6 separa o que é formal do que é rigoroso e faz a ponte com o artigo de Sturm.
+Estas notas respondem a uma pergunta: de onde vêm as fórmulas do cálculo de Otto? A conexão de Lott, o tensor $T_{\phi\psi}$, o termo $3\norm{T}^2$ no numerador da curvatura e a equação das geodésicas aparecem, nos seus artigos, como resultados de contas. A tese destas notas é que todas elas são uma única coisa vista de vários ângulos: a geometria de uma submersão riemanniana. O espaço de medidas $\Pinf$, com a métrica de Otto, é a base de uma submersão cujo espaço total é o grupo de difeomorfismos de $M$, com uma métrica $L^2$ de geometria muito simples. Cada fórmula de Otto é a fórmula correspondente da teoria de O'Neill, que é a teoria das submersões riemannianas e é parte da sua formação.
+
+O caminho é o seguinte. A Seção 1 revisa o que se usa da teoria de O'Neill e explica cada enunciado. A Seção 2 constrói o espaço total e mostra que a sua geometria é ``a de $M$ ponto a ponto''. A Seção 3 constrói a submersão e identifica os espaços vertical e horizontal. A Seção 4 deduz, uma a uma, as fórmulas de Otto e Lott. A Seção 5 olha os casos da reta, do círculo e do toro e mostra onde a topologia de $M$ entra. A Seção 6 separa o que é formal do que é rigoroso e faz a ponte com o artigo de Sturm.
 
 \textbf{Aviso sobre rigor.} Tudo o que se passa em $\Diff(M)$ é formal: é a geometria riemanniana de dimensão finita aplicada sem justificativa a uma variedade de Fréchet com uma métrica fraca. As fórmulas obtidas em $\Pinf$ estão provadas rigorosamente por outros caminhos (Seção 6). A submersão é o mapa que explica por que elas têm a forma que têm.
 
@@ -57,13 +60,19 @@ Estas notas explicam como a estrutura riemanniana de Otto em $\Pinf$ aparece com
 
 \section{Revisão: submersões riemannianas}
 
+Esta seção reúne os quatro fatos da teoria de O'Neill que serão usados: como a conexão da base se obtém da do espaço total, o que é o tensor $A$, a fórmula da curvatura e o comportamento das geodésicas horizontais. A ideia geral é que, numa submersão riemanniana, a base é ``o espaço total visto só nas direções transversais às fibras''. Quase tudo na base se calcula subindo ao espaço total, fazendo a conta lá e projetando de volta.
+
 \begin{definition}
 Sejam $(E,\tilde g)$ e $(B,g)$ variedades riemannianas. Uma submersão $\pi\colon E\to B$ é uma \emph{submersão riemanniana} se, para todo $p\in E$, a restrição $d\pi_p\colon\cH_p\to T_{\pi(p)}B$ é uma isometria, em que $\cV_p:=\ker d\pi_p$ é o \emph{espaço vertical} e $\cH_p:=\cV_p^\perp$ é o \emph{espaço horizontal}. Escrevemos $\mathsf V$ e $\mathsf H$ para as projeções ortogonais sobre $\cV$ e $\cH$.
 \end{definition}
 
+As direções verticais são as que $\pi$ não enxerga: mover-se nelas é andar ao longo da fibra, sem sair do lugar na base. As horizontais são as que $\pi$ enxerga sem distorção. Para comparar campos em cima e embaixo, é preciso uma forma canônica de levantar campos da base.
+
 \begin{definition}
 Um campo $\tX$ em $E$ é \emph{básico} se é horizontal e $\pi$-relacionado a um campo $X$ em $B$, isto é, $d\pi(\tX)=X\circ\pi$. Todo campo $X$ em $B$ tem um único levantamento básico, o \emph{levantamento horizontal}.
 \end{definition}
+
+A geometria de uma submersão se mede por dois tensores. Um diz como as fibras se curvam dentro do espaço total. O outro diz quanto a distribuição horizontal deixa de ser integrável, isto é, quanto ``torce''.
 
 \begin{definition}[tensores de O'Neill]
 Para campos $U,W$ em $E$,
@@ -71,7 +80,7 @@ $$A_UW:=\mathsf H\,\tnabla_{\mathsf HU}(\mathsf VW)+\mathsf V\,\tnabla_{\mathsf 
 O tensor $T$ é a segunda forma fundamental das fibras, e $A$ mede a não integrabilidade da distribuição horizontal.
 \end{definition}
 
-Para não haver confusão com o $T_{\phi\psi}$ do seu artigo, escreveremos $T^{\mathrm{ON}}$ para o tensor $T$ de O'Neill a partir daqui. Ele não aparece na curvatura da base e não terá papel abaixo.
+Para não haver confusão com o $T_{\phi\psi}$ do seu artigo, escreveremos $T^{\mathrm{ON}}$ para o tensor $T$ de O'Neill a partir daqui. Ele não aparece na curvatura da base e não terá papel abaixo. O protagonista é $A$. A proposição seguinte reúne o que precisamos dele e da submersão.
 
 \begin{proposition}[O'Neill]\label{prop:oneill}
 Sejam $\tX,\tY$ campos horizontais.
@@ -84,15 +93,25 @@ $$g\big(R^B(X,Y)Y,X\big)=\tilde g\big(\tR(\tX,\tY)\tY,\tX\big)+3\,\big|A_{\tX}\t
 \end{enumerate}
 \end{proposition}
 
-A fórmula (iii) está escrita para o numerador, e por isso vale para quaisquer $\tX,\tY$ horizontais, não só ortonormais. A curvatura seccional se obtém dividindo pelo determinante de Gram, que é o mesmo em cima e embaixo porque $d\pi$ é isometria no horizontal. Referência: Besse, \emph{Einstein Manifolds}, Capítulo 9.
+Cada item merece uma leitura.
+
+O item (i) diz que $A$ tem duas expressões. A primeira, $\mathsf V\tnabla_{\tX}\tY$, mede quanto a derivada de um campo horizontal escapa para a vertical. A segunda, $\tfrac12\mathsf V[\tX,\tY]$, mede a componente vertical do colchete, isto é, a obstrução de Frobenius para que $\cH$ seja integrável. As duas coincidem porque a parte simétrica de $\tnabla_{\tX}\tY$ é horizontal. Essa igualdade vai reaparecer na Seção 4 como o seu Fato A.
+
+O item (ii) é a receita para a conexão da base: derive no espaço total e projete no horizontal.
+
+O item (iii) é a fórmula de O'Neill escrita para o \emph{numerador} da curvatura seccional, não para a própria curvatura. A forma usual, $K_B(X,Y)=K_E(\tX,\tY)+3|A_{\tX}\tY|^2$, vale para $X,Y$ ortonormais. A forma do numerador vale para quaisquer $\tX,\tY$ horizontais, pelo seguinte motivo. Os três termos de (iii) dependem de $X,Y$ só através do bivetor $X\wedge Y$, e de forma quadrática. Para os dois termos de curvatura, isso é o fato de que $\langle R(X,Y)Y,X\rangle=\langle\mathcal R(X\wedge Y),X\wedge Y\rangle$, com $\mathcal R$ o operador de curvatura em $\Lambda^2$. Para o termo de O'Neill, é o item (i): $A_{\tX}\tY$ é bilinear e alternado nos horizontais, logo é uma aplicação linear de $\tX\wedge\tY$, e $|A_{\tX}\tY|^2$ é quadrática em $\tX\wedge\tY$. Se $X,Y$ é uma base qualquer de um plano e $e_1,e_2$ uma base ortonormal dele, então $X\wedge Y=c\,e_1\wedge e_2$ com $c^2=|X|^2|Y|^2-\langle X,Y\rangle^2=\Gram(X,Y)$, e os três termos ficam multiplicados pelo mesmo $c^2$. Por exemplo, com $X=2e_1$ e $Y=e_1+e_2$, tem-se $X\wedge Y=2\,e_1\wedge e_2$, os três termos ficam multiplicados por $4$, e de fato $\Gram=4\cdot2-2^2=4$. Assim a identidade para o par ortonormal implica a identidade para qualquer base do plano. Para voltar à curvatura seccional, divide-se pelo determinante de Gram. Como $d\pi$ é uma isometria no horizontal, $\Gram_B(X,Y)=\Gram_E(\tX,\tY)$, e obtém-se $K_B(X,Y)=K_E(\tX,\tY)+3|A_{\tX}\tY|^2/\Gram(X,Y)$. A vantagem da forma do numerador é que, no cálculo de Otto, os vetores naturais são $V_f$ e $V_g$, que quase nunca são ortonormais, e ortonormalizá-los exigiria combinações que dependem da medida.
+
+O item (iv) diz que as geodésicas da base são as projeções das geodésicas horizontais. A referência para tudo isso é Besse, \emph{Einstein Manifolds}, Capítulo 9.
 
 \begin{example}[Hopf]
-Na fibração de Hopf $S^3\to S^2(\tfrac12)$, o espaço total tem curvatura $1$ e, para $\tX,\tY$ horizontais ortonormais, $|A_{\tX}\tY|=1$. A base tem curvatura $1+3=4$, que é a da esfera de raio $\tfrac12$. Guarde este exemplo: abaixo, o círculo terá exatamente essa estrutura, com espaço total plano.
+Na fibração de Hopf $S^3\to S^2(\tfrac12)$, o espaço total tem curvatura $1$ e, para $\tX,\tY$ horizontais ortonormais, $|A_{\tX}\tY|=1$. A base tem curvatura $1+3=4$, que é a da esfera de raio $\tfrac12$.
 \end{example}
+
+O exemplo de Hopf mostra o fenômeno central: a base pode ser mais curvada que o espaço total, e o excesso é todo devido à torção da distribuição horizontal. Guarde este exemplo. Na Seção 5, o espaço de medidas do círculo terá exatamente essa estrutura, com o espaço total trocado por um espaço plano. Com os quatro fatos da Proposição~\ref{prop:oneill} em mãos, o resto das notas consiste em construir a submersão certa e aplicá-los.
 
 \section{O espaço total: difeomorfismos com a métrica $L^2$}
 
-Fixe $\mu_0\in\Pinf$.
+Queremos um espaço total de geometria simples, que se projete sobre $\Pinf$. A ideia é olhar não para as medidas, mas para as maneiras de produzi-las: cada difeomorfismo $\varphi$ de $M$ empurra uma medida de referência numa medida $\varphi_*\mu_0$. Os difeomorfismos são ``as posições das partículas'', e a medida é ``a densidade dessas partículas''. Muitas configurações de partículas produzem a mesma densidade, e é daí que virão as fibras. Fixe $\mu_0\in\Pinf$.
 
 \begin{definition}
 $\Diff(M)$ é o grupo dos difeomorfismos suaves de $M$. O espaço tangente em $\varphi$ é
@@ -101,11 +120,13 @@ A \emph{métrica $L^2(\mu_0)$} é
 $$\langle U,W\rangle_\varphi:=\int_M\big\langle U(x),W(x)\big\rangle_{\varphi(x)}\,d\mu_0(x).$$
 \end{definition}
 
-Para $U=X\circ\varphi$ e $W=Y\circ\varphi$, a mudança de variáveis dá
+Um vetor tangente em $\varphi$ atribui a cada partícula $x$ uma velocidade no ponto onde ela está, $\varphi(x)$. A métrica é a energia cinética total dessas velocidades, com cada partícula pesando o que $\mu_0$ lhe atribui. Para $U=X\circ\varphi$ e $W=Y\circ\varphi$, a mudança de variáveis dá
 \begin{equation}\label{eq:metrica-push}
 \langle X\circ\varphi,Y\circ\varphi\rangle_\varphi=\int_M\langle X,Y\rangle\,d(\varphi_*\mu_0).
 \end{equation}
-Essa identidade é a chave de tudo: a métrica em $\varphi$ só depende de $\varphi$ através da medida $\varphi_*\mu_0$.
+Essa identidade é a chave de tudo: a métrica em $\varphi$ só depende de $\varphi$ através da medida $\varphi_*\mu_0$. É o primeiro sinal de que a geometria do espaço total desce para o espaço de medidas.
+
+A próxima pergunta é quais difeomorfismos produzem a mesma medida. A resposta é um grupo agindo por isometrias, e as fibras da submersão serão as suas órbitas.
 
 \begin{definition}
 $\Diff_{\mu_0}(M):=\{\eta\in\Diff(M):\eta_*\mu_0=\mu_0\}$, o subgrupo dos difeomorfismos que preservam $\mu_0$. Ele age em $\Diff(M)$ pela direita, $\varphi\mapsto\varphi\circ\eta$.
@@ -119,9 +140,15 @@ A ação à direita de $\Diff_{\mu_0}(M)$ é isométrica para a métrica $L^2(\m
 A diferencial de $\varphi\mapsto\varphi\circ\eta$ leva $X\circ\varphi$ em $X\circ\varphi\circ\eta$. Por \eqref{eq:metrica-push}, a norma em $\varphi\circ\eta$ é $\int|X|^2\,d(\varphi\circ\eta)_*\mu_0=\int|X|^2\,d\varphi_*(\eta_*\mu_0)=\int|X|^2\,d\varphi_*\mu_0$.
 \end{proof}
 
+Compor à direita com $\eta$ é ``reetiquetar as partículas'' sem mudar onde a massa está. A proposição diz que essa reetiquetagem não muda a energia cinética, o que é razoável. Como a ação é isométrica, o quociente $\Diff(M)/\Diff_{\mu_0}(M)$ herda uma métrica. É a mesma situação dos quocientes por ações isométricas da sua tese, só que em dimensão infinita.
+
+Para usar a Proposição~\ref{prop:oneill}, precisamos de campos em $\Diff(M)$ que sejam fáceis de derivar e de comparar com campos na base. Os candidatos naturais vêm dos campos de $M$.
+
 \begin{definition}
 Para $X\in\Vect(M)$, o \emph{campo invariante à direita} associado é o campo $\tX$ em $\Diff(M)$ dado por $\tX(\varphi):=X\circ\varphi$. Seu fluxo é $\varphi\mapsto\mathrm{Fl}^X_t\circ\varphi$.
 \end{definition}
+
+O campo $\tX$ diz a cada partícula: ``mova-se com a velocidade que $X$ prescreve no ponto onde você está''. O lema seguinte é o que permitirá calcular o tensor $A$ pela fórmula do colchete.
 
 \begin{lemma}\label{lem:colchete}
 $[\tX,\tY]=\widetilde{[X,Y]}$.
@@ -132,6 +159,8 @@ Faça a conta num caso em que tudo é um espaço vetorial, $M=\R^n$ (ou num aber
 $$[\tX,\tY](\varphi)=(DY\circ\varphi)(X\circ\varphi)-(DX\circ\varphi)(Y\circ\varphi)=(DY\,X-DX\,Y)\circ\varphi=[X,Y]\circ\varphi .$$
 O caso geral é o mesmo cálculo em cartas, ou o fato de que $X\mapsto\tX$ é a ação infinitesimal da ação à esquerda de $\Diff(M)$ sobre si mesmo, lida com a convenção acima.
 \end{proof}
+
+Resta descrever a geometria do espaço total. O resultado é o que se espera de uma ``integral de cópias de $M$'': tudo se faz partícula por partícula.
 
 \begin{proposition}[geometria do espaço total]\label{prop:total}
 Para a métrica $L^2(\mu_0)$:
@@ -149,16 +178,20 @@ A métrica é uma ``soma'' (integral) de cópias da métrica de $M$, uma para ca
 \end{proof}
 
 \begin{remark}
-Note o contraste com a métrica de Arnold. Na hidrodinâmica, $\Diff_{\mu_0}(M)$ recebe a métrica $L^2$ \emph{restrita} e é curvado, porque é uma subvariedade com segunda forma fundamental. Aqui o objeto relevante é o $\Diff(M)$ inteiro, que tem a geometria ``trivial'' acima, e o grupo $\Diff_{\mu_0}(M)$ aparece como a fibra. A curvatura interessante de $\Pinf$ vem do quociente, não do espaço total.
+Note o contraste com a métrica de Arnold. Na hidrodinâmica, $\Diff_{\mu_0}(M)$ recebe a métrica $L^2$ \emph{restrita} e é curvado, porque é uma subvariedade com segunda forma fundamental. Aqui o objeto relevante é o $\Diff(M)$ inteiro, que tem a geometria ``trivial'' acima, e o grupo $\Diff_{\mu_0}(M)$ aparece como a fibra.
 \end{remark}
 
+A conclusão da seção é que o espaço total não tem nenhuma geometria nova: ele é exatamente tão curvado quanto $M$, ponto a ponto. Se $M$ é plana, ele é plano. Portanto, qualquer curvatura de $\Pinf$ que não venha da curvatura de $M$ terá de vir do quociente, isto é, do tensor $A$. É isso que a próxima seção prepara.
+
 \section{A submersão de Otto}
+
+Construído o espaço total, falta a projeção e a identificação dos espaços vertical e horizontal. A projeção é a óbvia: um difeomorfismo é levado na medida que ele produz.
 
 \begin{definition}
 $\pi\colon\Diff(M)\to\Pinf$, $\pi(\varphi):=\varphi_*\mu_0$.
 \end{definition}
 
-Como $M$ é conexa, todo $\mu\in\Pinf$ é da forma $\varphi_*\mu_0$ (teorema de Moser), então $\pi$ é sobrejetora.
+Como $M$ é conexa, todo $\mu\in\Pinf$ é da forma $\varphi_*\mu_0$ (teorema de Moser), então $\pi$ é sobrejetora. A proposição seguinte calcula a diferencial de $\pi$ e, a partir dela, os dois espaços.
 
 \begin{proposition}\label{prop:dpi}
 Seja $\mu=\pi(\varphi)=\rho\,\vol$. Então:
@@ -174,7 +207,9 @@ Seja $\mu=\pi(\varphi)=\rho\,\vol$. Então:
 (i) $\pi(\mathrm{Fl}^X_t\circ\varphi)=(\mathrm{Fl}^X_t)_*\mu$, e derivar $\int f\circ\mathrm{Fl}^X_t\,d\mu$ em $t=0$ dá $\int Xf\,d\mu$. Isso é a equação de continuidade. (ii) $\psi_*\mu_0=\varphi_*\mu_0$ se e somente se $(\varphi^{-1}\circ\psi)_*\mu_0=\mu_0$. (iii) Por (i), $d\pi_\varphi(Z\circ\varphi)=0$ se e somente se $\int\langle\nabla f,Z\rangle\,d\mu=0$ para toda $f$, isto é, $\divg(\rho Z)=0$. (iv) Por \eqref{eq:metrica-push}, o produto interno em $T_\varphi\Diff$ é o de $L^2(\mu)$ nos campos $Z$. O complemento ortogonal de $\{Z:\divg(\rho Z)=0\}$, que é o complemento ortogonal dos gradientes, é o fecho dos gradientes.
 \end{proof}
 
-A decomposição $L^2(\mu;TM)=\overline{\{\nabla f\}}\oplus\{Z:\divg(\rho Z)=0\}$ usada em (iv) é a \emph{decomposição de Helmholtz--Hodge ponderada}. A projeção sobre o primeiro fator é o seu $\Pi_\mu$, e $\Pi_\mu Z=\nabla G_\mu d^*_\mu Z^\flat$.
+A proposição tem uma leitura física direta. O item (i) é a equação de continuidade: mover as partículas com velocidade $X$ muda a densidade por $-\divg(\mu X)$. Os vetores verticais (item (iii)) são os movimentos que fazem a massa circular sem alterar a densidade, como um redemoinho num fluido incompressível. Os horizontais (item (iv)) são os gradientes, os movimentos ``sem desperdício'', que não têm nenhuma componente de redemoinho. A decomposição $L^2(\mu;TM)=\overline{\{\nabla f\}}\oplus\{Z:\divg(\rho Z)=0\}$ usada em (iv) é a \emph{decomposição de Helmholtz--Hodge ponderada}. A projeção sobre o primeiro fator é o seu $\Pi_\mu$, e $\Pi_\mu Z=\nabla G_\mu d^*_\mu Z^\flat$.
+
+Com o horizontal identificado, a métrica na base fica determinada: ela tem de ser a métrica que torna $d\pi$ isométrica nos gradientes. Essa é a métrica de Otto.
 
 \begin{definition}[métrica de Otto]
 Para $f\in C^\infty(M)$ e $\mu\in\Pinf$, $V_f(\mu):=-\divg(\mu\nabla f)\in T_\mu\Pinf$, e
@@ -189,13 +224,17 @@ Com a métrica $L^2(\mu_0)$ em $\Diff(M)$ e a métrica de Otto em $\Pinf$, $\pi$
 Pela Proposição~\ref{prop:dpi}, $\widetilde{\nabla f}(\varphi)=\nabla f\circ\varphi$ é horizontal em todo $\varphi$ e $d\pi_\varphi(\nabla f\circ\varphi)=-\divg(\mu\nabla f)=V_f(\mu)$. Logo $\widetilde{\nabla f}$ é básico e se projeta em $V_f$. Por \eqref{eq:metrica-push}, $\langle\widetilde{\nabla f},\widetilde{\nabla g}\rangle_\varphi=\int\langle\nabla f,\nabla g\rangle\,d\mu=\langle V_f,V_g\rangle_\mu$. Como os $\nabla f\circ\varphi$ são densos em $\cH_\varphi$, $d\pi_\varphi|_{\cH_\varphi}$ é uma isometria.
 \end{proof}
 
-Leia o teorema assim: a métrica de Otto é a \emph{única} métrica em $\Pinf$ que torna $\pi$ uma submersão riemanniana, e é por isso que ela é a métrica natural. Equivalentemente, $\Pinf=\Diff(M)/\Diff_{\mu_0}(M)$ com a métrica quociente de uma ação isométrica, que é exatamente o tipo de objeto da sua tese.
+O teorema tem duas leituras. A primeira é que a métrica de Otto não é uma escolha: ela é a \emph{única} métrica em $\Pinf$ que torna $\pi$ uma submersão riemanniana, e por isso é a natural. A segunda é que $\Pinf=\Diff(M)/\Diff_{\mu_0}(M)$ com a métrica quociente de uma ação isométrica. Do ponto de vista técnico, o fato mais útil é a segunda frase do enunciado: os levantamentos horizontais dos campos $V_f$ são os campos invariantes $\widetilde{\nabla f}$, cujas derivadas e colchetes a Seção 2 já sabe calcular. Agora é só aplicar a Proposição~\ref{prop:oneill}.
 
 \section{As consequências, uma a uma}
+
+Esta seção aplica os quatro itens da Proposição~\ref{prop:oneill} à submersão de Otto e obtém, nessa ordem, a conexão, o tensor $T$, a curvatura e as geodésicas. Em cada caso a conta tem o mesmo formato: levantar $V_f$ e $V_g$ para $\widetilde{\nabla f}$ e $\widetilde{\nabla g}$, calcular no espaço total pela Proposição~\ref{prop:total} e projetar pela Proposição~\ref{prop:dpi}.
 
 Fixe $\varphi$ com $\pi(\varphi)=\mu$. Como os campos $\widetilde{\nabla f}$ são invariantes à direita, basta calcular em $\varphi=\mathrm{id}$ trocando $\mu_0$ por $\mu$. Escrevemos tudo em $\mu$.
 
 \subsection{A conexão de Lott}
+
+O item (ii) da Proposição~\ref{prop:oneill} diz que a conexão da base é a do espaço total projetada no horizontal. No espaço total a conexão é pontual, e a projeção horizontal é $\Pi_\mu$.
 
 \begin{proposition}\label{prop:conexao}
 $\nabla^{\mathrm{Otto}}_{V_f}V_g=V_h$, com $\nabla h=\Pi_\mu\big(\nabla^2g(\nabla f)\big)$, isto é, $h=G_\mu d^*_\mu\big(\nabla^2g(\nabla f)\big)^\flat$.
@@ -205,9 +244,11 @@ $\nabla^{\mathrm{Otto}}_{V_f}V_g=V_h$, com $\nabla h=\Pi_\mu\big(\nabla^2g(\nabl
 Pela Proposição~\ref{prop:oneill}(ii) e pela Proposição~\ref{prop:total}(i), $\nabla^{\mathrm{Otto}}_{V_f}V_g=d\pi\big(\mathsf H\,\widetilde{\nabla_{\nabla f}\nabla g}\big)$. Como $\nabla_{\nabla f}\nabla g=\nabla^2g(\nabla f)$, a Proposição~\ref{prop:dpi}(iv) dá $\mathsf H=\Pi_\mu$, e $d\pi$ leva $\nabla h\circ\varphi$ em $V_h$.
 \end{proof}
 
-Esta é a fórmula de Lott, que no seu artigo do círculo é o Lema 1.3. Ali ela sai da fórmula de Koszul. Aqui ela é ``derive no espaço total, que é trivial, e projete no horizontal''.
+Esta é a fórmula de Lott, que no seu artigo do círculo é o Lema 1.3. Ali ela sai da fórmula de Koszul, por uma conta. Aqui ela tem uma frase: derive no espaço total, que é trivial, e projete no horizontal. A parte de $\nabla^2g(\nabla f)$ que a projeção descarta não se perde: ela é o tensor $A$, que é o assunto da próxima subseção.
 
 \subsection{O tensor $A$ é o seu $T$}
+
+O item (i) da Proposição~\ref{prop:oneill} dá duas fórmulas para $A$, uma pela derivada e outra pelo colchete. Aplicadas aos levantamentos $\widetilde{\nabla f}$ e $\widetilde{\nabla g}$, elas dão as duas expressões do seu tensor $T$.
 
 \begin{proposition}\label{prop:A}
 Para $f,g\in C^\infty(M)$, em $\varphi$ com $\pi(\varphi)=\mu$,
@@ -219,9 +260,11 @@ O campo $(I-\Pi_\mu)\nabla^2g(\nabla f)$ é exatamente o seu $T_{fg}$.
 A primeira igualdade é a Proposição~\ref{prop:oneill}(i), $A=\mathsf V\tnabla$, com a Proposição~\ref{prop:total}(i) e $\mathsf V=I-\Pi_\mu$. A segunda é a Proposição~\ref{prop:oneill}(i), $A=\tfrac12\mathsf V[\cdot,\cdot]$, com o Lema~\ref{lem:colchete}. Comparar as duas expressões é o seu Fato A: $\nabla^2g(\nabla f)=\tfrac12\nabla\langle\nabla f,\nabla g\rangle+\tfrac12[\nabla f,\nabla g]$, e o primeiro termo é gradiente.
 \end{proof}
 
-Então o seu Fato A tem um significado geométrico preciso: é a igualdade das duas expressões clássicas do tensor de integrabilidade, $\mathsf V\tnabla_{\tX}\tY=\tfrac12\mathsf V[\tX,\tY]$. E $T_{fg}=0$ para todo par exatamente quando a distribuição horizontal é integrável, o que só acontece quando as fibras são triviais ou quando a geometria é muito especial.
+Então o seu Fato A tem um significado geométrico preciso: é a igualdade das duas expressões clássicas do tensor de integrabilidade, $\mathsf V\tnabla_{\tX}\tY=\tfrac12\mathsf V[\tX,\tY]$. E $T_{fg}$ mede uma coisa concreta: o colchete de dois movimentos ``sem desperdício'' (gradientes) contém uma componente de redemoinho, e essa componente é o que a distribuição horizontal tem de torção. Se ela fosse nula para todo par, a distribuição horizontal seria integrável.
 
 \subsection{A curvatura: o Fato B}
+
+Com o espaço total calculado e o tensor $A$ identificado, a fórmula da curvatura é uma substituição direta no item (iii) da Proposição~\ref{prop:oneill}.
 
 \begin{theorem}\label{thm:curvatura}
 Para $f,g\in C^\infty(M)$,
@@ -232,9 +275,11 @@ $$\big\langle R^{\mathrm{Otto}}(V_f,V_g)V_g,V_f\big\rangle_\mu=\int_M\big\langle
 Proposição~\ref{prop:oneill}(iii) com a Proposição~\ref{prop:total}(ii) para o primeiro termo e a Proposição~\ref{prop:A} para o segundo.
 \end{proof}
 
-Este é o Fato B, que você deduziu em coordenadas a partir de Lott. Lido na submersão, cada termo tem um papel: o primeiro é a curvatura do espaço total, que é a de $M$ ponto a ponto, e o segundo é o termo de O'Neill. Em particular a não negatividade de $\Pinf$ quando $M$ tem curvatura não negativa é o fato de que um quociente riemanniano não diminui a curvatura. Foi assim que Otto deu o primeiro argumento formal, segundo Lott (2008, Introdução).
+Este é o Fato B, que você deduziu em coordenadas a partir de Lott. Lido na submersão, cada termo tem um papel: o primeiro é a curvatura do espaço total, que é a de $M$ ponto a ponto, e o segundo é o termo de O'Neill. Como a forma do numerador vale para qualquer par horizontal, o teorema vale para quaisquer $f,g$, e a curvatura seccional se obtém dividindo pelo mesmo $\Gram_\mu(f,g)$ em cima e embaixo. Em particular a não negatividade de $\Pinf$ quando $M$ tem curvatura não negativa é o fato de que um quociente riemanniano não diminui a curvatura. Foi assim que Otto deu o primeiro argumento formal, segundo Lott (2008, Introdução).
 
 \subsection{Geodésicas}
+
+O último item da Proposição~\ref{prop:oneill} diz que as geodésicas da base são projeções de geodésicas horizontais. No espaço total as geodésicas são pontuais, e isso dá as interpolações de McCann.
 
 \begin{proposition}\label{prop:geodesicas}
 Seja $f\in C^\infty(M)$ e $\varphi_t(x):=\exp_x\big(t\nabla f(x)\big)$, para $t$ pequeno o suficiente para que $\varphi_t$ seja difeomorfismo. Então $\varphi_t$ é uma geodésica horizontal de $\Diff(M)$ e $\mu_t:=(\varphi_t)_*\mu_0$ é uma geodésica de $\Pinf$, a interpolação por deslocamento de McCann. A velocidade é $\dot\varphi_t=\nabla f_t\circ\varphi_t$, em que $f_t$ resolve a equação de Hamilton--Jacobi
@@ -245,11 +290,28 @@ $$\partial_tf_t+\tfrac12|\nabla f_t|^2=0,\qquad f_0=f .$$
 Pela Proposição~\ref{prop:total}(iii), $\varphi_t$ é geodésica porque cada $t\mapsto\exp_x(t\nabla f(x))$ é geodésica de $M$. Ela é horizontal em $t=0$, logo em todo $t$ pela Proposição~\ref{prop:oneill}(iv). O fato de a velocidade ser o gradiente da solução de Hamilton--Jacobi é o método das características: as características dessa equação são exatamente as geodésicas com velocidade inicial $\nabla f$.
 \end{proof}
 
-Com $\psi_t:=f_t$, a equação de Hamilton--Jacobi é a equação geodésica de Lott $2\dot\psi_t+|\nabla\psi_t|^2=\mathrm{const}$, que no seu artigo é recuperada na Seção 2, logo depois da Proposição 2.2. Aqui ela aparece sem conta nenhuma.
+Com $\psi_t:=f_t$, a equação de Hamilton--Jacobi é a equação geodésica de Lott $2\dot\psi_t+|\nabla\psi_t|^2=\mathrm{const}$, que no seu artigo é recuperada na Seção 2, logo depois da Proposição 2.2. Aqui ela aparece sem conta nenhuma: cada partícula anda em linha reta (geodésica de $M$), e a condição de que o movimento continue ``sem redemoinho'' é a equação de Hamilton--Jacobi.
+
+Para fechar a seção, eis o dicionário completo que ela estabelece.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{ll}
+\textbf{teoria de O'Neill} & \textbf{cálculo de Otto}\\
+\hline
+levantamento horizontal de $V_f$ & $\widetilde{\nabla f}$, isto é, $\nabla f$ aplicado partícula a partícula\\
+projeção horizontal $\mathsf H$ & $\Pi_\mu$, projeção sobre os gradientes\\
+$\mathsf H\tnabla_{\tX}\tY$ & conexão de Lott, $\Pi_\mu\nabla^2g(\nabla f)$\\
+tensor $A$ & $T_{fg}=(I-\Pi_\mu)\nabla^2g(\nabla f)$\\
+$\mathsf V\tnabla=\tfrac12\mathsf V[\cdot,\cdot]$ & o seu Fato A\\
+numerador de O'Neill & o seu Fato B\\
+geodésicas horizontais & interpolação de McCann e Hamilton--Jacobi\\
+\end{tabular}
+\end{center}
 
 \section{Reta, círculo, toro e o papel de $b_1$}
 
-Toda a curvatura extra de $\Pinf$, além da que vem de $M$, mora no espaço vertical. Por isso vale olhar o espaço vertical caso a caso.
+A Seção 4 mostrou que toda a curvatura de $\Pinf$ que não vem de $M$ é o termo $3\norm{T}^2$, e que $T$ vive no espaço vertical. Então, para saber quando $\Pinf$ tem curvatura extra, basta saber quão grande é o espaço vertical. É isso que esta seção faz, primeiro em geral e depois nos três exemplos que importam para os seus artigos.
 
 \begin{proposition}[estrutura do vertical]\label{prop:vertical}
 $\{Z:\divg(\rho Z)=0\}$, identificado a $1$-formas, é $(\Img d)^\perp$ em $L^2(\mu)$, e se decompõe ortogonalmente em
@@ -257,21 +319,31 @@ $$(\Img d)^\perp=\cH^1_\mu\oplus\big(\text{parte coexata}\big),$$
 com $\dim\cH^1_\mu=b_1(M)$ pelo Lema de Hodge ponderado das suas notas. A parte coexata é nula se $\dim M=1$ e tem dimensão infinita se $\dim M\geq2$.
 \end{proposition}
 
+O vertical tem, portanto, duas peças de naturezas muito diferentes. A parte harmônica tem dimensão finita e é determinada pela topologia de $M$. A parte coexata só existe em dimensão pelo menos dois e é ``local''. Os três exemplos mostram as combinações possíveis.
+
 \begin{example}[a reta]
-Em $M=\R$, para $\mu=\rho\,dx$ com $\rho>0$, $(\rho Z)'=0$ força $\rho Z=c$ constante. Mas então $\int Z^2\,d\mu=c^2\int\rho^{-1}dx$, e $\int\rho^{-1}dx=\infty$ porque $\rho$ é integrável em $\R$, logo $Z\in L^2(\mu)$ obriga $c=0$. O vertical é trivial. Globalmente, um difeomorfismo crescente que preserva $\mu_0$ preserva a função de distribuição, logo é a identidade. Então $\pi$ é localmente uma isometria de um espaço plano, e $P(\R)$ é plano. Este é o argumento ``por que $P(\R)$ é plano'' na linguagem da submersão.
+Em $M=\R$, para $\mu=\rho\,dx$ com $\rho>0$, $(\rho Z)'=0$ força $\rho Z=c$ constante. Mas então $\int Z^2\,d\mu=c^2\int\rho^{-1}dx$, e $\int\rho^{-1}dx=\infty$ porque $\rho$ é integrável em $\R$, logo $Z\in L^2(\mu)$ obriga $c=0$. O vertical é trivial. Globalmente, um difeomorfismo crescente que preserva $\mu_0$ preserva a função de distribuição, logo é a identidade. Então $\pi$ é localmente uma isometria de um espaço plano, e $P(\R)$ é plano.
 \end{example}
+
+Na reta não há nem topologia nem dimensão para haver vertical, e por isso não há curvatura. No círculo, a dimensão continua um, mas a topologia muda.
 
 \begin{example}[o círculo]
 Em $M=S^1$, $(\rho Z)'=0$ dá $\rho Z=c$ constante, e agora $c$ pode ser não nulo: o vertical é a reta gerada por $\rho^{-1}\partial_\theta$. É o seu Lema 3.6. A fibra sobre a medida uniforme é o grupo das rotações. Portanto
 $$P^\infty(S^1)=\Diff^+(S^1)\big/\,S^1,$$
-o quociente de um espaço \emph{plano} (Proposição~\ref{prop:total}(iv)) por uma ação isométrica de um \emph{círculo}. É exatamente a estrutura da fibração de Hopf com o espaço total trocado por um espaço plano, e toda a curvatura é o termo de O'Neill $3|A|^2$. A rotação deixada livre pelo acoplamento monótono, que aparece na sua verificação métrica (Lema 3.13 do artigo), é a órbita dessa ação de $S^1$. Visto assim, o título do seu artigo é quase um teorema de O'Neill.
+o quociente de um espaço \emph{plano} (Proposição~\ref{prop:total}(iv)) por uma ação isométrica de um \emph{círculo}. É exatamente a estrutura da fibração de Hopf com o espaço total trocado por um espaço plano, e toda a curvatura é o termo de O'Neill $3|A|^2$. A rotação deixada livre pelo acoplamento monótono, que aparece na sua verificação métrica (Lema 3.13 do artigo), é a órbita dessa ação de $S^1$.
 \end{example}
+
+Visto assim, o título do seu artigo do círculo é quase um teorema de O'Neill: o espaço é não plano porque é o quociente de um espaço plano por um círculo que torce a distribuição horizontal. Em dimensão maior, as duas peças do vertical aparecem juntas.
 
 \begin{example}[o toro e o caso geral]
 Em $\T^n$, na medida uniforme, o vertical contém as translações (campos constantes, que formam $\cH^1$, de dimensão $n=b_1$) e os campos de divergência nula não constantes (a parte coexata). As duas fontes de curvatura das suas notas, a parte harmônica e a parte coexata de $T$, são as componentes do tensor $A$ nesses dois pedaços do vertical. A parte harmônica tem posto finito porque $\cH^1_\mu$ tem dimensão finita. Em grupos semissimples, $b_1=0$ e só sobra a parte coexata.
 \end{example}
 
+A conclusão é que a decomposição do seu artigo dos grupos em parte harmônica e parte coexata não é uma decomposição técnica: ela é a decomposição do espaço vertical da submersão de Otto em sua parte topológica e sua parte local.
+
 \section{O que é formal, o que é rigoroso, e a ponte com Sturm}
+
+Tudo o que foi feito até aqui é um argumento formal, e é importante saber exatamente onde está a falta de rigor e quem a supriu. Também vale ver como o mesmo quadro aparece no artigo de Sturm, que é a próxima leitura.
 
 \textbf{O que é formal.} $\Diff(M)$ é uma variedade de Fréchet, e a métrica $L^2(\mu_0)$ é \emph{fraca}: a topologia que ela induz no espaço tangente é mais grossa que a de Fréchet. Para métricas fracas, nem a existência da conexão de Levi-Civita é automática, e a teoria de O'Neill não se aplica sem mais trabalho. Ebin e Marsden (Annals, 1970) tornaram rigorosa a geometria de $\Diff_\mu$ trabalhando com difeomorfismos de classe $H^s$, mas isso não cobre automaticamente a submersão inteira.
 
@@ -282,12 +354,18 @@ Em $\T^n$, na medida uniforme, o vertical contém as translações (campos const
 \item Sturm (2026) define a curvatura seccional só com a distância $W_2$ e a decompõe em \emph{parte levantada} e \emph{parte torcida}.
 \end{itemize}
 
-\textbf{A ponte com Sturm.} A decomposição de Sturm (Teorema 3.11 do arXiv:2606.14318, \texttt{sec-sec} no fonte) é a fórmula de O'Neill escrita metricamente:
+\textbf{A ponte com Sturm.} A decomposição de Sturm (Teorema 3.11 do arXiv:2606.14318) é a fórmula de O'Neill escrita metricamente:
 \begin{itemize}
 \item a \emph{parte levantada} $\Sec^\uparrow_\mu$ é o termo do espaço total, $\int\langle R(\nabla f,\nabla g)\nabla g,\nabla f\rangle\,d\mu$ dividido por $\Lambda$, escrito para medidas tangentes gerais;
 \item a \emph{parte torcida} $\Sec^\nabla_\mu$ é o termo de O'Neill $3|A|^2/\Lambda$. No caso de densidades suaves em $\R^n$, o Teorema 3.24 dele diz $\Sec_\mu=\tfrac3\Lambda\,\delta^2(\nabla^2\psi\nabla\varphi)$, com $\delta$ a distância em $L^2(\mu)$ aos gradientes, isto é, $\tfrac3\Lambda\norm{(I-\Pi_\mu)\nabla^2\psi\nabla\varphi}^2_\mu=\tfrac3\Lambda\norm{T_{\varphi\psi}}^2_\mu$. Em $\R^n$ a parte levantada é zero porque $\R^n$ é plano, e tudo é O'Neill.
 \end{itemize}
 A prova de Sturm do Teorema 3.24 também tem uma leitura na submersão. O mapa não ótimo $U_t=(\mathrm{Id}+t\nabla\psi)\circ(\mathrm{Id}+t\nabla\varphi)^{-1}$ é um deslocamento no espaço total, e a fatoração polar $U_t=T_t\circ S_t$, com $S_t$ preservando a medida, é a decomposição desse deslocamento em uma parte horizontal ($T_t$, o mapa ótimo) e uma parte vertical ($S_t$, ao longo da fibra). O ganho de quarta ordem no custo é o quanto se economiza ao descartar a componente vertical, e é por isso que ele é medido por $|A|^2$.
+
+A diferença de ponto de vista é que Otto e Lott partem da estrutura suave e calculam, enquanto Sturm parte só da distância e prova que, em $\R^n$, o resultado é o mesmo. O problema em aberto do toro, discutido no texto expositivo, é provar essa mesma coincidência num espaço onde a parte harmônica do vertical não é nula.
+
+\section*{Conclusão}
+
+O resultado destas notas é uma mudança de ponto de vista. As fórmulas do cálculo de Otto deixam de ser contas e passam a ser os quatro fatos de O'Neill aplicados a uma única submersão: a conexão é a do espaço total projetada, $T$ é o tensor $A$, o termo $3\norm{T}^2$ é o termo de O'Neill e as geodésicas são projeções de movimentos partícula por partícula. Como o espaço total tem a geometria de $M$ ponto a ponto, toda a curvatura nova vem do espaço vertical, e a estrutura desse espaço (uma parte topológica de dimensão $b_1$ e uma parte coexata local) explica por que o círculo não é plano e por que os seus resultados se organizam em parte harmônica e parte coexata. A próxima leitura, o texto expositivo e o artigo de Sturm, mostra como esse quadro aparece quando se parte só da distância.
 
 \section*{Exercícios}
 
