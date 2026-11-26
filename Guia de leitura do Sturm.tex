@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{portuges.ldf}{\usepackage[brazilian]{babel}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definição}[section]
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Sec}{\mathrm{Sec}}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\Wtwo}{\mathcal P_2}
+\newcommand{\Wass}{\mathcal P}
+\newcommand{\W}{W}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\lims}{\lim_{\substack{s,t\to0\\ s/t+t/s\ \text{limitado}}}}
+
+\newcommand{\antes}{\par\smallskip\textbf{\color{blue!50!black}Antes de ler.}\ }
+\newcommand{\leia}{\par\smallskip\textbf{\color{red!50!black}Leia.}\ }
+\newcommand{\depois}{\par\smallskip\textbf{\color{green!40!black}Depois de ler.}\ }
+\newcommand{\perg}{\par\smallskip\textbf{Perguntas de controle.}\ }
+
+\title{Guia de leitura de Sturm (2026)\\[3pt] \large \emph{Sectional curvature for Kantorovich--Wasserstein and Hellinger--Kantorovich geometries}, arXiv:2606.14318, Seções 2 e 3}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Prefácio}
+
+\textbf{Para que serve.} Este guia acompanha a leitura da parte do artigo de Sturm necessária para o próximo passo da sua linha: provar que a curvatura de Otto, dada pela fórmula de Lott, é a curvatura métrica de Sturm em $\Wtwo(\T^n)$, em toda densidade suave positiva e em todo plano. No seu artigo dos grupos compactos isso só está provado na medida de Haar e nos planos de caractere (Corolário 5.7), e no artigo do círculo em toda densidade, mas só em dimensão um.
+
+\textbf{O que fica dentro.} Seção 2 inteira (curvatura seccional num espaço geodésico). Seção 3 até o Teorema 3.24 (espaços tangentes, definição da curvatura em $\Wtwo(M)$, decomposição em parte levantada e parte torcida, e o cálculo em $\R^n$). Da Seção 6, só o Teorema 6.20, o Corolário 6.21 e o Exemplo 6.22, e da Seção 5 só a Observação 5.9.
+
+\textbf{O que fica fora.} Tudo sobre Hellinger--Kantorovich: Seção 4, a maior parte da Seção 5 e a maior parte da Seção 6. São umas 2800 das 3300 linhas do fonte, e é provavelmente o que tornou a primeira leitura tão árida.
+
+\textbf{Como usar.} Leia com o artigo aberto ao lado. Cada bloco tem quatro partes: \emph{Antes de ler} dá a definição formal na notação do Sturm e os pré-requisitos, \emph{Leia} aponta o trecho exato, \emph{Depois de ler} dá a ideia e a ligação com o que você já fez, e as \emph{Perguntas de controle} se respondem voltando ao original, não a este guia. Os números de enunciados são os do PDF do arXiv (v2). As notas \emph{O cálculo de Otto como submersão}, neste mesmo repositório, são o pano de fundo dos Blocos 5 e 7.
+
+\textbf{Um aviso.} Este guia foi escrito por mim, Claude, a partir do fonte do artigo. Ele pode errar em detalhes sutis. Toda afirmação daqui sobre o que o Sturm faz deve ser conferida no texto dele, e é para isso que existem as perguntas de controle.
+
+\section{Mapa e dicionário}
+
+\textbf{Dependências.} O caminho até o resultado que interessa é curto:
+$$\text{Lema 2.1}\ \to\ \text{Def.\ 2.3 e Cor.\ 2.7}\ \to\ \text{Def.\ 3.1, 3.4 e Teo.\ 3.6}\ \to\ \text{Def.\ 3.8}\ \to\ \text{Teo.\ 3.11}\ \to\ \text{Teo.\ 3.24}.$$
+O Teorema 2.4, o Desafio 2.5 e as Subseções 3.3 e 3.4 são laterais: dão contexto, mas nada depois depende deles.
+
+\textbf{Dicionário.} Muito da sensação de que nada se conecta vem só da notação. Na coluna da direita, $\mu=\rho\,\vol\in P^\infty(M)$ e os potenciais $\varphi,\psi$ são suaves.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{tabular}{p{6.3cm}p{7.6cm}}
+\toprule
+\textbf{Sturm} & \textbf{você (artigos do círculo e dos grupos)}\\
+\midrule
+$\Wass_2(M)$, escrito $\mathcal P_2(M)$ & $P_2(M)$, e $P^\infty(M)$ para densidades suaves\\
+$\mathrm T^{\sf ana}_\mu\Wass_2=\overline{\{\nabla\varphi\}}^{L^2(\mu)}$ & $T_\mu P^\infty(M)$, com $\nabla\varphi\leftrightarrow V_\varphi$\\
+medida tangente $P\in\Wass_2(TM)_\mu$ & para $\mu$ suave, $P=\delta_{\nabla\varphi(x)}\,d\mu(x)$ (Teorema 3.6)\\
+$|P|_\mu$, $\langle P,Q\rangle_\mu$ & $\norm{V_\varphi}_\mu$, $\langle V_\varphi,V_\psi\rangle_\mu$\\
+$\W_\mu(sP,tQ)$ & $\norm{s\nabla\varphi-t\nabla\psi}_{L^2(\mu)}$\\
+$\Lambda=\Lambda_\mu(P,Q)$ & $\Gram_\mu(\varphi,\psi)$\\
+$\exp_\mu(V)=\exp(V)_*\mu$ & a interpolação $(E_t)_*\mu$, $E_t(x)=\exp_x(t\nabla\varphi(x))$\\
+$\Sec^\uparrow_\mu$ (parte levantada) & parte da base, $\int\langle R(\nabla\varphi,\nabla\psi)\nabla\psi,\nabla\varphi\rangle\,d\mu/\Gram$\\
+$\Sec^\nabla_\mu$ (parte torcida) & parte de O'Neill, $3\norm{T_{\varphi\psi}}^2_\mu/\Gram$\\
+$\delta^2(F)$, distância em $L^2(\mu)$ aos gradientes & $\norm{(I-\Pi_\mu)F}^2_\mu$\\
+$\divg_\rho$, $\Delta_\rho$ & $\divg_\mu$, $\Delta_\mu$\\
+$\eta=\Delta_\rho^{-1}\divg_\rho F$ & $\nabla\eta=\Pi_\mu F$, isto é, $\eta=G_\mu d^*_\mu F^\flat$ a menos do sinal de convenção\\
+$e_k=e^{i\,k\cdot x}$ e o plano de $e_k,e_{-k}$ & os seus $c_k,s_k$ e o plano de Fourier $(V_{c_k},V_{s_k})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Bloco 1: a expansão da distância numa variedade riemanniana}
+
+\antes Numa variedade riemanniana, para $v,w\in T_zM$ linearmente independentes,
+$$d^2\big(\exp_z(sv),\exp_z(tw)\big)=|sv-tw|^2-\tfrac13\,s^2t^2\,K_z(v,w)\big(|v|^2|w|^2-\langle v,w\rangle^2\big)+O(s^3t^3)$$
+quando $s,t\to0$ com $s/t+t/s$ limitado. É a expansão clássica por campos de Jacobi, que você conhece da geometria riemanniana. O fator $\tfrac13$ é o que vai virar o $3$ das fórmulas do Sturm.
+
+\leia Lema 2.1 (o caso dos espaços-modelo), só o caso $\kappa>0$ da prova, e o Corolário 2.7.
+
+\depois A estratégia do artigo inteiro está aqui: a curvatura é o coeficiente de quarta ordem do quanto a distância entre duas geodésicas que saem do mesmo ponto fica abaixo da distância ``euclidiana'' $|sv-tw|$. Isso só usa a distância, então faz sentido em qualquer espaço geodésico. A segunda parte do Lema 2.1 (com $s\neq t$) se reduz à primeira reparametrizando $\alpha$.
+
+\perg (1) Por que a definição exige $s/t$ limitado, e não $s,t\to0$ de forma independente? (2) No artigo do círculo, você provou o limite sem essa restrição. O que isso acrescenta?
+
+\section{Bloco 2: a curvatura seccional num espaço geodésico}
+
+\antes \textbf{Definição 2.2} (espaço tangente direcional). Para um espaço geodésico $(X,d)$ e $z\in X$, considere as geodésicas $\gamma$ que saem de $z$, com a pseudodistância $d_z(\alpha,\beta)=\limsup_{t\to0}\tfrac1t\,d(\alpha_t,\beta_t)$. O espaço tangente direcional é o completamento do quociente. Ele é um cone, com $(r\alpha)_t=\alpha_{rt}$, e tem o ``produto interno'' $\langle\alpha,\beta\rangle_z=\tfrac12(|\dot\alpha|^2+|\dot\beta|^2-d_z^2(\alpha,\beta))$.
+
+\textbf{Definição 2.3} (curvatura seccional métrica). Para $\alpha,\beta$ linearmente independentes,
+$$\Sec_z(\alpha,\beta):=3\lims\frac{d_z^2(s\alpha,t\beta)-d^2(\alpha_s,\beta_t)}{s^2t^2\big(|\dot\alpha|^2|\dot\beta|^2-\langle\alpha,\beta\rangle_z^2\big)},$$
+quando o limite existe, e versões com $\limsup$ e $\liminf$.
+
+Pré-requisito: ângulos e curvatura de Alexandrov em espaços métricos (Burago--Burago--Ivanov, Capítulos 3 e 4), só o suficiente para entender o enunciado do Teorema 2.4.
+
+\leia Definições 2.2 e 2.3, Teorema 2.4, Desafio 2.5, Observação 2.6 e Observação 2.8.
+
+\depois O Teorema 2.4 diz que cota de Alexandrov implica cota da curvatura métrica, por comparação de triângulos. O Desafio 2.5 pede a recíproca, e é um problema de geometria métrica pura. A Observação 2.8 diz que, quando o limite em dois parâmetros existe, ele coincide com a versão de um parâmetro ($s=t$), que é a que aparece no seu artigo dos grupos (Observação 2.3 e Corolário 5.7).
+
+\perg (1) Pela Observação 2.6, o toro plano é NPC no sentido da Definição 2.3 mas não no de Busemann. Por quê? (2) Qual é a vantagem dos dois parâmetros sobre um só, segundo a Observação 2.8?
+
+\section{Bloco 3: os espaços tangentes de $\Wtwo(M)$}
+
+\antes \textbf{Definição 3.1} (espaço tangente analítico). $\mathrm T^{\sf ana}_\mu\Wass_2:=\overline{\{\nabla\varphi:\varphi\in C^\infty_c(M)\}}^{L^2(\mu)}$, com $\exp_\mu(V):=\exp(V)_*\mu$.
+
+\textbf{Definição 3.4} (espaço tangente geométrico). Uma \emph{medida tangente} em $\mu$ é uma medida $P$ em $TM$ com primeira marginal $\mu$. A distância entre $P$ e $Q$ é $\W_\mu(P,Q)$, o custo de transporte ótimo entre elas condicionado a manter o ponto base $x$ fixo. O espaço tangente geométrico é o fecho das $P$ limitadas tais que $t\mapsto\exp(tP)$ é geodésica minimizante por algum tempo.
+
+\leia Subseção 3.1 inteira. Os Teoremas 3.5, 3.6 e 3.7 vêm de Gigli (2011) e não têm prova no artigo. Aceite-os.
+
+\depois Para você, a única coisa que importa é o Teorema 3.6: se $\mu$ é absolutamente contínua, os dois espaços tangentes coincidem, e cada vetor tangente é um campo $V\in L^2(\mu)$, que você pode pensar como $\nabla\varphi$. As medidas tangentes só são necessárias em medidas singulares, como as de Dirac, onde uma ``direção'' pode espalhar a massa de um ponto em várias velocidades.
+
+\perg (1) No Exemplo 3.3, por que em $\delta_z$ o espaço tangente analítico é só $T_zM$, enquanto o geométrico é muito maior? (2) Por que em $\W_\mu$ o ponto base $x$ fica fixo?
+
+\section{Bloco 4: a definição em $\Wtwo(M)$}
+
+\antes \textbf{Definição 3.8.} Para $P,Q$ linearmente independentes em $\mathrm T^{\sf geo}_\mu\Wass_2$,
+$$\Sec_\mu(P,Q):=\lims\frac3{\Lambda\,s^2t^2}\Big[\W^2_\mu(sP,tQ)-\W_2^2\big(\exp(sP),\exp(tQ)\big)\Big],\qquad\Lambda=|P|^2_\mu|Q|^2_\mu-\langle P,Q\rangle^2_\mu .$$
+Na sua linguagem, com $\mu$ suave e $P,Q$ dados por $\nabla\varphi,\nabla\psi$ (Observação 3.10),
+$$\Sec_\mu(\varphi,\psi)=\lims\frac3{\Gram_\mu\,s^2t^2}\Big[\norm{s\nabla\varphi-t\nabla\psi}^2_{L^2(\mu)}-W_2^2\big((E^\varphi_s)_*\mu,(E^\psi_t)_*\mu\big)\Big].$$
+
+\leia Definição 3.8 e Observações 3.9 e 3.10.
+
+\depois É exatamente a Definição 2.3 aplicada a $(\Wtwo(M),W_2)$, com o espaço tangente do Bloco 3. Compare com a sua Proposição 3.15 do artigo do círculo e com a Observação 2.3 do artigo dos grupos: o que você calcula ali é precisamente esse limite. Note que a definição não fala em Otto em lugar nenhum. A pergunta do seu problema é se esse número, definido só com $W_2$, coincide com $N_\mu(\varphi,\psi)/\Gram_\mu$ da fórmula de Lott.
+
+\perg (1) Verifique, a partir da definição, a invariância por escala da Observação 3.9. (2) Por que as curvas $\exp(sP)$ precisam ser geodésicas, e não só curvas com velocidade inicial $P$? Compare com a observação do seu artigo dos grupos sobre os fluxos de $V_u$ não servirem.
+
+\section{Bloco 5: a decomposição em parte levantada e parte torcida}
+
+\antes \textbf{Teorema 3.11.} Para $P,Q$ e um acoplamento ótimo $N_x$ de $P_x$ e $Q_x$,
+$$\Sec_\mu(P,Q)=\Sec^\uparrow_\mu(P,Q)+\Sec^\nabla_\mu(P,Q),$$
+$$\Sec^\uparrow_\mu=\frac1\Lambda\int_M\!\!\int\Sec_x(v,w)\big(|v|^2|w|^2-\langle v,w\rangle^2\big)\,dN_x(v,w)\,d\mu(x),$$
+$$\Sec^\nabla_\mu=\lims\frac3{\Lambda s^2t^2}\Big[\int_M\!\!\int d^2\big(\exp_x(sv),\exp_x(tw)\big)\,dN_x\,d\mu-\W_2^2\big(\exp(sP),\exp(tQ)\big)\Big]\geq0,$$
+e um limite existe se e somente se o outro existe.
+
+\leia Teorema 3.11 com a prova, e as Observações 3.12 e 3.13.
+
+\depois A prova é uma única ideia. Insira, entre os dois termos da Definição 3.8, o custo do acoplamento ``pontual'' $\int d^2(\exp_x(sv),\exp_x(tw))$, que transporta cada ponto pela sua própria geodésica. A diferença entre $\W_\mu^2(sP,tQ)$ e esse custo é, ponto a ponto, o Bloco 1, e dá a parte levantada. A diferença entre esse custo e $\W_2^2$ é o que se ganha ao reacoplar a massa de forma ótima, e dá a parte torcida, que é $\geq0$ porque o acoplamento pontual é um acoplamento admissível.
+
+Na linguagem das suas notas sobre a submersão: o acoplamento pontual é a geometria do espaço total $\mathrm{Diff}(M)$, onde tudo se passa ponto a ponto, e a parte levantada é a curvatura do espaço total. O ganho por reacoplar é o ganho de projetar na base, e a parte torcida é o termo de O'Neill $3|A|^2$. A desigualdade $\Sec^\nabla\geq0$ é a versão métrica de ``O'Neill só aumenta a curvatura''.
+
+\perg (1) Onde exatamente a prova usa que $N_x$ é ótimo, e não um acoplamento qualquer? (2) Para $\mu$ suave e $P,Q$ dados por $\nabla\varphi,\nabla\psi$, verifique que $\Sec^\uparrow_\mu$ é o termo da base da fórmula de Lott dividido pelo Gram (Observação 3.12). (3) Por que $\Sec^\nabla$ não tem fórmula fechada no Teorema 3.11, e o que seria preciso para obtê-la?
+
+\section{Bloco 6 (opcional): cotas e medidas de Dirac}
+
+\leia Só os enunciados das Subseções 3.3 e 3.4, e a Proposição 3.23.
+
+\depois Como a parte torcida é $\geq0$, cotas inferiores da curvatura de $M$ passam para $\Wtwo(M)$ quando o ``fator de Gram'' é controlável. A Proposição 3.23 diz que em $\R^n$ a curvatura nas medidas de Dirac é zero. Nada disso é usado no Teorema 3.24, e pode ficar para depois.
+
+\section{Bloco 7: o Teorema 3.24, o coração}
+
+\antes \textbf{Teorema 3.24.} Se $\mu=\rho\,\mathcal L^n$ com $\rho\in C^\infty_c(\R^n)$ e $\varphi,\psi\in C^\infty_c(\{\rho>0\})$, então
+$$\Sec_\mu(\nabla\varphi,\nabla\psi)=\frac3\Lambda\,\inf\Big\{\int|\nabla^2\psi\nabla\varphi-\nabla\eta|^2d\mu:\eta\in C^\infty_c(\R^n)\Big\}=\frac3\Lambda\,\delta^2(\nabla^2\psi\nabla\varphi).$$
+Na sua linguagem: $\Sec_\mu=3\norm{T_{\varphi\psi}}^2_\mu/\Gram_\mu$, que é a fórmula de Lott em $\R^n$, onde a parte da base é nula.
+
+Pré-requisitos: a fatoração polar de Brenier (todo mapa $U$ com $U_*p=q$ se escreve $U=T\circ S$, com $T$ o mapa ótimo e $S$ preservando $p$, Brenier 1991), e a ideia de que o mapa ótimo entre medidas próximas é $\mathrm{Id}+\nabla\theta$ com $\theta$ pequeno.
+
+\leia Teorema 3.24, Observação 3.25 e a prova inteira, passo a passo.
+
+\depois A prova tem seis passos, e vale a pena saber o papel de cada um.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{O mapa não ótimo.} $U_t=(\mathrm{Id}+t\nabla\psi)\circ(\mathrm{Id}+t\nabla\varphi)^{-1}$ leva $p_t$ em $q_t$, e sua expansão é $U_t=\mathrm{Id}+t\nabla f+t^2F_t$, com $f=\psi-\varphi$ e $F_0=\nabla^2(\varphi-\psi)\nabla\varphi$. É só Taylor.
+\item \emph{O mapa ótimo.} Pela fatoração polar, $U_t=T_t\circ S_t$, e $T_t=\mathrm{Id}+t\nabla f+t^2\nabla\eta_t$. \textbf{Este é o único passo analítico pesado, e o artigo o resolve numa frase}: o potencial de Kantorovich ``depende suavemente de $t$ por regularidade elíptica''. Tudo o que você precisa de Monge--Ampère está escondido aqui.
+\item \emph{A projeção.} Como $S_t$ preserva $p_t$, integrar uma função teste contra $U_t$ e contra $T_t$ dá o mesmo. Expandindo, $\nabla\eta_0$ é a projeção de $F_0$ sobre os gradientes em $L^2(p_0)$. É aqui que a projeção $\Pi_\mu$ entra na métrica.
+\item \emph{Quase ortogonalidades.} Estimativas de ordem para $\int\langle\nabla u,F_t-\nabla\eta_t\rangle\,dp_t$, com o truque de escolher $u=f$.
+\item \emph{O custo.} A diferença entre o custo de $U_t$ e o de $T_t$ é $t^4\int|F_0-\nabla\eta_0|^2dp_0+O(t^5)$, isto é, $t^4$ vezes a distância de $F_0$ aos gradientes.
+\item \emph{Dois parâmetros.} A passagem de $s=t$ para $s/t$ limitado, resolvida com ``é facilmente verificado''.
+\end{enumerate}
+Na leitura pela submersão: $U_t$ é um deslocamento no espaço total, $S_t$ é o movimento ao longo da fibra, $T_t$ é a parte horizontal, e o ganho de quarta ordem é o que se economiza ao descartar a componente vertical.
+
+\perg (1) Refaça a expansão do passo (i) sem olhar. (2) No passo (iii), por que as funções teste $u$ só ``enxergam'' a parte gradiente de $F_0-\nabla\eta_0$? (3) No passo (v), onde entra o resultado do passo (iv)? (4) Quais hipóteses do enunciado ($\rho$ de suporte compacto, $\varphi,\psi$ suportadas onde $\rho>0$) são usadas em qual passo?
+
+\section{Bloco 8: as afirmações que tocam os seus artigos}
+
+\leia Observação 5.9 (só a primeira frase), Teorema 6.20, Corolário 6.21 e Exemplo 6.22.
+
+\depois A Observação 5.9 afirma, como fato conhecido, que a curvatura de $\Wtwo(M)$ se anula quando $M$ tem dimensão um. O seu artigo do círculo mostra que isso é falso no círculo. O Exemplo 6.22 diz que, no círculo e na medida uniforme, os planos de dois modos de Fourier de frequências diferentes são planos, o que é compatível com o seu resultado: esses são exatamente os planos isotrópicos para a sua forma simplética, e os planos $(c_k,s_k)$, onde a curvatura é positiva, estão fora do exemplo. O Teorema 6.20 é o toro na medida uniforme, e é onde o artigo dos grupos (Observação 6.9) aponta dois sinais trocados no Lema 6.2.
+
+\perg (1) Por que o argumento ``em dimensão um tudo é gradiente'' funciona em $\R$ e falha em $S^1$? Responda na linguagem da Observação 3.25(i) do Sturm, sem usar Otto. (2) Antes de escrever ao Sturm, refaça à mão um caso não genérico do Lema 6.2 dele e confira a correção de sinais.
+
+\section{Fechamento: o que muda no toro}
+
+Esta é a ponte para o seu problema. Para cada ingrediente da prova do Teorema 3.24, pergunte se ele vale em $\T^n$ com $\rho$ suave e positiva em todo o toro, e com quais ferramentas. Não respondi às perguntas, só as organizei: responder é o trabalho.
+
+\begin{enumerate}
+\item \textbf{A exponencial.} Em $\R^n$, $\exp_x(v)=x+v$. No toro plano, $\exp_x(v)=x+v$ módulo $2\pi\Z^n$. A expansão do passo (i) muda?
+\item \textbf{Suporte compacto.} Em $\R^n$ ele é necessário para a densidade ser de probabilidade e para as integrações por partes. No toro não há fronteira. Isso simplifica ou complica?
+\item \textbf{A fatoração polar.} Em variedades ela é de McCann (2001), com o mapa ótimo da forma $\exp(\nabla\theta)$ para $\theta$ uma função $c$-côncava \emph{no toro}, isto é, periódica. O que isso diz sobre os $\nabla\eta_t$ do passo (ii)?
+\item \textbf{A projeção do passo (iii).} No toro, as funções teste são periódicas e os gradientes são de funções periódicas. A parte de $F_0$ ortogonal a esses gradientes inclui a parte harmônica (os campos constantes, ou melhor, $\cH^1_\mu$). Isso é exatamente a parte topológica das suas notas. Confira que o resultado esperado é a fórmula de Lott completa, $3\norm{T_{\varphi\psi}}^2_\mu$, com parte harmônica e coexata.
+\item \textbf{A regularidade do passo (ii).} É o ponto central. Para densidades suaves e positivas no toro, a regularidade do potencial vem de Cordero-Erausquin (1999) e da teoria de Caffarelli para Monge--Ampère. A dependência suave em $t$ deve vir do teorema da função implícita aplicado à equação de Monge--Ampère em espaços de Hölder. Qual é o linearizado dessa equação na identidade, e por que ele é invertível nas funções de média zero?
+\item \textbf{O passo (vi).} Verifique de fato que a passagem para dois parâmetros é fácil, e se o limite vale até com $s,t$ independentes, como no seu círculo.
+\end{enumerate}
+
+Se todos os itens fecharem, o resultado é: para toda $\mu\in P^\infty(\T^n)$ e todos $\varphi,\psi$, a curvatura métrica de Sturm existe e é igual a $N_\mu(\varphi,\psi)/\Gram_\mu$. Isso estende o Teorema 3.24 do Sturm ao toro, o seu Teorema A do círculo a qualquer dimensão, e o Corolário 5.7 do artigo dos grupos a toda medida e todo plano no toro. As referências do item 5 são as do PDF \emph{O que eu preciso estudar}, no repositório Christofell.
+
+\end{document}
