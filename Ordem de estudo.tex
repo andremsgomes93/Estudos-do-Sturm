@@ -1,0 +1,35 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{portuges.ldf}{\usepackage[brazilian]{babel}}{}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{enumitem}
+\setlist{itemsep=4pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+
+\begin{document}
+
+{\Large\bfseries Ordem de estudo}\par
+\vspace{2pt}
+{\small Para reconstruir o artigo \emph{The curvature of the Wasserstein space of a compact Lie group} e preparar o problema do toro.}
+
+\vspace{8pt}
+\textbf{Onde está cada material.} Tudo neste repositório: \emph{O cálculo de Otto como submersão}, o \emph{Roteiro de reconstrução do artigo}, o \emph{Texto expositivo} (pasta \texttt{Texto expositivo}, arquivo \texttt{curvatura-sturm.pdf}), o \emph{Guia de leitura do Sturm} e o artigo do Sturm (pasta \texttt{Sturm26}). O artigo em si está no repositório \texttt{artigo-grupos-compactos}.
+
+\begin{enumerate}
+\item \textbf{O cálculo de Otto como submersão.} É curto e é a base de tudo o que vem depois, tanto do artigo quanto do Sturm.
+\item \textbf{Roteiro de reconstrução, Etapas 1 a 4}: Otto e Lott, partes harmônica e coexata, concavidade e o Teorema B (semicontinuidade). É a continuação direta das notas da submersão.
+\item \textbf{Texto expositivo}, inteiro.
+\item \textbf{Guia de leitura do Sturm, junto com o artigo do Sturm} (Seções 2 e 3, e os trechos indicados das Seções 5 e 6).
+\item \textbf{Roteiro de reconstrução, Etapas 5 a 9}: grupos, condutividade central, caracteres, a medida de Haar e o Teorema A. Pode correr em paralelo com os itens 3 e 4, porque é outra frente (teoria de representações), e alternar ajuda a não cansar de uma só.
+\item \textbf{O toro}, pelo último capítulo do texto expositivo.
+\end{enumerate}
+
+\textbf{Dependência a respeitar.} A verificação própria da Observação 6.9 do artigo (os sinais trocados no Lema 6.2 do Sturm) só pode ser feita depois do item 4, e precisa estar feita antes de qualquer contato com o Sturm.
+
+\textbf{Prioridade.} O artigo vai para uma revista no próximo ano, e os itens 2 e 5 são o que sustenta essa submissão. Se o tempo apertar, eles têm precedência sobre os itens 3, 4 e 6.
+
+\end{document}

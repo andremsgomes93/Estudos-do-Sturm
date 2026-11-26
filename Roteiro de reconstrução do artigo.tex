@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{portuges.ldf}{\usepackage[brazilian]{babel}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\theoremstyle{definition}
+\newtheorem{item0}{Item}[section]
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Kb}{\overline{K}}
+\newcommand{\Img}{\operatorname{Im}}
+\newcommand{\mh}{\widehat\mu}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\z}{\mathfrak z}
+\newcommand{\harm}{\mathrm{harm}}
+\newcommand{\Gram}{\operatorname{Gram}}
+
+\newcommand{\seu}{\textcolor{green!40!black}{\textbf{[seu: revisar]}}}
+\newcommand{\rec}{\textcolor{red!60!black}{\textbf{[reconstruir]}}}
+\newcommand{\lei}{\textcolor{blue!60!black}{\textbf{[ler e conferir]}}}
+\newcommand{\fonte}[1]{\textcolor{black!55}{\small #1.}}
+
+\title{Roteiro de reconstrução do artigo\\[2pt] \large \emph{The curvature of the Wasserstein space of a compact Lie group}}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Como usar}
+
+Este roteiro lista os resultados do \texttt{article.tex} na ordem em que dependem uns dos outros, com a numeração atual do artigo. Há três marcas.
+\begin{itemize}
+\item \seu\ é a base intrínseca que você construiu à mão antes de usar IA. Refaça uma vez, a partir do enunciado, para recuperar.
+\item \rec\ é material desenvolvido com IA que sustenta os teoremas principais. Prove a partir só do enunciado, com papel e lápis, e só depois compare com a prova do artigo. É aqui que está o trabalho.
+\item \lei\ é cálculo de rotina, expansão ou verificação explícita. Leia acompanhando cada passo e, onde houver valor exato, confira uma vez por conta própria.
+\end{itemize}
+O teste de cada etapa: com no máximo uma linha de pista, reconstruir no quadro, em tempo razoável, os itens \seu\ e \rec. As notas \emph{O cálculo de Otto como submersão}, neste repositório, servem de pano de fundo para as Etapas 1 e 2.
+
+\textbf{Os quatro teoremas principais e onde estão.} Teorema A (crescimento nos planos de peso máximo) é o Teorema 7.8. Teorema B (semicontinuidade) é o Teorema 2.13. Teorema C (planos de um caractere) são o Teorema 5.2 e o Teorema 5.12. Teorema D (a medida de Haar) são a Proposição 6.3, a Proposição 5.5 e o Teorema 7.12.
+
+\section{Etapa 1: Otto e Lott numa variedade fechada (Seção 2.1--2.2)}
+
+\begin{item0} \seu\ Lema 2.1: $\nabla^2\psi(\nabla\phi)=\tfrac12\nabla\langle\nabla\phi,\nabla\psi\rangle+\tfrac12W_{\phi\psi}$ com $W_{\phi\psi}=[\nabla\phi,\nabla\psi]$, logo $T_{\phi\psi}=\tfrac12(I-\Pi_\mu)W^\flat_{\phi\psi}$, e a parte simétrica da conexão é $V_{\frac12\langle\nabla\phi,\nabla\psi\rangle}$.
+\end{item0}
+
+\begin{item0} \seu\ Teorema 2.2 (Lott): $N_\mu(u,v)=\int_M\langle R(\nabla u,\nabla v)\nabla v,\nabla u\rangle\,d\mu+3\norm{T_{uv}}^2_\mu$, para qualquer par. Refaça também pela submersão de Otto, onde é a fórmula de O'Neill.
+\end{item0}
+
+\begin{item0} \lei\ Observação 2.3: a expansão formal $W_2^2=t^2\norm{\nabla u-\nabla v}^2-\tfrac{t^4}3N_{\vol}(u,v)+O(t^5)$ e por que os fluxos de $V_u$ não servem para ela. É o elo com a definição de Sturm e com o problema do toro.
+\end{item0}
+
+\section{Etapa 2: partes harmônica e coexata (Seções 2.3--2.4)}
+
+\begin{item0} \seu\ Lema 2.5 (Hodge ponderado): cada classe de $H^1(M;\R)$ tem um único representante em $\mathcal H^1_\mu=\{dh=0,\ \operatorname{div}(\rho h^\sharp)=0\}$, o de menor norma, $\dim\mathcal H^1_\mu=b_1(M)$, e $\mathcal H^1_\mu\perp\overline{\Img d}$.
+\end{item0}
+
+\begin{item0} \rec\ Lema 2.6: com $h_1,\dots,h_b$ base de $\mathcal H^1_\mu$, Gram $A$ e $\beta_j=\int h_j(W_{uv})\,d\mu$, vale $3\norm{T^\harm_{uv}}^2_\mu=\tfrac34\beta^TA^{-1}\beta$.
+\end{item0}
+
+\begin{item0} \rec\ Lema 2.7 (planos isoespectrais): se $\Delta u=-cu$ e $\Delta v=-cv$, então $\operatorname{div}W_{uv}=0$, $T_{uv}=\tfrac12W^\flat_{uv}$ em $\vol$, e $N_{\vol}(u,v)=\int\langle R(\nabla u,\nabla v)\nabla v,\nabla u\rangle\,d\vol+\tfrac34\int|W_{uv}|^2d\vol$.
+\end{item0}
+
+\section{Etapa 3: concavidade e variação (Seção 2.5)}
+
+\begin{item0} \rec\ Proposição 2.8: $N_\mu(u,v)=\inf_w\int_M\big(\langle R(\nabla u,\nabla v)\nabla v,\nabla u\rangle+\tfrac34|W_{uv}-\nabla w|^2\big)\,d\mu$. Logo $\rho\mapsto N_{\rho\vol}$ é côncava, semicontínua superiormente para a convergência fraca e homogênea de grau um. A prova é curta e é a ideia mais reaproveitada do artigo.
+\end{item0}
+
+\begin{item0} \rec\ Corolário 2.9, só a primeira variação: $\tfrac{d}{d\varepsilon}\big|_0\Kb_{\mu_\varepsilon}=\Gram^{-1}\int\sigma\big(B+\tfrac34|Y|^2-\Kb\,\Gamma\big)\,d\mu_0$, e o critério de criticidade. \lei\ a segunda ordem e o Corolário 2.10.
+\end{item0}
+
+\begin{item0} \rec\ Corolário 2.11 (simetrização): se um grupo compacto de isometrias preserva o plano a menos de $O(2)$, então $N_\mu\leq N_{\bar\mu}$, com $\bar\mu$ a média de $\mu$ pelo grupo. Sai da Proposição 2.8 em duas linhas.
+\end{item0}
+
+\section{Etapa 4: semicontinuidade, o Teorema B (Seção 2.6)}
+
+\begin{item0} \rec\ Lema 2.12: todo campo suave $W$ é aproximado por gradientes fora de um conjunto de volume pequeno: dados $\delta>0$, existem $w$ e $S$ compacto com $\vol(S)<\delta$ e $|W-\nabla w|<\delta$ em $M\setminus S$. Pense primeiro por que isso é plausível mesmo quando $W$ não é gradiente.
+\end{item0}
+
+\begin{item0} \rec\ Teorema 2.13 (Teorema B): para $\mu_n\to\mu$ fracamente,
+$$\frac{\int B\,d\mu}{\Gram_\mu}\leq\liminf\Kb_{\mu_n}\leq\limsup\Kb_{\mu_n}\leq\Kb_\mu,$$
+as duas cotas atingidas por sequências que convergem em variação total, e continuidade em $\mu$ se e somente se $T_{uv}=0$ em $\mu$. A cota superior vem da Etapa 3. A inferior vem do Lema 2.12. Este teorema é analítico e é seu ponto mais próximo do tipo de técnica do problema do toro.
+\end{item0}
+
+\section{Etapa 5: análise harmônica em $G$ (Seção 3)}
+
+\begin{item0} \lei\ Lema 3.1 (Casimir misto, $\Omega_{\varrho\sigma}$ age em $\tau\subset\varrho\otimes\sigma$ por $\tfrac12(\kappa_\varrho+\kappa_\sigma-\kappa_\tau)$) e Proposição 3.3 (a métrica em coeficientes de Fourier, diagonal em Haar). É teoria de representações da sua tese. Faça a prova do Lema 3.1 se ela não sair na hora.
+\end{item0}
+
+\section{Etapa 6: a parte harmônica (Seção 4)}
+
+\begin{item0} \rec\ Lema 4.1: $b_1(G)=\dim\z$, $\mathcal H^1_{\vol}$ são as formas bi-invariantes centrais, e todo campo de divergência nula se decompõe em parte central e parte coexata. Em grupo semissimples a parte harmônica é nula.
+\end{item0}
+
+\begin{item0} \rec\ Lema 4.2: $\langle\widetilde Z,W_{uv}\rangle=\langle\nabla u,\nabla(\widetilde Zv)\rangle-\langle\nabla v,\nabla(\widetilde Zu)\rangle$ pontualmente, e $\int\langle\widetilde Z,W_{uv}\rangle\,d\vol=2\langle V_u,V_{\widetilde Zv}\rangle_{\vol}$.
+\end{item0}
+
+\begin{item0} \rec\ Definição 4.3 e Lema 4.4: correntes harmônicas $J^\mu_Z$ e condutividade central $A(\mu)$. Os quatro itens: $\mathcal H^1_\mu=\{h^\mu_Z\}$ e $A>0$, $\operatorname{div}J=0$ e $\langle AZ,Z'\rangle=\int\langle J_Z,\widetilde{Z'}\rangle\,d\vol$, a decomposição $J=\widetilde{AZ}+K$, e Voigt--Reuss $(\int\rho^{-1})^{-1}I\leq A\leq I$.
+\end{item0}
+
+\begin{item0} \rec\ Lema 4.5: no círculo, $\inf_F\int(1-F')^2d\nu=4\pi^2/C_\nu$, com igualdade exatamente quando $r(1-F')$ é constante.
+\end{item0}
+
+\begin{item0} \lei\ Lema 4.6: $A(\mu_\varepsilon)=I-\varepsilon^2A_2+O(\varepsilon^3)$ em torno de Haar.
+\end{item0}
+
+\begin{item0} \rec\ Teorema 4.8: $\omega^\mu=A(\mu)\,\omega^0+\gamma^\mu$ e $3\norm{T^\harm_{uv}}^2_\mu=\tfrac34\langle A(\mu)^{-1}\omega^\mu,\omega^\mu\rangle$. Confira contra o círculo (Observação 4.10). Corolário 4.9 (posto $\leq\dim\z$) sai na hora.
+\end{item0}
+
+\begin{item0} \rec\ Proposição 4.11 (cota do acoplamento por $2\norm{T^{\mathrm{coex}}_{\vol}}\,\norm{K^\mu_Z}$) e Proposição 4.12 (os dois casos em que $\gamma^\mu=0$, e a fórmula do círculo quando $\dim\z=1$ e $\mu$ é invariante por $[G,G]$).
+\end{item0}
+
+\section{Etapa 7: planos de um caractere, o Teorema C (Seção 5)}
+
+\begin{item0} \rec\ Lema 5.1: para $\chi=e^{i\theta}$, $\Lambda\in\z\setminus\{0\}$, $\nabla\theta=\widetilde\Lambda$ paralelo, o fluxo de $\widetilde\Lambda$ é translação central com $\theta(x\exp s\Lambda)=\theta(x)+s|\Lambda|^2$, e $\theta$ é submersão sobrejetora.
+\end{item0}
+
+\begin{item0} \rec\ Teorema 5.2: (i) $\Kb_\mu(c,s)=3a_\Lambda(\mu)/(1-|\mh(\chi^2)|^2)$, com base e parte coexata nulas, (ii) $0<\Kb_\mu(c,s)\leq3|\Lambda|^2$, (iii) igualdade se e somente se $\widetilde\Lambda\rho=0$. A cota em (ii) passa pela redução ao círculo e pelo Lema 3.11 do artigo do círculo. Corolário 5.3 ($U(n)$, cota $6nk^2$) sai na hora.
+\end{item0}
+
+\begin{item0} \rec\ Proposição 5.4: $a_\Lambda(\mu)\leq|\Lambda|^2\,4\pi^2/C_\nu$, com igualdade se e somente se $\rho=r(\theta)\,q$ com $\widetilde\Lambda q=0$. Mostra que o problema de célula em $G$ é genuinamente não abeliano.
+\end{item0}
+
+\begin{item0} \lei\ Proposição 5.5: Haar é crítica para $\Kb(c,s)$, e a Hessiana é $\leq0$ com a fórmula explícita em coeficientes.
+\end{item0}
+
+\begin{item0} \rec\ Proposição 5.6 e Corolário 5.7: $W_2^G(\mu,\nu)=|\Lambda|^{-1}W_2^{S^1}(\theta_*\mu,\theta_*\nu)$ para densidades que são funções de $\theta$, e daí a curvatura métrica $3|\Lambda|^2$ em Haar, sem cálculo de Otto. É o único resultado métrico do artigo e o ponto de partida do problema do toro.
+\end{item0}
+
+\begin{item0} \rec\ Proposição 5.8: com $u=F\circ\theta$ e $\widetilde\Lambda v=0$, o plano é plano em toda medida.
+\end{item0}
+
+\begin{item0} \rec\ Teorema 5.10 (princípio de Thomson): $\langle A(\mu)Z,Z\rangle=\sup\{\langle[Z^\flat],c(J)\rangle^2/\int|J|^2d\mu\}$ sobre os $\mu$-fluxos $J$, e as consequências para o posto de $A(\mu)$. É dualidade convexa, a mesma ideia do princípio de Thomson em redes elétricas. Vale a pena dominar: é a ferramenta que estende tudo a medidas não suaves.
+\end{item0}
+
+\begin{item0} \rec\ Proposição 5.11 e Teorema 5.12: as cotas para medidas gerais, a degeneração $\Kb_{\mu_n}(c,s)\to0$ quando $C_{\theta_*\mu}=\infty$, a aproximação em variação total por medidas com curvatura tendendo a zero, e a conclusão de que $\mu\mapsto\Kb_\mu(c,s)$ não é contínua em nenhum ponto. Corolário 5.14 (localização): se $Z^\flat$ é exata perto do suporte de $\mu$, então $A(\mu)Z=0$.
+\end{item0}
+
+\section{Etapa 8: a medida de Haar, o Teorema D (Seção 6)}
+
+\begin{item0} \rec\ Lema 6.2 e Proposição 6.3: para $\phi=u+iv$ de caráter central $\zeta$, $\langle\widetilde Z,W_{uv}\rangle=\zeta(Z)P$ pontualmente, e em Haar a contribuição harmônica é exatamente $3|\zeta|^2$, com $\Kb_{\vol}(u,v)\geq3|\zeta|^2$. Proposição 6.4: o mesmo para medidas invariantes pelo centro.
+\end{item0}
+
+\begin{item0} \lei\ Lema 6.5, Teorema 6.6 e Proposição 6.7: a contribuição harmônica não é limitada por múltiplo de $|\zeta|^2$ (exemplo em $U(2)$ com medidas que se concentram no toro maximal $D$). A ideia geral deve ficar clara para você, os detalhes de $U(2)$ podem ser só lidos.
+\end{item0}
+
+\begin{item0} \lei\ Proposição 6.8 (o toro em Haar, todos os planos) e Observação 6.9 (os sinais trocados no Lema 6.2 de Sturm). \textbf{Antes de escrever para o Sturm, verifique a Observação 6.9 à mão em pelo menos um par não genérico.} Uma correção a um artigo dele tem de ser sua, não de um agente.
+\end{item0}
+
+\section{Etapa 9: a parte semissimples e o Teorema A (Seção 7)}
+
+\begin{item0} \lei\ Lemas 7.1--7.3 e Teorema 7.4 ($SO(n)$, bloco padrão, fórmula fechada) e Teorema 7.5 e Corolário 7.6 ($SO(3)$, planos de peso máximo, crescimento $3\ell^3$). São cálculos longos, com verificação simbólica. Leia a estrutura e confira um caso pequeno, como $\ell=1$.
+\end{item0}
+
+\begin{item0} \rec\ Lema 7.7 e Teorema 7.8 (Teorema A), na estrutura: para um peso dominante $\lambda$, nos planos de peso máximo de $V_{k\lambda}$ em Haar, $\Kb\sim\frac{3\mathcal D_\lambda}{2^{N_\lambda}|\lambda|^{N_\lambda}}\kappa_{k\lambda}^{1+\frac14\dim(G/G_\lambda)}$. Você deve conseguir explicar de onde vem o expoente: a fórmula de dimensão de Weyl e a órbita da reta de peso máximo, $G/G_\lambda$ no espaço projetivo. É o resultado de cabeçalho do artigo e está na sua área de formação.
+\end{item0}
+
+\begin{item0} \lei\ Teorema 7.9 (segundo termo), Corolário 7.10, Proposição 7.11 (planos de peso máximo são críticos na Grassmanniana do bloco) e \rec\ Teorema 7.12 (se $\lambda$ não é ortogonal a todas as raízes, isto é, se o plano não é de caractere, a medida de Haar não é crítica para a curvatura de nenhum plano de peso máximo de $V_{k\lambda}$).
+\end{item0}
+
+\begin{item0} \lei\ Apêndices: os cálculos em coeficientes de Fourier (conexão, geodésicas, projeção de Leray) e os cálculos simbólicos. O artigo diz que os teoremas principais não dependem do Apêndice A.
+\end{item0}
+
+\section*{Antes de submeter a uma revista}
+
+\begin{enumerate}
+\item \textbf{Declaração de uso de IA}, precisa: a base intrínseca (Lema 2.1, Teorema 2.2 na forma intrínseca, Lema 2.5) é anterior e feita à mão, e a extensão a grupos, as provas e as verificações foram desenvolvidas com assistência de IA e verificadas pelo autor. Conferir a política do arXiv e a da revista.
+\item \textbf{Situação no arXiv}: confirmar se o artigo já foi anunciado. Se não foi, incluir a declaração antes.
+\item \textbf{[GRS]}: o artigo cita a Proposição 3.13 de [GRS] para a verificação métrica no círculo. No \texttt{Christoffel.tex} atual ela é a Proposição 3.15. Alinhar com a versão do círculo que estiver no arXiv. O \texttt{04-fontes.md} já registra a possibilidade de o artigo do círculo entrar como nova versão de arXiv:2504.11559, o que também resolveria a afirmação de planura que está naquele preprint.
+\item \textbf{Observação 6.9}: verificação própria antes de contatar o Sturm.
+\item \textbf{Teste do quadro} em todos os itens \seu\ e \rec\ das Etapas 1, 2, 3, 4, 6 e 7, e no Teorema 7.8.
+\end{enumerate}
+
+\end{document}
