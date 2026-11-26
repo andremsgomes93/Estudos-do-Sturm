@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper,openany]{book}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{portuges.ldf}{\usepackage[brazilian]{babel}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+\setlist{itemsep=2pt,topsep=3pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Teorema}[chapter]
+\newtheorem{proposition}[theorem]{Proposição}
+\newtheorem{lemma}[theorem]{Lema}
+\newtheorem{corollary}[theorem]{Corolário}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definição}
+\newtheorem{example}[theorem]{Exemplo}
+\newtheorem{exercise}{Exercício}[chapter]
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Observação}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Sec}{\mathrm{Sec}}
+\newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\Img}{\operatorname{Im}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Pt}{\mathcal P_2}
+\newcommand{\Pinf}{P^\infty(M)}
+\newcommand{\Cpl}{\mathrm{Cpl}}
+\newcommand{\Tana}{\mathrm T^{\mathsf{ana}}}
+\newcommand{\Tgeo}{\mathrm T^{\mathsf{geo}}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\lims}{\lim_{\substack{s,t\to0\\ s/t+t/s\ \text{limitado}}}}
+
+\newcommand{\sturm}[1]{\par\smallskip\noindent\colorbox{blue!7}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{No Sturm:} #1}}\par\smallskip}
+
+\title{A curvatura seccional métrica do espaço de Wasserstein\\[6pt] \large Um texto expositivo para ler Sturm (2026)}
+\author{Texto de estudo preparado por Claude para André Magalhães de Sá Gomes}
+\date{Novembro de 2026}
+
+\begin{document}
+
+\maketitle
+
+\chapter*{Como este texto foi feito e como usá-lo}
+
+Este texto explica, no estilo de uma dissertação, a parte do artigo de K.-T. Sturm \emph{Sectional curvature for Kantorovich--Wasserstein and Hellinger--Kantorovich geometries} (arXiv:2606.14318) que interessa à sua linha: a definição de curvatura seccional feita só com a distância, a decomposição dessa curvatura em parte levantada e parte torcida, e o cálculo em $\R^n$ que reencontra a fórmula de Lott. O último capítulo leva tudo isso ao toro, onde está o problema em aberto que vem dos seus dois artigos.
+
+Ele não substitui o artigo. O \emph{Guia de leitura do Sturm} aponta, trecho por trecho, onde cada coisa está no original. Este texto faz outra coisa: conta a história, motiva cada definição, faz os exemplos até o fim e escreve as provas sem pular contas. Ao longo do texto, caixas como esta indicam o trecho correspondente do artigo:
+
+\sturm{os números entre parênteses referem-se à versão v2 do arXiv.}
+
+Cada capítulo termina com exercícios. Alguns só se resolvem voltando ao artigo.
+
+\textbf{Sobre a autoria e a confiabilidade.} Este texto foi escrito por um modelo de IA (Claude) a partir do fonte do artigo, dos seus artigos e da literatura citada. As contas centrais do Capítulo~\ref{cap:distancia} (a expansão na esfera) e do Capítulo~\ref{cap:324} (o exemplo gaussiano) foram conferidas por computação simbólica e numérica. Mesmo assim, um texto desta extensão pode conter erros sutis. As afirmações sobre o que o Sturm faz devem ser conferidas no original, e as afirmações marcadas como avaliação minha são exatamente isso.
+
+\textbf{Convenções.} $M$ é uma variedade riemanniana, $R(X,Y)=\nabla_X\nabla_Y-\nabla_Y\nabla_X-\nabla_{[X,Y]}$, e a curvatura seccional de um plano gerado por $v,w$ é $K(v,w)=\langle R(v,w)w,v\rangle/(|v|^2|w|^2-\langle v,w\rangle^2)$, positiva na esfera. Escrevemos $\Lambda(v,w):=|v|^2|w|^2-\langle v,w\rangle^2$ para o determinante de Gram. Sempre que possível evito a notação do Sturm quando ela colide com a sua, e o Capítulo 2 tem um dicionário.
+
+\tableofcontents
+
+\input{capitulos/cap0}
+\input{capitulos/cap1}
+\input{capitulos/cap2}
+\input{capitulos/cap3}
+\input{capitulos/cap4}
+\input{capitulos/cap5}
+\input{capitulos/referencias}
+
+\end{document}

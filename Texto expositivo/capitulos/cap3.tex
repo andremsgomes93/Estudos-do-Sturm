@@ -1,0 +1,125 @@
+\chapter{A definição de Sturm e a decomposição}\label{cap:sturm}
+
+\section{A definição em $\Pt(M)$}
+
+Aplicando a Definição~\ref{def:secmetrica} a $(\Pt(M),W_2)$, com o espaço tangente do capítulo anterior, chega-se à definição do Sturm. Supomos, como ele, que a curvatura de $M$ é limitada, $|K|\leq k_0$.
+
+\begin{definition}[Sturm, Definição 3.8]\label{def:secwass}
+Para $\mu\in\Pt(M)$ e $P,Q\in\Tgeo_\mu$ linearmente independentes, com $\Lambda=|P|_\mu^2|Q|_\mu^2-\langle P,Q\rangle_\mu^2$,
+$$\Sec_\mu(P,Q):=\lims\frac3{\Lambda\,s^2t^2}\Big[W_\mu^2(sP,tQ)-W_2^2\big(\exp(sP),\exp(tQ)\big)\Big].$$
+\end{definition}
+
+Para $\mu=\rho\,\vol$ suave e direções dadas por gradientes, a definição fica, na sua notação,
+\begin{equation}\label{eq:secgrad}
+\Sec_\mu(\varphi,\psi)=\lims\frac3{\Gram_\mu(\varphi,\psi)\,s^2t^2}\Big[\norm{s\nabla\varphi-t\nabla\psi}^2_{L^2(\mu)}-W_2^2\big((E^\varphi_s)_*\mu,(E^\psi_t)_*\mu\big)\Big].
+\end{equation}
+
+Leia a definição assim. O primeiro termo é a distância ``no espaço tangente'' entre os pontos alcançados pelas duas geodésicas, e o segundo é a distância de fato em $\Pt(M)$. A curvatura mede, na quarta ordem, quanto a distância de fato fica abaixo da distância tangente. Nada aqui menciona Otto, Lott ou qualquer estrutura suave em $\Pt(M)$: só a distância $W_2$ e as geodésicas. A pergunta central da sua linha é se esse número coincide com $N_\mu(\varphi,\psi)/\Gram_\mu(\varphi,\psi)$ da fórmula de Lott.
+
+\sturm{Definição 3.8 e Observações 3.9 e 3.10. Compare com a Proposição 3.15 do seu artigo do círculo e com a Observação 2.3 do artigo dos grupos.}
+
+\section{A ideia da decomposição}
+
+Considere os dois termos de \eqref{eq:secgrad}. Há uma terceira quantidade, natural, entre eles: o custo de transportar $(E^\varphi_s)_*\mu$ em $(E^\psi_t)_*\mu$ \emph{mantendo a identidade das partículas}, isto é, levando $\exp_x(s\nabla\varphi(x))$ em $\exp_x(t\nabla\psi(x))$ para cada $x$:
+$$C(s,t):=\int_Md^2\big(\exp_x(s\nabla\varphi(x)),\exp_x(t\nabla\psi(x))\big)\,d\mu(x).$$
+É um acoplamento admissível (``cada partícula vai de onde a primeira geodésica a deixou para onde a segunda a deixou''), mas não necessariamente o ótimo. Então
+$$\underbrace{\norm{s\nabla\varphi-t\nabla\psi}^2_\mu-C(s,t)}_{\text{(I)}}\ +\ \underbrace{C(s,t)-W_2^2(\dots)}_{\text{(II)}\ \geq\ 0}.$$
+O termo (I) é, ponto a ponto, a expansão da Proposição~\ref{prop:expansao} em $M$: ele mede a curvatura de $M$ ao longo das trajetórias. O termo (II) mede quanto se ganha ao trocar o acoplamento ``partícula por partícula'' pelo acoplamento ótimo. Ele é sempre $\geq0$.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.1]
+\draw[thick] (0,0) -- (5,0.3);
+\draw[thick] (0,0) -- (4.6,2.2);
+\fill (0,0) circle (1.5pt) node[left] {$\mu$};
+\fill (5,0.3) circle (1.5pt) node[right] {$(E^\varphi_s)_*\mu$};
+\fill (4.6,2.2) circle (1.5pt) node[right] {$(E^\psi_t)_*\mu$};
+\draw[dashed,blue!60!black] (5,0.3) to[bend left=25] node[midway,right,xshift=2pt] {\small $\sqrt{C(s,t)}$} (4.6,2.2);
+\draw[red!60!black] (5,0.3) -- node[midway,left,xshift=-2pt] {\small $W_2$} (4.6,2.2);
+\end{tikzpicture}
+\caption{O acoplamento ``partícula por partícula'' (tracejado) custa mais que o ótimo. A diferença é a parte torcida.}
+\end{figure}
+
+\section{O teorema de decomposição}
+
+\begin{theorem}[Sturm, Teorema 3.11]\label{thm:decomp}
+Seja $\mu\in\Pt(M)$, $P,Q\in\mathring{\mathrm T}^{\mathsf{geo}}_\mu$ linearmente independentes (com velocidades limitadas) e $N_x$ um acoplamento ótimo de $P_x$ e $Q_x$ para o custo $|v-w|^2$. Então
+$$\Sec_\mu(P,Q)=\Sec^\uparrow_\mu(P,Q)+\Sec^\nabla_\mu(P,Q),$$
+com a \emph{parte levantada}
+$$\Sec^\uparrow_\mu(P,Q):=\frac1\Lambda\int_M\int_{T_xM\times T_xM}K_x(v,w)\,\Lambda(v,w)\,dN_x(v,w)\,d\mu(x)$$
+e a \emph{parte torcida}
+\begin{align*}\Sec^\nabla_\mu(P,Q):=\lims\frac3{\Lambda s^2t^2}\Big[&\int_M\!\!\int d^2\big(\exp_x(sv),\exp_x(tw)\big)\,dN_x\,d\mu\\&-W_2^2\big(\exp(sP),\exp(tQ)\big)\Big]\geq0,\end{align*}
+no sentido de que um limite existe se e somente se o outro existe. Os mesmos enunciados valem com $\limsup$ e $\liminf$.
+\end{theorem}
+
+\begin{proof}
+\emph{Passo 0: o acoplamento ótimo não depende de $s$ e $t$.} Para $W_\mu^2(sP,tQ)$ precisamos, para cada $x$, de um acoplamento ótimo de $sP_x$ e $tQ_x$, isto é, de $P_x$ e $Q_x$ para o custo $|sv-tw|^2=s^2|v|^2+t^2|w|^2-2st\langle v,w\rangle$. Os dois primeiros termos não dependem do acoplamento, então minimizar esse custo é maximizar $\int\langle v,w\rangle\,dN_x$, para qualquer $s,t>0$. Logo o mesmo $N_x$ serve para todos $s,t$, e
+$$W^2_\mu(sP,tQ)=\int_M\int|sv-tw|^2\,dN_x\,d\mu .$$
+
+\emph{Passo 1: inserir o custo ponto a ponto.} Com $C(s,t):=\int_M\int d^2(\exp_x(sv),\exp_x(tw))\,dN_x\,d\mu$,
+$$W_\mu^2(sP,tQ)-W_2^2\big(\exp(sP),\exp(tQ)\big)=\big[W_\mu^2(sP,tQ)-C(s,t)\big]+\big[C(s,t)-W_2^2(\dots)\big].$$
+
+\emph{Passo 2: o primeiro colchete.} Ele é $\int_M\int\big[|sv-tw|^2-d^2(\exp_x(sv),\exp_x(tw))\big]\,dN_x\,d\mu$. Pela Proposição~\ref{prop:expansao}, aplicada em cada $x$, o integrando dividido por $s^2t^2$ converge a $\tfrac13K_x(v,w)\Lambda(v,w)$ (zero se $v,w$ são dependentes). As velocidades são limitadas e a curvatura de $M$ é limitada, então o resto é uniforme e a convergência dominada dá
+$$\lims\frac3{\Lambda s^2t^2}\big[W_\mu^2(sP,tQ)-C(s,t)\big]=\Sec^\uparrow_\mu(P,Q).$$
+
+\emph{Passo 3: o segundo colchete é $\geq0$.} O empurrado de $N=\int N_x\,d\mu$ por $(x,v,w)\mapsto(\exp_x(sv),\exp_x(tw))$ é um acoplamento de $\exp(sP)$ e $\exp(tQ)$, com custo $C(s,t)$. Como $W_2^2$ é o ínfimo dos custos, $C(s,t)\geq W_2^2$.
+
+Somando, o limite que define $\Sec_\mu$ existe se e somente se existe o do segundo colchete, que é $\Sec^\nabla_\mu$, e então vale a decomposição.
+\end{proof}
+
+\sturm{Teorema 3.11 com a prova, e as Observações 3.12 e 3.13.}
+
+\section{A leitura pela submersão de Otto}
+
+As notas \emph{O cálculo de Otto como submersão} mostram que $\Pinf$ é a base de uma submersão riemanniana $\pi\colon\mathrm{Diff}(M)\to\Pinf$, $\pi(\varphi)=\varphi_*\mu$, com a métrica $L^2(\mu)$ no espaço total. O Teorema~\ref{thm:decomp} é a versão métrica dessa estrutura.
+
+\begin{itemize}
+\item \textbf{O espaço total é ``ponto a ponto''.} A distância $L^2(\mu)$ entre dois mapas $F,G\colon M\to M$ é $\big(\int d^2(F(x),G(x))\,d\mu\big)^{1/2}$, e a sua geometria é a de $M$ em cada $x$. O custo $C(s,t)$ é exatamente o quadrado da distância, no espaço total, entre os mapas $x\mapsto\exp_x(s\nabla\varphi)$ e $x\mapsto\exp_x(t\nabla\psi)$. A parte levantada é a curvatura do espaço total.
+\item \textbf{A base é o quociente.} A distância entre duas medidas é a distância entre as fibras: $W_2(F_*\mu,G_*\mu)$ é o ínfimo da distância $L^2(\mu)$ entre $F$ e $G\circ S$, sobre os $S$ que preservam $\mu$ (para medidas regulares). Trocar o acoplamento partícula por partícula pelo ótimo é deslizar ao longo da fibra.
+\item \textbf{A parte torcida é O'Neill.} Numa submersão riemanniana, a curvatura da base é a do espaço total mais $3|A|^2/\Gram\geq0$. A desigualdade $\Sec^\nabla\geq0$ é a versão métrica disso, e a sua prova (Passo 3) é a versão métrica de ``a distância no quociente é menor ou igual à distância em cima''.
+\end{itemize}
+
+\begin{proposition}\label{prop:levantada}
+Se $\mu=\rho\,\vol$ e $P,Q$ vêm dos campos $\nabla\varphi,\nabla\psi$, então
+$$\Sec^\uparrow_\mu(\varphi,\psi)=\frac1{\Gram_\mu(\varphi,\psi)}\int_M\langle R(\nabla\varphi,\nabla\psi)\nabla\psi,\nabla\varphi\rangle\,d\mu,$$
+que é o primeiro termo da fórmula de Lott dividido pelo Gram.
+\end{proposition}
+
+\begin{proof}
+Com $P_x=\delta_{\nabla\varphi(x)}$ e $Q_x=\delta_{\nabla\psi(x)}$, o único acoplamento é $N_x=\delta_{(\nabla\varphi(x),\nabla\psi(x))}$, e $K_x(v,w)\Lambda(v,w)=\langle R(v,w)w,v\rangle$.
+\end{proof}
+
+Portanto a pergunta ``a curvatura de Sturm é a de Lott?'' se reduz a uma pergunta só sobre a parte torcida:
+$$\text{é verdade que}\quad\Sec^\nabla_\mu(\varphi,\psi)=\frac{3\norm{T_{\varphi\psi}}^2_\mu}{\Gram_\mu(\varphi,\psi)}\ ?$$
+
+\section{Exemplos}
+
+\begin{example}[medidas de Dirac em $\R^n$]
+Seja $\mu=\delta_0$ em $\R^n$, e $P,Q$ medidas em $T_0\R^n=\R^n$. Então $\exp(sP)=sP$ e $\exp(tQ)=tQ$ como medidas em $\R^n$, e $W_\mu(sP,tQ)=W_2(sP,tQ)$, porque acoplamentos de $P$ e $Q$ ``no ponto $0$'' são o mesmo que acoplamentos das medidas $sP$ e $tQ$ em $\R^n$. O numerador da definição é zero, e $\Sec_{\delta_0}=0$. (Sturm, Proposição 3.23.)
+\end{example}
+
+\begin{example}[direções com suportes disjuntos]\label{ex:disjuntos}
+Seja $M$ qualquer, $\mu$ suave, e $\varphi,\psi$ com suportes disjuntos. Então $\langle\nabla\varphi,\nabla\psi\rangle=0$ e $\nabla\varphi\wedge\nabla\psi=0$ em todo ponto, logo a parte levantada é nula, mesmo que $M$ seja muito curvada. Também $\nabla^2\psi(\nabla\varphi)=0$, então o termo de O'Neill de Lott é nulo, e o plano é plano. A interpretação é clara: mover dois pedaços disjuntos de massa de forma independente é como se mover num produto, e produtos de geodésicas são planos.
+\end{example}
+
+\begin{example}[a reta]
+Em $\Pt(\R)$, tanto a parte levantada (pois $\R$ é plano) quanto a torcida são nulas: para $t$ pequeno, os mapas $x\mapsto x+s\varphi'(x)$ e $x\mapsto x+t\psi'(x)$ são crescentes, o acoplamento partícula por partícula é o monótono, e o monótono é ótimo. Logo $C(s,t)=W_2^2$ exatamente. É o Exemplo~\ref{ex:reta} visto pela decomposição.
+\end{example}
+
+\begin{example}[o círculo]
+Em $\Pt(S^1)$ a parte levantada é nula, mas a torcida não: no círculo, o acoplamento partícula por partícula é ``monótono'', mas o acoplamento monótono só é determinado a menos de uma rotação, e o ótimo escolhe a melhor rotação. O ganho dessa escolha, de quarta ordem, é a curvatura do seu artigo. É a fibra da submersão aparecendo: no círculo, a fibra sobre a medida uniforme contém as rotações.
+\end{example}
+
+\section*{Exercícios}
+
+\begin{exercise}
+No Passo 2 da prova do Teorema~\ref{thm:decomp}, onde se usa que a curvatura de $M$ é limitada e que as velocidades são limitadas? O que pode dar errado sem isso?
+\end{exercise}
+
+\begin{exercise}
+Leia a Subseção 3.3 do Sturm (cotas levantadas) à luz da Proposição~\ref{prop:levantada}. Por que ele diz que não há forma direta de estimar a razão entre $\int\Lambda(v,w)\,dN\,d\mu$ e $\Lambda$? Construa um exemplo em que a razão é zero (use o Exemplo~\ref{ex:disjuntos}).
+\end{exercise}
+
+\begin{exercise}
+Prove a afirmação da segunda bolinha da seção sobre a submersão: para $\mu$ absolutamente contínua e $F,G$ difeomorfismos, $W_2(F_*\mu,G_*\mu)\leq\norm{d(F,G)}_{L^2(\mu)}$. Quando há igualdade?
+\end{exercise}

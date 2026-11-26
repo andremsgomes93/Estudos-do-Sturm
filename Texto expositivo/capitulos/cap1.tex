@@ -1,0 +1,152 @@
+\chapter{Curvatura a partir da distância}\label{cap:distancia}
+
+A ideia do capítulo cabe numa frase: \emph{a curvatura seccional é o coeficiente de quarta ordem do quanto duas geodésicas que saem do mesmo ponto ficam mais próximas (ou mais afastadas) do que ficariam no espaço euclidiano.} Primeiro provamos isso numa variedade riemanniana. Depois usamos a frase como definição num espaço geodésico qualquer.
+
+\section{A expansão da distância numa variedade}
+
+\begin{proposition}\label{prop:expansao}
+Seja $(M,g)$ uma variedade riemanniana, $z\in M$ e $v,w\in T_zM$. Quando $s,t\to0$ com $s/t+t/s$ limitado,
+$$d^2\big(\exp_z(sv),\exp_z(tw)\big)=|sv-tw|^2-\tfrac13\,s^2t^2\,\langle R(v,w)w,v\rangle+o(s^2t^2).$$
+Se $v,w$ são linearmente independentes, isso se escreve
+$$d^2\big(\exp_z(sv),\exp_z(tw)\big)=|sv-tw|^2-\tfrac13\,s^2t^2\,K_z(v,w)\,\Lambda(v,w)+o(s^2t^2).$$
+\end{proposition}
+
+A prova usa um fato clássico sobre coordenadas normais.
+
+\begin{lemma}[métrica em coordenadas normais]\label{lem:normais}
+Em coordenadas normais centradas em $z$, identificando uma vizinhança de $z$ com uma bola de $T_zM$ por $\exp_z$,
+$$g_x(u,u)=|u|^2-\tfrac13\,\langle R_z(u,x)x,u\rangle+O(|x|^3|u|^2),$$
+e os símbolos de Christoffel satisfazem $\Gamma(x)=O(|x|)$.
+\end{lemma}
+
+Este lema está em qualquer texto de geometria riemanniana que trate de coordenadas normais (por exemplo Petersen, \emph{Riemannian Geometry}, ou Lee, \emph{Introduction to Riemannian Manifolds}, no capítulo sobre curvatura em coordenadas normais). O sinal é o que se espera: na esfera, $\langle R(u,x)x,u\rangle>0$, então a métrica é menor que a euclidiana, e as distâncias medidas em coordenadas normais encolhem.
+
+\begin{proof}[Prova da Proposição~\ref{prop:expansao}]
+Trabalhe em coordenadas normais, com $x=sv$ e $y=tw$, e seja $r=|x|+|y|$. Seja $c(\tau)=x+\tau u$, $\tau\in[0,1]$, o segmento reto, com $u=y-x$. Sua energia é
+$$E(c)=\int_0^1g_{c(\tau)}(u,u)\,d\tau=|u|^2-\tfrac13\int_0^1\langle R_z(u,c(\tau))c(\tau),u\rangle\,d\tau+O(r^5).$$
+Como $c(\tau)=x+\tau u$ e $R(u,u)=0$, $\langle R(u,u)\cdot,\cdot\rangle=0$ e $\langle R(u,\cdot)u,u\rangle=0$, o integrando não depende de $\tau$: $\langle R(u,c)c,u\rangle=\langle R(u,x)x,u\rangle$. Logo
+$$E(c)=|u|^2-\tfrac13\langle R(u,x)x,u\rangle+O(r^5).$$
+Agora compare com a geodésica $\gamma$ de $x$ a $y$, parametrizada em $[0,1]$, cuja energia é $d(x,y)^2$. Como $\Gamma=O(r)$ e $|\dot\gamma|=O(r)$, a equação geodésica $\ddot\gamma=-\Gamma(\gamma)(\dot\gamma,\dot\gamma)=O(r^3)$ mostra que $\gamma-c$ e sua derivada são $O(r^3)$. A energia é estacionária em $\gamma$ (primeira variação nula com extremos fixos), então $E(c)-E(\gamma)$ é quadrática na diferença: $E(c)-d(x,y)^2=O(r^6)$. Juntando,
+$$d^2(x,y)=|y-x|^2-\tfrac13\langle R(y-x,x)x,y-x\rangle+O(r^5).$$
+Finalmente, $|y-x|=|tw-sv|$ é a norma de $T_zM$, e pela multilinearidade e antissimetria do tensor de curvatura,
+$$\langle R(tw-sv,sv)sv,tw-sv\rangle=s^2t^2\langle R(w,v)v,w\rangle=s^2t^2\langle R(v,w)w,v\rangle.$$
+Com $s/t$ limitado, $r^5=O(s^5)=o(s^2t^2)$.
+\end{proof}
+
+\begin{example}[a esfera, por conta direta]\label{ex:esfera}
+Na esfera de curvatura $\kappa>0$, sejam $v,w$ com ângulo $\phi$. A lei dos cossenos esférica dá
+$$\cos(\sqrt\kappa\,\delta)=\cos(\sqrt\kappa\,s|v|)\cos(\sqrt\kappa\,t|w|)+\sin(\sqrt\kappa\,s|v|)\sin(\sqrt\kappa\,t|w|)\cos\phi,$$
+com $\delta=d(\exp_z sv,\exp_z tw)$. Expandindo e usando $\arccos(1-u)^2=2u+\tfrac13u^2+O(u^3)$, obtém-se
+$$\delta^2=|sv-tw|^2-\tfrac\kappa3\,s^2t^2|v|^2|w|^2\sin^2\phi+\dots,$$
+e $|v|^2|w|^2\sin^2\phi=\Lambda(v,w)$. (Conferi essa conta por computação simbólica.)
+\end{example}
+
+\sturm{Lema 2.1 (os espaços-modelo, pela lei dos cossenos) e Corolário 2.7 (o caso riemanniano geral, enunciado sem prova).}
+
+\section{A definição métrica}
+
+A Proposição~\ref{prop:expansao} diz que
+$$K_z(v,w)=3\lims\frac{|sv-tw|^2-d^2\big(\exp_z(sv),\exp_z(tw)\big)}{s^2t^2\,\Lambda(v,w)}.$$
+O lado direito só usa a distância, \emph{exceto} pelos termos $|sv-tw|^2$ e $\Lambda(v,w)$, que usam o produto interno de $T_zM$. A observação do Sturm é que esses dois termos também podem ser lidos da distância, desde que se saiba o que é um ``vetor tangente'' num espaço métrico.
+
+\begin{definition}[cone tangente direcional]\label{def:cone}
+Seja $(X,d)$ um espaço geodésico e $z\in X$. Considere as geodésicas $\alpha\colon[0,a]\to X$ com $\alpha_0=z$, com a pseudodistância
+$$d_z(\alpha,\beta):=\limsup_{t\to0}\frac1t\,d(\alpha_t,\beta_t).$$
+O \emph{cone tangente direcional} em $z$ é o completamento do quociente pela relação $d_z(\alpha,\beta)=0$. Ele é um cone: $(r\alpha)_t:=\alpha_{rt}$. Definimos $|\dot\alpha|:=d_z(\alpha,z)$ (a velocidade) e
+$$\langle\alpha,\beta\rangle_z:=\tfrac12\big(|\dot\alpha|^2+|\dot\beta|^2-d_z^2(\alpha,\beta)\big).$$
+Dizemos que $\alpha,\beta$ são \emph{linearmente independentes} se $\langle\alpha,\beta\rangle_z<|\dot\alpha|\,|\dot\beta|$.
+\end{definition}
+
+Numa variedade, para $\alpha_t=\exp_z(tv)$ e $\beta_t=\exp_z(tw)$, $d_z(\alpha,\beta)=|v-w|$ pela Proposição~\ref{prop:expansao}, então $\langle\alpha,\beta\rangle_z=\langle v,w\rangle$ e tudo coincide com o que já conhecemos. Em geral, $\langle\cdot,\cdot\rangle_z$ é só o ``produto interno da lei dos cossenos'', e não precisa ser bilinear.
+
+\begin{definition}[curvatura seccional métrica]\label{def:secmetrica}
+Sejam $\alpha,\beta$ linearmente independentes e $\Lambda_z(\alpha,\beta):=|\dot\alpha|^2|\dot\beta|^2-\langle\alpha,\beta\rangle_z^2$. Definimos
+$$\Sec_z(\alpha,\beta):=3\lims\frac{d_z^2(s\alpha,t\beta)-d^2(\alpha_s,\beta_t)}{s^2t^2\,\Lambda_z(\alpha,\beta)},$$
+quando o limite existe. Com $\limsup$ e $\liminf$ no lugar do limite, definimos $\overline\Sec_z$ e $\underline\Sec_z$.
+\end{definition}
+
+Note que $d_z^2(s\alpha,t\beta)$ é o análogo de $|sv-tw|^2$: é a distância ``no cone tangente'' entre os pontos que se alcançariam se o espaço fosse plano.
+
+\sturm{Definições 2.2 e 2.3 (com as notações $\mathring{\mathrm T}^{\mathsf{dir}}_z$ e $\overline\Sec$, $\underline\Sec$).}
+
+\section{Por que dois parâmetros, e por que o fator 3}
+
+\textbf{O fator 3.} Ele vem do $\tfrac13$ da expansão da métrica em coordenadas normais, que por sua vez vem de integrar o termo quadrático da equação de Jacobi. Normalizando por 3, a definição devolve exatamente a curvatura seccional riemanniana.
+
+\textbf{Os dois parâmetros.} Poderíamos usar só $s=t$:
+$$\dot\Sec_z(\alpha,\beta):=3\lim_{t\to0}\frac{t^2d_z^2(\alpha,\beta)-d^2(\alpha_t,\beta_t)}{t^4\,\Lambda_z(\alpha,\beta)}.$$
+Quando o limite em dois parâmetros existe, ele coincide com este (basta tomar $s=t$). A vantagem dos dois parâmetros é a invariância por escalas independentes: $\Sec_z(a\alpha,b\beta)=\Sec_z(\alpha,\beta)$ para todos $a,b>0$, porque trocar $(\alpha,\beta)$ por $(a\alpha,b\beta)$ equivale a trocar $(s,t)$ por $(as,bt)$, e a condição ``$s/t$ limitado'' é preservada. Com um parâmetro só, apenas $\dot\Sec_z(a\alpha,a\beta)=\dot\Sec_z(\alpha,\beta)$ vale. Uma curvatura seccional deve depender só do \emph{plano}, e a invariância por escalas independentes é a versão métrica disso.
+
+\textbf{Por que não $s,t$ independentes.} Exigir $s/t$ limitado é o mínimo para que o resto $o(s^2t^2)$ da Proposição~\ref{prop:expansao} faça sentido: se $s\ll t$, o resto $O(t^5)$ pode ser maior que $s^2t^2$. No seu artigo do círculo, o limite vale até com $s,t$ independentes. Isso é uma informação a mais, e não decorre da definição.
+
+\sturm{Observação 2.8 (a versão de um parâmetro) e Observação 3.9 (a invariância por escalas em $\Pt$).}
+
+\section{Exemplos}
+
+\begin{example}[variedades]
+Pela Proposição~\ref{prop:expansao}, $\Sec_z=K_z$ para geodésicas $\exp_z(tv)$, $\exp_z(tw)$.
+\end{example}
+
+\begin{example}[espaços normados]
+Seja $(X,\|\cdot\|)$ um espaço normado e $z=0$. As geodésicas por $0$ incluem os segmentos $\alpha_t=tv$, e $d(\alpha_s,\beta_t)=\|sv-tw\|=d_0(s\alpha,t\beta)$ exatamente. O numerador da Definição~\ref{def:secmetrica} é identicamente zero, e $\Sec_0=0$ para todo par de segmentos. Isso vale mesmo que a norma não venha de um produto interno, caso em que $\langle\cdot,\cdot\rangle_0$ não é bilinear. A definição é infinitesimal e de segunda ordem, e não enxerga a falta de um produto interno.
+\end{example}
+
+\begin{example}[o toro plano]
+O toro plano $\T^n=\R^n/2\pi\Z^n$ é localmente isométrico a $\R^n$, então $\Sec\equiv0$ em todo ponto e todo plano. Ele não é, porém, não positivamente curvado no sentido de Busemann (convexidade da distância), porque duas geodésicas que saem de um ponto voltam a se encontrar. A definição métrica é local no ponto e não vê fenômenos globais.
+\end{example}
+
+\begin{example}[um cone com excesso de ângulo]\label{ex:cone}
+Seja $C_L$ o cone euclidiano sobre um círculo de comprimento $L>2\pi$: o espaço obtido colando os lados de um setor de ângulo $L$, com o vértice $o$. Longe de $o$ ele é plano, então $\Sec=0$. No vértice, as geodésicas são raios, e dois raios com ângulo intrínseco $\theta\in(0,\pi)$ entre si têm
+$$d(\alpha_s,\beta_t)^2=s^2+t^2-2st\cos\theta$$
+exatamente, pela geometria do plano (o setor de ângulo $\theta$ é isométrico a um setor plano). Também $d_o(s\alpha,t\beta)^2$ é dado pela mesma fórmula, então $\Sec_o=0$. Raios com ângulo $\geq\pi$ são linearmente dependentes no sentido da Definição~\ref{def:cone}. Portanto $\Sec\geq0$ em todo ponto de $C_L$. Mas $C_L$ \emph{não} tem curvatura $\geq0$ no sentido de Alexandrov: ele tem curvatura $\leq0$, e as geodésicas se ramificam no vértice, o que é proibido sob uma cota inferior.
+\end{example}
+
+O Exemplo~\ref{ex:cone} é a razão pela qual a recíproca do teorema da próxima seção não é automática.
+
+\section{Comparação com Alexandrov}
+
+\begin{definition}[Alexandrov, versão por dobradiças]
+Um espaço geodésico completo $(X,d)$ tem \emph{curvatura $\geq\kappa$} perto de $z$ se, numa vizinhança de $z$, para toda dobradiça formada por geodésicas $\alpha,\beta$ saindo de um ponto $p$ com ângulo $\angle_p(\alpha,\beta)$, vale
+$$d(\alpha_s,\beta_t)\leq\tilde d_\kappa\big(s|\dot\alpha|,t|\dot\beta|,\angle_p(\alpha,\beta)\big),$$
+em que $\tilde d_\kappa(a,b,\theta)$ é a distância entre as extremidades de uma dobradiça com lados $a,b$ e ângulo $\theta$ no plano-modelo de curvatura $\kappa$. A \emph{curvatura $\leq\kappa$} é a desigualdade contrária (para triângulos suficientemente pequenos).
+\end{definition}
+
+Essa é uma das formas equivalentes da definição (Burago--Burago--Ivanov, Capítulo 4, ou o livro de Alexander--Kapovitch--Petrunin). Em espaços de Alexandrov, o ângulo entre geodésicas existe como limite, e $d_z(\alpha,\beta)$ é dada pela lei dos cossenos euclidiana com esse ângulo.
+
+\begin{theorem}[Sturm, Teorema 2.4]\label{thm:alex}
+Se $(X,d)$ tem curvatura $\geq\kappa$ no sentido de Alexandrov perto de $z$, então $\underline\Sec_z(\alpha,\beta)\geq\kappa$ para todos $\alpha,\beta$ linearmente independentes. Se tem curvatura $\leq\lambda$, então $\overline\Sec_z(\alpha,\beta)\leq\lambda$.
+\end{theorem}
+
+\begin{proof}
+Faça o caso $\geq\kappa$. Pela comparação de dobradiças em $z$,
+$$d^2(\alpha_s,\beta_t)\leq\tilde d_\kappa\big(s|\dot\alpha|,t|\dot\beta|,\theta\big)^2,\qquad\theta=\angle_z(\alpha,\beta).$$
+No plano-modelo, a expansão do Exemplo~\ref{ex:esfera} (ou a sua análoga para $\kappa\leq0$) dá
+$$\tilde d_\kappa^2=s^2|\dot\alpha|^2+t^2|\dot\beta|^2-2st|\dot\alpha||\dot\beta|\cos\theta-\tfrac\kappa3s^2t^2|\dot\alpha|^2|\dot\beta|^2\sin^2\theta+o(s^2t^2).$$
+Os três primeiros termos são $d_z^2(s\alpha,t\beta)$, e $|\dot\alpha|^2|\dot\beta|^2\sin^2\theta=\Lambda_z(\alpha,\beta)$. Então
+$$d_z^2(s\alpha,t\beta)-d^2(\alpha_s,\beta_t)\geq\tfrac\kappa3s^2t^2\Lambda_z(\alpha,\beta)+o(s^2t^2),$$
+e dividir por $\tfrac13s^2t^2\Lambda_z$ e tomar o $\liminf$ dá $\underline\Sec_z\geq\kappa$. O caso $\leq\lambda$ é idêntico com as desigualdades invertidas.
+\end{proof}
+
+\textbf{A recíproca.} O Sturm deixa como desafio (Desafio 2.5) encontrar hipóteses sob as quais cotas da curvatura métrica em todo ponto impliquem cotas de Alexandrov. O Exemplo~\ref{ex:cone} mostra que alguma hipótese é necessária: ali $\Sec\geq0$ em todo ponto, mas a cota de Alexandrov $\geq0$ falha. O problema é o de sempre em geometria de comparação: passar de uma informação infinitesimal, ponto a ponto, a uma informação sobre triângulos inteiros. Numa variedade isso é o teorema de Toponogov, que usa a estrutura suave inteira (campos de Jacobi ao longo de toda a geodésica, não só perto do ponto). Em espaços singulares, os pontos ruins (como o vértice do cone) são exatamente onde a informação infinitesimal deixa de controlar o que acontece em volta.
+
+Para $\Pt(M)$, a recíproca não é o ponto que interessa à sua linha. O que interessa é \emph{calcular} $\Sec_\mu$ em medidas suaves e mostrar que é a curvatura de Lott.
+
+\sturm{Teorema 2.4 com a prova, Desafio 2.5 e Observação 2.6.}
+
+\section*{Exercícios}
+
+\begin{exercise}
+Refaça a prova da Proposição~\ref{prop:expansao} supondo só o Lema~\ref{lem:normais}. Onde exatamente se usa que a energia é estacionária na geodésica?
+\end{exercise}
+
+\begin{exercise}
+Faça a conta do Exemplo~\ref{ex:esfera} no plano hiperbólico, com a lei dos cossenos hiperbólica, e confira que o sinal do termo de quarta ordem se inverte.
+\end{exercise}
+
+\begin{exercise}
+No Exemplo~\ref{ex:cone}, calcule $\Sec_o(\alpha,\beta)$ para um cone com \emph{falta} de ângulo ($L<2\pi$). O que muda, e por que agora há cota de Alexandrov $\geq0$?
+\end{exercise}
+
+\begin{exercise}
+Leia a Observação 2.9 do Sturm, que propõe outra definição, com $d^2(\alpha_{\sqrt t},\beta_{\sqrt t})$. Por que ela não é equivalente à Definição~\ref{def:secmetrica}?
+\end{exercise}

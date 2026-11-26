@@ -1,0 +1,144 @@
+\chapter{O Teorema 3.24 por dentro}\label{cap:324}
+
+Este é o resultado que liga a definição métrica à fórmula de Lott. Em $\R^n$ a parte levantada é nula, porque $\R^n$ é plano, então tudo é parte torcida.
+
+\section{O enunciado}
+
+\begin{theorem}[Sturm, Teorema 3.24]\label{thm:324}
+Seja $\mu=\rho\,\mathcal L^n$ com $\rho\in C^\infty_c(\R^n)$, e $\varphi,\psi\in C^\infty_c(\{\rho>0\})$ com $\nabla\varphi,\nabla\psi$ linearmente independentes em $L^2(\mu)$. Então
+$$\Sec_\mu(\nabla\varphi,\nabla\psi)=\frac3\Lambda\,\delta^2\big(\nabla^2\psi\,\nabla\varphi\big),\qquad\delta^2(F):=\inf_{\eta\in C^\infty_c(\R^n)}\int|F-\nabla\eta|^2\,d\mu .$$
+\end{theorem}
+
+Na sua notação, $\delta^2(\nabla^2\psi\nabla\varphi)=\norm{(I-\Pi_\mu)\nabla^2\psi(\nabla\varphi)}^2_\mu=\norm{T_{\varphi\psi}}^2_\mu$, e o teorema diz $\Sec_\mu=3\norm{T_{\varphi\psi}}^2_\mu/\Gram_\mu$, que é a fórmula de Lott em $\R^n$.
+
+\textbf{Três observações sobre o enunciado.}
+\begin{enumerate}
+\item \emph{Simetria.} $\nabla^2\varphi\nabla\psi+\nabla^2\psi\nabla\varphi=\nabla\langle\nabla\varphi,\nabla\psi\rangle$ é um gradiente, então $\delta(\nabla^2\psi\nabla\varphi)=\delta(\nabla^2\varphi\nabla\psi)$. É o seu Fato A: $T_{\varphi\psi}=\tfrac12(I-\Pi_\mu)[\nabla\varphi,\nabla\psi]$.
+\item \emph{Dimensão um.} Em $\R$ todo campo é um gradiente, então $\delta\equiv0$ e $\Pt(\R)$ é plano, como no Exemplo~\ref{ex:reta}.
+\item \emph{O projetor.} O ínfimo é atingido em $\nabla\eta$ com $\eta=\Delta_\rho^{-1}\divg_\rho F$, isto é, $\nabla\eta=\Pi_\mu F$ (Observação 3.25 do Sturm).
+\end{enumerate}
+
+\section{A estratégia}
+
+Fixe $s=t$ por enquanto. Sejam
+$$p_t:=(\Id+t\nabla\varphi)_*\mu,\qquad q_t:=(\Id+t\nabla\psi)_*\mu,$$
+as duas geodésicas que saem de $\mu$. O mapa
+$$U_t:=(\Id+t\nabla\psi)\circ(\Id+t\nabla\varphi)^{-1}$$
+leva $p_t$ em $q_t$: é o transporte ``partícula por partícula'' do capítulo anterior. Seu custo é exatamente o termo tangente:
+$$\int|U_t(y)-y|^2\,dp_t(y)=\int\big|(x+t\nabla\psi(x))-(x+t\nabla\varphi(x))\big|^2\,d\mu(x)=t^2\norm{\nabla\varphi-\nabla\psi}^2_\mu,$$
+fazendo $y=x+t\nabla\varphi(x)$. Pela fatoração polar (Teorema~\ref{thm:polar}),
+$$U_t=T_t\circ S_t,$$
+com $T_t$ o mapa ótimo de $p_t$ para $q_t$ e $S_t$ preservando $p_t$. O custo de $T_t$ é $W_2^2(p_t,q_t)$. Então o numerador da definição é
+$$D(t):=t^2\norm{\nabla\varphi-\nabla\psi}^2_\mu-W_2^2(p_t,q_t)=\int|U_t-\Id|^2\,dp_t-\int|T_t-\Id|^2\,dp_t,$$
+a diferença entre o custo do mapa ``partícula por partícula'' e o do mapa ótimo. O trabalho é expandir os dois mapas até segunda ordem em $t$ e comparar.
+
+No exemplo da fatoração polar de matrizes (Exemplo~\ref{ex:polarmatriz}), $U_t$ é uma matriz, $T_t$ é a sua parte simétrica positiva e $S_t$ é a sua parte ortogonal. A prova abaixo é a versão não linear disso.
+
+\section{A prova, passo a passo}
+
+Escreva $f:=\psi-\varphi$.
+
+\paragraph{Passo 1: o mapa partícula por partícula.} A inversa de $\Id+t\nabla\varphi$ satisfaz $x=y-t\nabla\varphi(x)$, e iterando,
+$$(\Id+t\nabla\varphi)^{-1}(y)=y-t\nabla\varphi(y)+t^2\nabla^2\varphi(y)\nabla\varphi(y)+O(t^3).$$
+Aplicando $\Id+t\nabla\psi$ e expandindo $\nabla\psi(y-t\nabla\varphi(y)+\dots)=\nabla\psi(y)-t\nabla^2\psi(y)\nabla\varphi(y)+O(t^2)$,
+$$U_t=\Id+t\nabla f+t^2F_t,\qquad F_t=F_0+O(t),\qquad F_0:=\nabla^2(\varphi-\psi)\,\nabla\varphi .$$
+Note que $F_0=\nabla^2\varphi\nabla\varphi-\nabla^2\psi\nabla\varphi=\tfrac12\nabla|\nabla\varphi|^2-\nabla^2\psi\nabla\varphi$, então $(I-\Pi_\mu)F_0=-(I-\Pi_\mu)\nabla^2\psi\nabla\varphi$ e $\delta(F_0)=\delta(\nabla^2\psi\nabla\varphi)$.
+
+\paragraph{Passo 2: o mapa ótimo.} Pelo Teorema de Brenier, $T_t=\Id+\nabla\theta_t$ para algum potencial $\theta_t$. A afirmação que o Sturm faz aqui é:
+\begin{quote}
+\emph{$\theta_t$ é suave em $x$ e depende suavemente de $t$ perto de $0$, com $\theta_0=0$ e $\partial_t\theta_t|_{t=0}=f$.}
+\end{quote}
+Admitindo isso, escreve-se $\theta_t=tf+t^2\eta_t$ com $\eta_t=\eta_0+O(t)$ suave, e
+$$T_t=\Id+t\nabla f+t^2\nabla\eta_t .$$
+Por que $\partial_t\theta_t|_0=f$? Porque, em primeira ordem, $U_t=\Id+t\nabla f+O(t^2)$ já é um gradiente perturbando a identidade, e o mapa ótimo concorda com ele em primeira ordem: a diferença entre $U_t$ e $T_t$, que é a ``parte vertical'' $S_t$, só aparece na segunda ordem. A Seção~\ref{sec:regularidade} discute o que a afirmação exige.
+
+\paragraph{Passo 3: a projeção.} Como $S_t$ preserva $p_t$, para toda função teste $u\in C^1_c(\R^n)$,
+$$\int u\circ U_t\,dp_t=\int u\circ T_t\circ S_t\,dp_t=\int u\circ T_t\,dp_t .$$
+Expanda os dois lados em torno de $x$:
+$$u\big(x+t\nabla f+t^2F_t\big)-u\big(x+t\nabla f+t^2\nabla\eta_t\big)=t^2\big\langle\nabla u(x),F_0-\nabla\eta_0\big\rangle+O(t^3).$$
+(Os termos de primeira ordem e os de segunda ordem em $\nabla f$ são iguais dos dois lados e se cancelam.) Integrando contra $p_t$ e dividindo por $t^2$,
+$$\int\langle\nabla u,F_0-\nabla\eta_0\rangle\,dp_t=O(t),\qquad\text{logo}\qquad\int\langle\nabla u,F_0-\nabla\eta_0\rangle\,d\mu=0$$
+para toda $u$, porque $p_t\to p_0=\mu$. Isto diz que $F_0-\nabla\eta_0$ é ortogonal aos gradientes em $L^2(\mu)$:
+$$\nabla\eta_0=\Pi_\mu F_0,\qquad F_0-\nabla\eta_0=(I-\Pi_\mu)F_0 .$$
+\textbf{É aqui que a projeção sobre os gradientes, e portanto o tensor $T$ de Lott, entra na métrica.} Ela entra porque o que distingue $U_t$ de $T_t$ é uma composição com um mapa que preserva a medida, e o que um mapa que preserva a medida não muda são as integrais contra funções teste, isto é, a componente gradiente.
+
+\paragraph{Passo 4: uma ortogonalidade mais fina.} Para o Passo 5 vamos precisar de que $\int\langle\nabla f,F_t-\nabla\eta_t\rangle\,dp_t=O(t^2)$, uma ordem melhor do que o Passo 3 dá. Faça a expansão do Passo 3 em torno de $x+t\nabla f(x)$ em vez de $x$:
+$$u\big(x+t\nabla f+t^2F_t\big)-u\big(x+t\nabla f+t^2\nabla\eta_t\big)=t^2\big\langle\nabla u(x+t\nabla f(x)),F_t-\nabla\eta_t\big\rangle+O(t^4).$$
+Integrando,
+\begin{equation}\label{eq:1111}
+\int\big\langle\nabla u\circ(\Id+t\nabla f),F_t-\nabla\eta_t\big\rangle\,dp_t=O(t^2)\qquad\text{para toda }u.
+\end{equation}
+Em particular, como $\nabla u\circ(\Id+t\nabla f)=\nabla u+O(t)$,
+\begin{equation}\label{eq:2222}
+\int\langle\nabla g,F_t-\nabla\eta_t\rangle\,dp_t=O(t)\qquad\text{para toda }g.
+\end{equation}
+Agora tome $u=f$ em \eqref{eq:1111}. Como
+$$\nabla f(x+t\nabla f(x))=\nabla f+t\nabla^2f\nabla f+O(t^2)=\nabla\big(f+\tfrac t2|\nabla f|^2\big)+O(t^2),$$
+obtemos $\int\langle\nabla f,F_t-\nabla\eta_t\rangle\,dp_t+\tfrac t2\int\langle\nabla|\nabla f|^2,F_t-\nabla\eta_t\rangle\,dp_t=O(t^2)$, e o segundo termo é $t\cdot O(t)$ por \eqref{eq:2222}. Logo
+\begin{equation}\label{eq:3333}
+\int\langle\nabla f,F_t-\nabla\eta_t\rangle\,dp_t=O(t^2).
+\end{equation}
+
+\paragraph{Passo 5: o custo.} Agora
+\begin{align*}
+D(t)&=\int\Big[|t\nabla f+t^2F_t|^2-|t\nabla f+t^2\nabla\eta_t|^2\Big]\,dp_t\\
+&=2t^3\int\langle\nabla f,F_t-\nabla\eta_t\rangle\,dp_t+t^4\int\big(|F_t|^2-|\nabla\eta_t|^2\big)\,dp_t .
+\end{align*}
+Por \eqref{eq:3333}, o primeiro termo é $O(t^5)$. No segundo, escreva $|F_t|^2-|\nabla\eta_t|^2=|F_t-\nabla\eta_t|^2+2\langle\nabla\eta_t,F_t-\nabla\eta_t\rangle$, e por \eqref{eq:2222} com $g=\eta_0$ (e $\nabla\eta_t=\nabla\eta_0+O(t)$) a integral do último termo é $O(t)$. Logo
+$$D(t)=t^4\int|F_t-\nabla\eta_t|^2\,dp_t+O(t^5)=t^4\int|F_0-\nabla\eta_0|^2\,d\mu+O(t^5)=t^4\,\delta^2(F_0)+O(t^5).$$
+Dividindo por $t^4\Lambda/3$ e usando $\delta(F_0)=\delta(\nabla^2\psi\nabla\varphi)$, o limite com $s=t$ é o do Teorema~\ref{thm:324}.
+
+\paragraph{Passo 6: dois parâmetros.} Dada uma sequência $(s_\ell,t_\ell)$ com $s_\ell/t_\ell\to a$, troca-se $\varphi$ por $(s_\ell/t_\ell)\varphi$ e repete-se o argumento com $s=t$, precisando de que os restos $O(t^5)$ sejam uniformes em $\ell$. O Sturm diz que isso ``é facilmente verificado''. Faz sentido, porque todas as constantes dependem continuamente de $\varphi$, mas isso depende da mesma regularidade do Passo 2.
+
+\sturm{Teorema 3.24, Observação 3.25 e a prova, passos (i) a (vi). As equações \eqref{eq:1111}, \eqref{eq:2222} e \eqref{eq:3333} são as que ele numera como (1111), (2222) e (3333).}
+
+\section{Onde está a regularidade}\label{sec:regularidade}
+
+A prova usa, em todos os passos, que os restos $O(t^k)$ são controlados. Isso exige que $\theta_t$, e portanto $\eta_t$, seja de classe $C^3$ (pelo menos) uniformemente em $t$, e que dependa de forma diferenciável de $t$. No artigo, isso é uma frase do Passo 2: ``por teoria de regularidade elíptica''.
+
+O que está por trás é a equação de Monge--Ampère. Se $T=\Id+\nabla\theta$ leva $p=\rho_p\,dx$ em $q=\rho_q\,dx$, então
+$$\rho_q\big(x+\nabla\theta(x)\big)\,\det\big(I+\nabla^2\theta(x)\big)=\rho_p(x).$$
+Para $p=q$ a solução é $\theta=0$. Linearizando em $\theta=0$ na direção $h$:
+$$\frac{d}{d\varepsilon}\Big|_0\Big[\rho\big(x+\varepsilon\nabla h\big)\det\big(I+\varepsilon\nabla^2h\big)\Big]=\langle\nabla\rho,\nabla h\rangle+\rho\,\Delta h=\divg(\rho\nabla h).$$
+O linearizado é o operador $h\mapsto\divg(\rho\nabla h)$, que é $\rho$ vezes o laplaciano ponderado $\Delta_\mu$. Se ele for invertível entre espaços adequados (por exemplo de $C^{2,\alpha}$ com média zero em $C^\alpha$ com média zero), o teorema da função implícita dá $\theta_t$ suave em $t$, e é isso que a frase do Sturm resume.
+
+\textbf{A minha avaliação.} Em $\R^n$, com $\rho$ de suporte compacto, isso não é imediato: $\rho$ se anula na fronteira do suporte, o operador $\divg(\rho\nabla\cdot)$ degenera ali, e a teoria de regularidade de Caffarelli para Monge--Ampère pede densidades limitadas inferiormente em domínios convexos. A hipótese $\varphi,\psi\in C^\infty_c(\{\rho>0\})$ ajuda, mas o mapa ótimo é global e não há garantia imediata de que ele seja a identidade perto da fronteira do suporte. Num espaço compacto sem fronteira e com $\rho>0$ em toda parte, como o toro com uma densidade suave positiva, essa dificuldade não existe: $\Delta_\mu$ é um operador elíptico uniforme, invertível nas funções de média zero, e a teoria de Schauder se aplica. É por isso que o toro é, analiticamente, um lugar \emph{melhor} que $\R^n$ para este teorema.
+
+\section{O exemplo gaussiano: o teorema em dimensão finita}
+
+Tome $\mu=N(0,I)$, a gaussiana padrão em $\R^n$ (que não tem suporte compacto, mas aqui tudo é explícito), e potenciais quadráticos
+$$\varphi(x)=\tfrac12\langle Ax,x\rangle,\qquad\psi(x)=\tfrac12\langle Bx,x\rangle,\qquad A,B\ \text{simétricas}.$$
+Então $\nabla\varphi=Ax$, $\nabla\psi=Bx$, e as geodésicas ficam gaussianas:
+$$p_t=N\big(0,(I+tA)^2\big),\qquad q_t=N\big(0,(I+tB)^2\big).$$
+Tudo se passa no subespaço das gaussianas, onde $W_2$ é a distância de Bures--Wasserstein (Exemplo~\ref{ex:gaussianas}).
+
+\textbf{O lado de Lott.} Aqui $\nabla^2\psi\nabla\varphi=BAx$. Um campo linear $Cx$ se decompõe como $C^{\mathrm{sim}}x+C^{\mathrm{as}}x$, partes simétrica e antissimétrica. A parte simétrica é um gradiente, $\nabla\tfrac12\langle C^{\mathrm{sim}}x,x\rangle$. A antissimétrica é ortogonal a todos os gradientes em $L^2(\mu)$: com $\gamma$ a densidade gaussiana,
+$$\divg(\gamma Kx)=\gamma\big(\tr K-\langle x,Kx\rangle\big)=0\quad\text{para }K\text{ antissimétrica}.$$
+Logo $\delta^2(Cx)=\int|C^{\mathrm{as}}x|^2\,d\mu=\norm{C^{\mathrm{as}}}^2_{HS}$. Com $C=BA$, $C^{\mathrm{as}}=\tfrac12(BA-AB)$, e
+$$\delta^2(\nabla^2\psi\nabla\varphi)=\tfrac14\norm{[A,B]}^2_{HS}.$$
+Como $\norm{\nabla\varphi}^2_\mu=\int|Ax|^2d\mu=\norm{A}^2_{HS}$, o Teorema~\ref{thm:324} prevê
+$$\Sec_\mu(A,B)=\frac34\,\frac{\norm{[A,B]}^2_{HS}}{\norm{A}^2_{HS}\norm{B}^2_{HS}-\langle A,B\rangle^2_{HS}}.$$
+
+\textbf{O lado métrico, explícito.} O mapa partícula por partícula é linear, $U_t=(I+tB)(I+tA)^{-1}$, e a sua fatoração polar é a decomposição polar da matriz relativa à gaussiana $p_t$. A parte ortogonal, $S_t$, é uma ``rotação'' que preserva $p_t$, e a parte simétrica positiva é o mapa ótimo. A diferença de custo é
+$$D(t)=t^2\norm{A-B}^2_{HS}-W_{BW}^2\big((I+tA)^2,(I+tB)^2\big),$$
+e conferi numericamente, com matrizes simétricas aleatórias $3\times3$, que $D(t)/t^4\to\tfrac14\norm{[A,B]}^2_{HS}$, com erro de ordem $t$.
+
+\textbf{A leitura.} Este exemplo é o Teorema 3.24 em dimensão finita, e a submersão de Otto em dimensão finita: o grupo $GL(n)$ dos mapas lineares, com a métrica $L^2(\mu)$ (que é a de Frobenius e é plana), se projeta sobre as gaussianas, e a fibra sobre $\mu$ é o grupo ortogonal $O(n)$, os mapas lineares que preservam $\mu$. O tensor de integrabilidade de O'Neill dessa submersão, calculado nas direções $Ax$ e $Bx$, é $\tfrac12[A,B]$ projetado na direção vertical, isto é, nas matrizes antissimétricas, e a curvatura é três vezes o quadrado da norma desse tensor, dividido pelo Gram. A curvatura das gaussianas é toda ``torção'', e aparece exatamente quando as duas direções não comutam. Em dimensão um, tudo comuta, e as gaussianas formam um semiplano plano.
+
+\section*{Exercícios}
+
+\begin{exercise}
+Refaça o Passo 1 sem olhar, incluindo o termo $t^2\nabla^2\varphi\nabla\varphi$ da inversa.
+\end{exercise}
+
+\begin{exercise}
+No Passo 3, explique por que os termos de segunda ordem $\tfrac{t^2}2\nabla^2u(\nabla f,\nabla f)$ se cancelam entre os dois lados.
+\end{exercise}
+
+\begin{exercise}
+No exemplo gaussiano com $n=2$, tome $A=\mathrm{diag}(1,-1)$ e $B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Calcule $[A,B]$, o Gram e a curvatura prevista. Depois calcule $D(t)$ diretamente pela fórmula de Bures--Wasserstein, com a ajuda de um computador, e confira.
+\end{exercise}
+
+\begin{exercise}
+Verifique a afirmação sobre o linearizado de Monge--Ampère: derive $\rho(x+\varepsilon\nabla h)\det(I+\varepsilon\nabla^2h)$ em $\varepsilon=0$.
+\end{exercise}

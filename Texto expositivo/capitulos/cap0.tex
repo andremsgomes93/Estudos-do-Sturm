@@ -1,0 +1,71 @@
+\chapter{A pergunta}\label{cap:pergunta}
+
+\section{Curvatura sem coordenadas}
+
+\begin{definition}
+Seja $(M,g)$ uma variedade riemanniana, $z\in M$ e $v,w\in T_zM$ linearmente independentes. A \emph{curvatura seccional} do plano gerado por $v$ e $w$ é
+$$K_z(v,w)=\frac{\langle R(v,w)w,v\rangle}{|v|^2|w|^2-\langle v,w\rangle^2}.$$
+\end{definition}
+
+Essa definição depende de toda a maquinaria da geometria riemanniana: conexão, derivadas segundas, o tensor $R$. Nada disso existe num espaço métrico qualquer. E muitos espaços que aparecem naturalmente não são variedades: quocientes por ações com pontos fixos (os orbifolds e os espaços de órbitas da sua tese), limites de Gromov--Hausdorff de variedades, grafos, e o espaço de medidas de probabilidade com a distância de Wasserstein, que é o assunto aqui.
+
+A pergunta que este texto acompanha é: \emph{o que significa a curvatura seccional de um plano, num ponto, num espaço que só tem uma distância?}
+
+Há duas respostas clássicas, e nenhuma delas é exatamente a que queremos.
+
+\textbf{Alexandrov: comparação de triângulos.} Um espaço geodésico tem curvatura $\geq\kappa$ no sentido de Alexandrov se seus triângulos geodésicos são ``mais gordos'' que os triângulos de mesmos lados no plano-modelo de curvatura $\kappa$, e curvatura $\leq\kappa$ se são ``mais magros''. Isso define \emph{cotas} de curvatura, não um \emph{valor} de curvatura num plano. É uma informação global (ou ao menos local, mas sobre vizinhanças, não sobre um ponto) e é uniforme em todas as direções.
+
+\textbf{Ricci sintético: convexidade da entropia.} Lott--Villani e Sturm (2006) definiram ``$\mathrm{Ric}\geq K$'' para espaços métricos com medida pela convexidade da entropia ao longo das geodésicas de Wasserstein. Isso é uma condição sobre médias de curvaturas seccionais, não sobre um plano.
+
+Faltava uma noção que fizesse para a curvatura seccional o que a definição riemanniana faz: um número associado a um ponto e a um plano, calculado só com a distância. O artigo do Sturm de 2026 propõe exatamente isso, e o Capítulo~\ref{cap:distancia} mostra que a ideia é muito simples.
+
+\section{Por que o espaço de Wasserstein}
+
+\begin{definition}
+Seja $M$ uma variedade riemanniana completa com distância $d$. O \emph{espaço de Wasserstein} $\Pt(M)$ é o conjunto das medidas de probabilidade de Borel $\mu$ em $M$ com $\int d(x_0,x)^2d\mu(x)<\infty$, com a distância
+$$W_2(\mu,\nu)^2=\inf\Big\{\int_{M\times M}d(x,y)^2\,d\pi(x,y):\ \pi\in\Cpl(\mu,\nu)\Big\},$$
+em que $\Cpl(\mu,\nu)$ é o conjunto dos \emph{acoplamentos}, as medidas em $M\times M$ com marginais $\mu$ e $\nu$.
+\end{definition}
+
+Esse espaço importa por três razões, e as três explicam por que a pergunta sobre a curvatura seccional dele é natural.
+
+\textbf{Ele parece uma variedade riemanniana.} Otto (2001) observou que, em medidas com densidade suave e positiva, $\Pt(M)$ se comporta formalmente como uma variedade riemanniana de dimensão infinita. Os vetores tangentes são os gradientes $\nabla\varphi$, com produto interno $\int\langle\nabla\varphi,\nabla\psi\rangle\,d\mu$, e as geodésicas são as interpolações de deslocamento de McCann. Nessa estrutura, a equação do calor é o fluxo gradiente da entropia, e muitas outras equações de evolução dissipativas também são fluxos gradientes. Essa estrutura é a de uma submersão riemanniana do grupo de difeomorfismos sobre $\Pinf$, como nas suas notas.
+
+\textbf{Ele registra a geometria de $M$.} A convexidade da entropia ao longo das geodésicas de $\Pt(M)$ caracteriza cotas inferiores de Ricci de $M$ (von Renesse--Sturm). E $\Pt(M)$ tem curvatura $\geq0$ no sentido de Alexandrov se e somente se $M$ tem curvatura seccional $\geq0$ (Lott--Villani, Sturm). Se $M$ não tem curvatura $\geq0$, $\Pt(M)$ não tem cota inferior alguma, e cotas superiores praticamente nunca existem.
+
+\textbf{Ele tem uma fórmula de curvatura formal.} Lott (2008) calculou o tensor de curvatura da métrica de Otto em $\Pinf$, as medidas com densidade suave positiva numa variedade fechada. O numerador da curvatura seccional do plano gerado por $\nabla\varphi$ e $\nabla\psi$ é
+$$N_\mu(\varphi,\psi)=\int_M\langle R(\nabla\varphi,\nabla\psi)\nabla\psi,\nabla\varphi\rangle\,d\mu+3\norm{T_{\varphi\psi}}^2_\mu,\qquad T_{\varphi\psi}=(I-\Pi_\mu)\big(\nabla^2\psi(\nabla\varphi)\big),$$
+com $\Pi_\mu$ a projeção ortogonal em $L^2(\mu)$ sobre os gradientes. O primeiro termo é uma média da curvatura de $M$. O segundo é o termo de O'Neill da submersão de Otto.
+
+\section{O que faltava, e onde o Sturm entra}
+
+A fórmula de Lott é rigorosa como afirmação sobre a métrica de Otto em $\Pinf$, mas essa métrica é uma construção sobre um subconjunto denso de $\Pt(M)$, com uma estrutura suave escolhida. A distância de $W_2$ é a mesma, mas a curvatura de Lott não tinha, até 2026, uma interpretação em termos só de $W_2$. Em particular, não se sabia dizer em que sentido métrico ``a curvatura de $\Pt(M)$ num plano é $N_\mu/\Gram_\mu$''.
+
+O artigo do Sturm faz três coisas que importam aqui:
+\begin{enumerate}
+\item define a curvatura seccional de um espaço geodésico qualquer, num ponto e num par de direções, por um limite que envolve só a distância (Capítulo~\ref{cap:distancia});
+\item aplica isso a $\Pt(M)$, com o espaço tangente adequado, e decompõe a curvatura em uma \emph{parte levantada}, que vem da curvatura de $M$, e uma \emph{parte torcida}, que é sempre $\geq0$ (Capítulo~\ref{cap:sturm});
+\item calcula a parte torcida em $\R^n$, para densidades suaves de suporte compacto, e reencontra exatamente o termo de O'Neill da fórmula de Lott (Capítulo~\ref{cap:324}).
+\end{enumerate}
+
+\section{Onde os seus resultados entram}
+
+O Sturm afirma, como fato conhecido, que a curvatura de $\Pt(M)$ se anula quando $M$ tem dimensão um (Observação 5.9). O seu artigo do círculo mostra que isso é falso no círculo: em toda densidade suave positiva, a curvatura métrica de $\Pt(S^1)$ existe, tem forma fechada e é positiva em todo plano que não seja isotrópico para uma forma simplética. A razão é topológica: o círculo tem $H^1\neq0$, e a curvatura vive inteira na parte harmônica do termo de O'Neill.
+
+O seu artigo dos grupos compactos estuda a fórmula de Lott em $P^\infty(G)$ e prova, por via métrica, o valor da curvatura nos planos de um caractere, mas só na medida de Haar.
+
+Entre esses dois resultados há uma lacuna precisa, que é o assunto do Capítulo~\ref{cap:toro}: provar que, em toda densidade suave positiva no toro $\T^n$ e em todo plano, a curvatura métrica do Sturm existe e é igual a $N_\mu/\Gram_\mu$. Isso estenderia o teorema do Sturm em $\R^n$ ao toro, o seu teorema do círculo a qualquer dimensão, e o seu corolário métrico dos grupos a toda medida e todo plano no toro.
+
+\section{O plano do texto}
+
+\begin{itemize}
+\item O Capítulo~\ref{cap:distancia} explica como a curvatura de uma variedade aparece na expansão da distância e define a curvatura seccional métrica. Ele compara a definição com Alexandrov e mostra por que a recíproca do Teorema 2.4 do Sturm é delicada.
+\item O Capítulo~\ref{cap:wasserstein} apresenta o mínimo de transporte ótimo necessário: acoplamentos, o teorema de Brenier, geodésicas, os dois espaços tangentes, e exemplos que se calculam até o fim (a reta e as gaussianas).
+\item O Capítulo~\ref{cap:sturm} define a curvatura do Sturm em $\Pt(M)$ e prova a decomposição em parte levantada e parte torcida, com a leitura pela submersão de Otto.
+\item O Capítulo~\ref{cap:324} prova o Teorema 3.24 com todas as contas, mostra onde está a regularidade de Monge--Ampère que a prova usa sem demonstrar, e faz um exemplo gaussiano em que a fórmula se confere explicitamente.
+\item O Capítulo~\ref{cap:toro} leva tudo ao toro e formula o problema.
+\end{itemize}
+
+\begin{exercise}
+Leia a introdução do Sturm (Seção 1) depois deste capítulo e identifique onde ele situa a definição em relação a Alexandrov e a Lott. Que parte da introdução trata de Hellinger--Kantorovich, que este texto deixa de fora?
+\end{exercise}

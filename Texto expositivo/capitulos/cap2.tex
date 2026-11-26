@@ -1,0 +1,137 @@
+\chapter{O espaço de Wasserstein como espaço geodésico}\label{cap:wasserstein}
+
+Para aplicar a Definição~\ref{def:secmetrica} a $\Pt(M)$, precisamos de três coisas: as geodésicas, o espaço tangente e a distância nele. Este capítulo apresenta o mínimo de transporte ótimo necessário para isso, com exemplos calculados até o fim.
+
+\section{Acoplamentos e mapas ótimos}
+
+\begin{definition}
+Dados $\mu,\nu\in\Pt(M)$, um acoplamento $\pi\in\Cpl(\mu,\nu)$ é \emph{ótimo} se realiza o ínfimo na definição de $W_2(\mu,\nu)$. Um mapa mensurável $T\colon M\to M$ é um \emph{mapa de transporte} de $\mu$ para $\nu$ se $T_*\mu=\nu$, e é \emph{ótimo} se o acoplamento $(\Id,T)_*\mu$ é ótimo.
+\end{definition}
+
+Acoplamentos ótimos sempre existem (compacidade fraca e semicontinuidade do custo). Mapas ótimos existem quando $\mu$ é regular.
+
+\begin{theorem}[Brenier]\label{thm:brenier}
+Seja $\mu\in\Pt(\R^n)$ absolutamente contínua. Para todo $\nu\in\Pt(\R^n)$ existe um único mapa ótimo de $\mu$ para $\nu$, e ele é da forma $T=\nabla\Phi$ com $\Phi\colon\R^n\to\R$ convexa.
+\end{theorem}
+
+\begin{theorem}[McCann]\label{thm:mccann}
+Seja $M$ uma variedade riemanniana compacta e $\mu\in\Pt(M)$ absolutamente contínua. Para todo $\nu$ existe um único mapa ótimo, da forma $T(x)=\exp_x(-\nabla\theta(x))$, com $\theta$ uma função $c$-côncava em $M$, para o custo $c=d^2/2$.
+\end{theorem}
+
+No toro plano isso diz: $T(x)=x-\nabla\theta(x)$ módulo $2\pi\Z^n$, com $\theta$ \emph{periódica}. Esse ponto vai ser decisivo no Capítulo~\ref{cap:toro}.
+
+O teorema de Brenier tem uma forma mais geral, que é a que o Sturm usa.
+
+\begin{theorem}[fatoração polar de Brenier]\label{thm:polar}
+Seja $p\in\Pt(\R^n)$ absolutamente contínua e $U\colon\R^n\to\R^n$ com $U\in L^2(p)$ e $U_*p$ absolutamente contínua. Então $U$ se escreve de modo único como
+$$U=T\circ S,$$
+com $T=\nabla\Phi$, $\Phi$ convexa, o mapa ótimo de $p$ para $U_*p$, e $S$ um mapa que preserva $p$, isto é, $S_*p=p$.
+\end{theorem}
+
+\begin{example}[a fatoração polar de matrizes]\label{ex:polarmatriz}
+Seja $p=N(0,I)$ a gaussiana padrão em $\R^n$ e $U(x)=Lx$ com $L$ invertível. Escreva a decomposição polar $L=PO$, com $P$ simétrica positiva e $O$ ortogonal. Então $S(x)=Ox$ preserva $p$, porque a gaussiana padrão é invariante por rotações, e $T(x)=Px=\nabla(\tfrac12\langle Px,x\rangle)$ é gradiente de uma função convexa. A fatoração polar de Brenier é, neste caso, exatamente a decomposição polar de matrizes. Guarde este exemplo: ele é o modelo de dimensão finita de tudo o que segue.
+\end{example}
+
+\section{Geodésicas: a interpolação de deslocamento}
+
+\begin{definition}
+Um espaço métrico $(X,d)$ é \emph{geodésico} se, para todos $x,y$, existe uma curva $\gamma\colon[0,1]\to X$ com $\gamma_0=x$, $\gamma_1=y$ e $d(\gamma_s,\gamma_t)=|t-s|\,d(x,y)$. Tal curva é uma \emph{geodésica (minimizante, com velocidade constante)}.
+\end{definition}
+
+\begin{proposition}[McCann]
+Se $\mu$ é absolutamente contínua e $T(x)=\exp_x(-\nabla\theta(x))$ é o mapa ótimo para $\nu$, então
+$$\mu_t:=(T_t)_*\mu,\qquad T_t(x):=\exp_x(-t\nabla\theta(x)),$$
+é uma geodésica de $\Pt(M)$ de $\mu$ a $\nu$. Em $\R^n$, $T_t=(1-t)\Id+tT$.
+\end{proposition}
+
+A curva $\mu_t$ é a \emph{interpolação de deslocamento}: cada partícula anda ao longo de uma geodésica de $M$ até o seu destino ótimo, com velocidade constante. A recíproca é a que importa para nós: se $\varphi$ é suave e $t$ é pequeno, $t\varphi$ é $c$-côncava (ou $\Id+t\nabla\varphi$ é gradiente de uma convexa, em $\R^n$), então $s\mapsto\exp(s\nabla\varphi)_*\mu$, $s\in[0,t]$, é uma geodésica. Isso dá as curvas $\alpha_s$ que entram na definição de curvatura.
+
+\section{Dois exemplos que se calculam até o fim}
+
+\begin{example}[a reta é plana]\label{ex:reta}
+Em $M=\R$, para $\mu\in\Pt(\R)$ seja $F_\mu$ a função de distribuição e $F_\mu^{-1}\colon(0,1)\to\R$ sua inversa generalizada (a função quantil). O acoplamento monótono é ótimo, e
+$$W_2(\mu,\nu)^2=\int_0^1\big|F_\mu^{-1}(m)-F_\nu^{-1}(m)\big|^2\,dm.$$
+Ou seja, $\mu\mapsto F_\mu^{-1}$ é uma \emph{isometria} de $\Pt(\R)$ sobre o cone convexo das funções não decrescentes em $L^2(0,1)$. Um subconjunto convexo de um espaço de Hilbert é plano em todos os sentidos: as geodésicas são segmentos e o numerador da Definição~\ref{def:secmetrica} é identicamente zero. Logo $\Sec\equiv0$ em $\Pt(\R)$.
+\end{example}
+
+\begin{example}[as gaussianas]\label{ex:gaussianas}
+As gaussianas centradas $N(0,\Sigma)$ em $\R^n$ formam um subconjunto geodesicamente convexo de $\Pt(\R^n)$, e nele
+$$W_2\big(N(0,\Sigma_1),N(0,\Sigma_2)\big)^2=\tr\Sigma_1+\tr\Sigma_2-2\tr\big(\Sigma_1^{1/2}\Sigma_2\Sigma_1^{1/2}\big)^{1/2},$$
+a \emph{distância de Bures--Wasserstein}. Em dimensão um, $W_2(N(m_1,\sigma_1^2),N(m_2,\sigma_2^2))^2=(m_1-m_2)^2+(\sigma_1-\sigma_2)^2$, e as gaussianas formam um semiplano euclidiano, coerente com a reta ser plana. Em dimensão $n\geq2$ a geometria é curvada, e o Capítulo~\ref{cap:324} calcula sua curvatura pela definição do Sturm (Takatsu, 2011, estudou essa geometria em detalhe).
+\end{example}
+
+\section{O espaço tangente, primeira versão: gradientes}
+
+\begin{definition}[espaço tangente analítico]\label{def:tana}
+Para $\mu\in\Pt(M)$,
+$$\Tana_\mu:=\overline{\{\nabla\varphi:\varphi\in C^\infty_c(M)\}}^{L^2(\mu)}\subset L^2(M,\mu;TM),$$
+com o produto interno $\langle V,W\rangle_\mu=\int_M\langle V,W\rangle\,d\mu$ e a exponencial $\exp_\mu(V):=\exp(V)_*\mu$, em que $\exp(V)(x)=\exp_x(V(x))$.
+\end{definition}
+
+Por que gradientes? Uma curva suave $\mu_t$ satisfaz a equação de continuidade $\partial_t\mu_t+\divg(\mu_tv_t)=0$ para algum campo de velocidades $v_t$, mas esse campo não é único: pode-se somar qualquer $w$ com $\divg(\mu_tw)=0$, que move a massa sem alterar a medida. A fórmula de Benamou--Brenier diz que
+$$W_2(\mu_0,\mu_1)^2=\inf\Big\{\int_0^1\!\!\int_M|v_t|^2\,d\mu_t\,dt:\ \partial_t\mu_t+\divg(\mu_tv_t)=0\Big\},$$
+e, entre todos os campos que produzem a mesma $\partial_t\mu_t$, o de menor norma em $L^2(\mu_t)$ é o que é ortogonal aos de divergência nula, isto é, o que está no fecho dos gradientes. Os gradientes são as velocidades ``sem desperdício''. Essa é exatamente a decomposição horizontal/vertical da submersão de Otto: os gradientes são o espaço horizontal, os campos com $\divg(\mu w)=0$ são o vertical.
+
+\section{O espaço tangente, segunda versão: medidas tangentes}
+
+Em medidas singulares, os gradientes não bastam.
+
+\begin{example}[uma massa que se divide]\label{ex:divide}
+Em $\R$, seja $\mu=\delta_0$ e $\nu=\tfrac12(\delta_{-1}+\delta_1)$. A geodésica de $\mu$ a $\nu$ é $\mu_t=\tfrac12(\delta_{-t}+\delta_t)$: metade da massa vai para a esquerda e metade para a direita. A velocidade em $x=0$ teria de ser $-1$ e $+1$ ao mesmo tempo, então não existe campo $V$ com $\exp_\mu(tV)=\mu_t$. O espaço tangente analítico em $\delta_0$ é só $T_0\R=\R$ (campos são avaliados num ponto só), e não contém essa direção.
+\end{example}
+
+A saída é deixar que uma direção tangente seja uma \emph{distribuição de velocidades} em cada ponto.
+
+\begin{definition}[medidas tangentes]\label{def:medtang}
+Uma \emph{medida tangente} em $\mu$ é uma medida $P$ em $TM$ cuja primeira marginal (a projeção no ponto base) é $\mu$. Desintegrando, $P=\int P_x\,d\mu(x)$, com $P_x$ uma medida em $T_xM$. Definimos $|P|_\mu^2=\int|v|^2dP$, $tP:=(x,v)\mapsto(x,tv)$ aplicado a $P$, $\exp(P):=$ o empurrado de $P$ por $(x,v)\mapsto\exp_x(v)$, e
+$$W_\mu(P,Q)^2:=\inf\Big\{\int_M\!\!\int_{T_xM\times T_xM}|v-w|^2\,dN_x(v,w)\,d\mu(x):\ N_x\in\Cpl(P_x,Q_x)\Big\}.$$
+\end{definition}
+
+Em $W_\mu$, o ponto base $x$ fica fixo: compara-se a distribuição de velocidades em cada ponto com a do outro vetor no \emph{mesmo} ponto. No Exemplo~\ref{ex:divide}, a direção de $\delta_0$ para $\nu$ é $P=\tfrac12(\delta_{-1}+\delta_1)$ em $T_0\R$.
+
+\begin{definition}[espaço tangente geométrico]
+$\Tgeo_\mu$ é o fecho, em $(W_\mu)$, das medidas tangentes $P$ com velocidades limitadas e tais que $t\mapsto\exp(tP)$ é geodésica minimizante para $t$ pequeno.
+\end{definition}
+
+Um campo $V\in\Tana_\mu$ dá a medida tangente $P=\delta_{V(x)}\,d\mu(x)$, e essa inclusão é isométrica. O fato que nos libera da segunda versão é:
+
+\begin{theorem}[Gigli]\label{thm:gigli}
+Se $\mu$ é absolutamente contínua, $\Tana_\mu$ e $\Tgeo_\mu$ coincidem.
+\end{theorem}
+
+Como a sua linha trata de medidas com densidade suave, você pode pensar sempre em $\Tana_\mu$, isto é, em gradientes $\nabla\varphi$. As medidas tangentes aparecem no Sturm porque ele quer uma definição que valha também em medidas singulares, como as de Dirac.
+
+\sturm{Subseção 3.1 inteira: Definição 3.1, Exemplo 3.3, Definição 3.4 e Teoremas 3.5 a 3.7, todos citados de Gigli (2011) sem prova.}
+
+\section{Dicionário entre o Sturm e os seus textos}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{tabular}{p{6cm}p{8cm}}
+\textbf{Sturm} & \textbf{seus textos}\\
+\hline
+$\Pt(M)$, escrito $\mathcal P_2(M)$ & $P_2(M)$, e $\Pinf$ para densidades suaves positivas\\
+$\Tana_\mu$, campo $\nabla\varphi$ & $T_\mu\Pinf$, vetor $V_\varphi$\\
+$|P|_\mu$, $\langle P,Q\rangle_\mu$, $\Lambda$ & $\norm{V_\varphi}_\mu$, $\langle V_\varphi,V_\psi\rangle_\mu$, $\Gram_\mu(\varphi,\psi)$\\
+$W_\mu(sP,tQ)$ para campos & $\norm{s\nabla\varphi-t\nabla\psi}_{L^2(\mu)}$\\
+$\exp_\mu(t\nabla\varphi)$ & a interpolação $(E^\varphi_t)_*\mu$, $E^\varphi_t(x)=\exp_x(t\nabla\varphi(x))$\\
+$\delta^2(F)$ & $\norm{(I-\Pi_\mu)F}^2_\mu$\\
+$\divg_\rho$, $\Delta_\rho$ & $\divg_\mu$, $\Delta_\mu$\\
+$e_k$, plano de $e_k$ e $e_{-k}$ & $c_k,s_k$, plano de Fourier $(V_{c_k},V_{s_k})$\\
+\end{tabular}
+\end{center}
+
+\section*{Exercícios}
+
+\begin{exercise}
+Prove que $\mu\mapsto F_\mu^{-1}$ é uma isometria de $\Pt(\R)$ sobre as funções não decrescentes em $L^2(0,1)$, admitindo que o acoplamento monótono é ótimo.
+\end{exercise}
+
+\begin{exercise}
+No Exemplo~\ref{ex:polarmatriz}, troque $p$ por $N(0,\Sigma)$. Quais mapas lineares preservam $p$? Qual é a decomposição polar de Brenier de $x\mapsto Lx$?
+\end{exercise}
+
+\begin{exercise}
+No Exemplo~\ref{ex:divide}, calcule $W_\mu(P,Q)$ para $P=\tfrac12(\delta_{-1}+\delta_1)$ e $Q=\delta_1$, ambos em $T_0\R$, e confira com $W_2(\exp(tP),\exp(tQ))$.
+\end{exercise}

@@ -1,0 +1,97 @@
+\chapter{O toro}\label{cap:toro}
+
+Este capítulo leva a prova do Capítulo~\ref{cap:324} ao toro plano $\T^n=\R^n/2\pi\Z^n$ e formula o problema. Ele \emph{não} resolve o problema. Ele organiza o que muda, o que precisa ser provado e quais ferramentas devem servir. As afirmações sobre o que deve funcionar são a minha avaliação, não resultados verificados.
+
+\section{O que se espera}
+
+\begin{definition}
+Para $\mu=\rho\,dx\in P^\infty(\T^n)$ e $\varphi,\psi\in C^\infty(\T^n)$ com $\nabla\varphi,\nabla\psi$ independentes, a \emph{curvatura de Lott} do plano é
+$$\overline K_\mu(\varphi,\psi)=\frac{3\norm{T_{\varphi\psi}}^2_\mu}{\Gram_\mu(\varphi,\psi)},\qquad T_{\varphi\psi}=(I-\Pi_\mu)\nabla^2\psi(\nabla\varphi),$$
+sem termo de base, porque o toro é plano.
+\end{definition}
+
+\textbf{Problema.} \emph{Provar que, para toda $\mu\in P^\infty(\T^n)$ e todos $\varphi,\psi$ como acima, a curvatura de Sturm $\Sec_\mu(\nabla\varphi,\nabla\psi)$ existe e é igual a $\overline K_\mu(\varphi,\psi)$.}
+
+O que já se sabe:
+\begin{itemize}
+\item em $n=1$, isto é, no círculo, é o seu artigo do círculo, em toda densidade e até com $s,t$ independentes;
+\item na medida uniforme e nos planos de Fourier $(c_k,s_k)$, é o Corolário 5.7 do seu artigo dos grupos, por redução ao círculo;
+\item na medida uniforme e nos planos de dois modos de Fourier em posição genérica, o Sturm calcula a curvatura no Teorema 6.20, e o seu artigo dos grupos confere a concordância com a fórmula de Lott (Observação 6.9, com a correção de dois sinais do Lema 6.2 dele);
+\item em $\R^n$, para densidades de suporte compacto, é o Teorema 3.24 do Sturm.
+\end{itemize}
+
+\section{O que muda no toro, passo a passo}
+
+Siga a prova do Capítulo~\ref{cap:324}.
+
+\paragraph{A exponencial e o Passo 1.} No toro plano, $\exp_x(v)=x+v$ módulo $2\pi\Z^n$. Para $\varphi$ suave e $t$ pequeno, $\Id+t\nabla\varphi$ é um difeomorfismo do toro (ele é homotópico à identidade e é perturbação pequena dela em $C^1$). A expansão do Passo 1 é local e vale igual, com $\nabla\varphi$ periódico.
+
+\paragraph{O suporte compacto desaparece.} Em $\R^n$ ele era necessário para a medida ser de probabilidade e para integrar por partes. No toro não há fronteira, e $\rho>0$ em toda parte. Toda a dificuldade de degenerescência da Seção~\ref{sec:regularidade} some.
+
+\paragraph{A fatoração polar e o Passo 2.} A versão do Teorema~\ref{thm:polar} em variedades compactas é de McCann (2001): todo mapa $U$ com $U_*p=q$, para $p,q$ absolutamente contínuas, se escreve $U=T\circ S$, com $T$ o mapa ótimo e $S$ preservando $p$. Pelo Teorema~\ref{thm:mccann}, no toro,
+$$T(x)=x+\nabla\theta(x)\pmod{2\pi\Z^n},\qquad\theta\ \textbf{periódica}.$$
+Esse é o ponto que muda tudo. Em $\R^n$, ``gradiente'' quer dizer gradiente de qualquer função. No toro, o mapa ótimo é a identidade mais o gradiente de uma função \emph{no toro}. Uma translação $x\mapsto x+c$, por exemplo, não é dessa forma, porque $c=\nabla(c\cdot x)$ e $c\cdot x$ não é periódica.
+
+\paragraph{A projeção e o Passo 3.} A identidade $\int u\circ U_t\,dp_t=\int u\circ T_t\,dp_t$ vale para funções teste $u$ no toro, isto é, periódicas. A conclusão do Passo 3 passa a ser: $F_0-\nabla\eta_0$ é ortogonal em $L^2(\mu)$ aos gradientes de funções periódicas, com $\eta_0$ periódica. Logo
+$$F_0-\nabla\eta_0=(I-\Pi_\mu)F_0,$$
+em que agora $\Pi_\mu$ é a projeção sobre os gradientes \emph{exatos} no toro. O complemento ortogonal desses gradientes contém, além da parte coexata, a \emph{parte harmônica}: os representantes $\mu$-harmônicos das classes de cohomologia, um espaço de dimensão $b_1(\T^n)=n$. Na medida uniforme, eles são os campos constantes, isto é, as translações.
+
+Isso é exatamente o que se espera. A parte harmônica é a curvatura topológica do seu artigo do círculo e das notas do caso geral, e ela aparece no lado métrico porque o mapa ótimo no toro não pode absorver translações. Em $\R^n$ a parte harmônica não existe, porque $H^1(\R^n)=0$.
+
+\paragraph{Os Passos 4 e 5.} São expansões de Taylor e integrações contra funções teste periódicas. Não usam nada de $\R^n$ além do que já foi dito. Devem passar sem mudança, desde que a regularidade do Passo 2 esteja garantida.
+
+\paragraph{O Passo 6.} Igual ao de $\R^n$, com a mesma ressalva.
+
+\section{A regularidade no toro}
+
+O ingrediente que falta é a afirmação do Passo 2: o potencial ótimo $\theta_t$ entre $p_t$ e $q_t$ é suave e depende suavemente de $t$. No toro, as ferramentas devem ser as seguintes.
+
+\begin{enumerate}
+\item \textbf{Existência e estrutura.} Cordero-Erausquin (1999): entre medidas absolutamente contínuas no toro, o mapa ótimo é $x\mapsto\nabla\Phi(x)$ com $\Phi$ convexa em $\R^n$ e $\Phi-\tfrac12|x|^2$ periódica. É a versão periódica do teorema de Brenier.
+\item \textbf{Regularidade.} Para densidades suaves e positivas no toro, $\Phi$ é suave. Isso vem da teoria de regularidade para Monge--Ampère (Caffarelli), que no toro, sem fronteira e com densidades limitadas inferiormente, se aplica sem as dificuldades de $\R^n$. Uma referência de entrada é o livro de Figalli, \emph{The Monge--Ampère Equation and Its Applications}.
+\item \textbf{Dependência em $t$.} O teorema da função implícita aplicado à equação
+$$\mathcal F(t,\theta):=\rho_{q_t}(x+\nabla\theta)\det(I+\nabla^2\theta)-\rho_{p_t}(x)=0$$
+em espaços de Hölder de funções periódicas com média zero. Em $(t,\theta)=(0,0)$, a derivada em $\theta$ é $h\mapsto\divg(\rho\nabla h)$. No toro, com $\rho>0$ suave, esse operador é elíptico uniforme, seu núcleo são as constantes, e ele é um isomorfismo de $C^{2,\alpha}$ com média zero sobre $C^\alpha$ com média zero (teoria de Schauder mais a alternativa de Fredholm). Isso deve dar $\theta_t$ suave em $t$ com $\theta_0=0$.
+\end{enumerate}
+
+Uma sutileza a conferir: o teorema da função implícita dá \emph{uma} solução $\theta_t$ perto de $0$, mas o Passo 2 precisa do potencial do mapa \emph{ótimo}. É preciso verificar que a solução encontrada é a ótima, por exemplo porque $I+\nabla^2\theta_t$ é positiva definida para $t$ pequeno, o que torna $\tfrac12|x|^2+\theta_t$ convexa, e pela unicidade de Cordero-Erausquin.
+
+\section{Um caso-teste: os planos de Fourier na medida uniforme}
+
+Antes de atacar o caso geral, vale entender o caso que já está provado, pelo caminho deste capítulo. Na medida uniforme, para o plano de $c_k=\cos(k\cdot x)$ e $s_k=\sin(k\cdot x)$:
+\begin{itemize}
+\item $[\nabla c_k,\nabla s_k]=|k|^2k$ é um campo \emph{constante}, então $T_{c_ks_k}$ é puramente harmônico;
+\item o seu artigo dos grupos prova a curvatura métrica $3|k|^2$ reduzindo ao círculo pela projeção $x\mapsto k\cdot x$.
+\end{itemize}
+Pela prova do Capítulo~\ref{cap:324}, isso deveria aparecer assim: $F_0-\nabla\eta_0$ é um campo constante múltiplo de $k$, e o mapa $S_t$ da fatoração polar é, em segunda ordem, uma translação na direção $k$. É a rotação do círculo, agora como translação do toro.
+
+\begin{exercise}
+Faça essa conta: calcule $F_0$ para $\varphi=c_k$, $\psi=s_k$ na medida uniforme, decomponha em gradiente mais constante, e confira que $\delta^2(F_0)\cdot3/\Gram=3|k|^2$.
+\end{exercise}
+
+\section{O plano de ataque}
+
+Na ordem que me parece natural:
+\begin{enumerate}
+\item Reler a prova do Teorema 3.24 do Sturm até conseguir refazê-la no quadro (Capítulo~\ref{cap:324}).
+\item Fazer o caso-teste da seção anterior pelos passos da prova, sem usar a redução ao círculo.
+\item Estabelecer a regularidade do Passo 2 no toro: existência e unicidade do mapa ótimo, suavidade, e dependência suave em $t$ pelo teorema da função implícita. É a parte que exige estudo novo (Monge--Ampère e Schauder no toro).
+\item Repetir os Passos 3 a 5 no toro e identificar o resultado com a fórmula de Lott completa, parte harmônica e parte coexata.
+\item Tratar os dois parâmetros, e ver se o limite vale até com $s,t$ independentes, como no círculo.
+\end{enumerate}
+
+Se tudo fechar, o enunciado é: \emph{para toda $\mu\in P^\infty(\T^n)$ e todos $\varphi,\psi$, a curvatura métrica de Sturm existe e é igual à curvatura de Lott.} Depois disso, as extensões naturais são as variedades fechadas planas (quocientes do toro), os grupos de Lie compactos com métrica bi-invariante, onde o seu artigo já tem toda a parte de Otto, e as variedades com curvatura, onde a parte levantada deixa de ser nula e a regularidade de Monge--Ampère depende da condição de Ma--Trudinger--Wang.
+
+\section*{Exercícios}
+
+\begin{exercise}
+Mostre que, no toro, uma translação $x\mapsto x+c$ com $c\notin2\pi\Z^n$ não é da forma $x\mapsto x+\nabla\theta(x)$ com $\theta$ periódica (dica: integre o deslocamento contra a medida de Lebesgue). Conclua que, se $\mu$ tem densidade positiva em todo o toro, a translação por um $c$ pequeno e não nulo nunca é o mapa ótimo de $\mu$ para a sua transladada. O que muda se $\mu$ se anula num aberto? (Lembre que o mapa ótimo só é determinado $\mu$-quase sempre.)
+\end{exercise}
+
+\begin{exercise}
+Calcule a derivada em $\theta$ de $\mathcal F(t,\theta)$ em $(0,0)$ e confira que é $h\mapsto\divg(\rho\nabla h)$. Por que o núcleo são as constantes, e por que a imagem são as funções de média zero?
+\end{exercise}
+
+\begin{exercise}
+Leia o Teorema 6.20 e o Corolário 6.21 do Sturm e compare com a Proposição 6.8 do seu artigo dos grupos. Refaça à mão um caso não genérico do Lema 6.2 dele para confirmar os sinais.
+\end{exercise}
