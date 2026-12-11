@@ -165,7 +165,7 @@ Os exemplos que interessam são espaços de funções suaves. Para descrevê-los
 \item Todo espaço de Banach, com $\norm{\cdot}_k=\norm{\cdot}$ para todo $k$.
 \item $C^\infty(M,\R^b)$, com
 $$\norm{f}_k:=\max_{i\leq N}\ \max_{|\alpha|\leq k}\ \sup_{\kappa_i(K_i)}\big|\partial^\alpha(f\circ\kappa_i^{-1})\big| .$$
-Em palavras, escreve-se $f$ em cada carta, $f\circ\kappa_i^{-1}$, que é uma função num aberto de $\R^m$, toma-se o supremo das suas derivadas parciais de ordem até $k$ no compacto $\kappa_i(K_i)$, e depois o máximo sobre as cartas.
+Aqui $\alpha=(\alpha_1,\dots,\alpha_m)$ é um \emph{multi-índice}, isto é, uma $m$-upla de inteiros não negativos, com $|\alpha|:=\alpha_1+\dots+\alpha_m$ e $\partial^\alpha:=\partial_1^{\alpha_1}\cdots\partial_m^{\alpha_m}$, a derivada parcial de ordem $|\alpha|$ que deriva $\alpha_j$ vezes na $j$-ésima coordenada. A mesma notação vale para funções num aberto de qualquer $\R^a$. Em palavras, escreve-se $f$ em cada carta, $f\circ\kappa_i^{-1}$, que é uma função num aberto de $\R^m$, toma-se o supremo das suas derivadas parciais de ordem até $k$ no compacto $\kappa_i(K_i)$, e depois o máximo sobre as cartas.
 Convergir nesse espaço é convergir uniformemente com todas as derivadas, em cartas. A completude vem de que um limite uniforme de funções $C^k$ cujas derivadas até a ordem $k$ convergem uniformemente é $C^k$. Outro atlas dá uma família de seminormas equivalente, pela regra da cadeia, de modo que a topologia não depende da escolha.
 \item Se $L\subseteq\R^a$ é compacto e é o fecho do seu interior, $C^\infty(L,\R^b)$ é o espaço das funções suaves no interior de $L$ cujas derivadas se estendem continuamente a $L$, com $\norm{F}_k:=\max_{|\alpha|\leq k}\sup_L|\partial^\alpha F|$.
 \end{enumerate}
