@@ -123,13 +123,15 @@ O exemplo de Hopf mostra o fenômeno central: a base pode ser mais curvada que o
 Queremos um espaço total de geometria simples, que se projete sobre $\Pinf$. A ideia é olhar não para as medidas, mas para as maneiras de produzi-las: cada difeomorfismo $\varphi$ de $M$ empurra uma medida de referência numa medida $\varphi_*\mu_0$. Os difeomorfismos são ``as posições das partículas'', e a medida é ``a densidade dessas partículas''. Muitas configurações de partículas produzem a mesma densidade, e é daí que virão as fibras. Fixe $\mu_0\in\Pinf$.
 
 \begin{definition}
-$\Diff(M)$ é o grupo dos difeomorfismos suaves de $M$. O espaço tangente em $\varphi$ é
-$$T_\varphi\Diff(M)=\{U\colon M\to TM\ \text{suave}:U(x)\in T_{\varphi(x)}M\}=\{X\circ\varphi:X\in\Vect(M)\}.$$
-A \emph{métrica $L^2(\mu_0)$} é
+$\Diff(M)$ é o grupo dos difeomorfismos suaves de $M$, com a sua estrutura de variedade de Fréchet (Subseção~\ref{ssec:frechet} e Proposição~\ref{prop:diff-lie}). O espaço tangente em $\varphi$ dessa estrutura é
+$$T_\varphi\Diff(M)=\Gamma(\varphi^*TM)=\{U\colon M\to TM\ \text{suave}:U(x)\in T_{\varphi(x)}M\}=\{X\circ\varphi:X\in\Vect(M)\},$$
+com a topologia de Fréchet de $\Gamma(\varphi^*TM)$, isto é, a da convergência uniforme de todas as derivadas. A \emph{métrica $L^2(\mu_0)$} é
 $$\langle U,W\rangle_\varphi:=\int_M\big\langle U(x),W(x)\big\rangle_{\varphi(x)}\,d\mu_0(x).$$
 \end{definition}
 
-Um vetor tangente em $\varphi$ atribui a cada partícula $x$ uma velocidade no ponto onde ela está, $\varphi(x)$. O sentido preciso em que $\Diff(M)$ é uma variedade, e por que o espaço tangente tem essa forma, está na Subseção~\ref{ssec:frechet}. Até lá, a descrição acima basta. A métrica é a energia cinética total dessas velocidades, com cada partícula pesando o que $\mu_0$ lhe atribui. Para $U=X\circ\varphi$ e $W=Y\circ\varphi$, a mudança de variáveis dá
+Há, portanto, duas topologias em $T_\varphi\Diff(M)$. A de Fréchet vem da estrutura de variedade, e é nela que se fazem as derivadas das Seções 2 a 4. A da norma $L^2(\mu_0)$ vem da métrica, e é bem mais grossa: dois campos podem estar próximos em $L^2$ e ter derivadas muito diferentes. A métrica é contínua na topologia de Fréchet, mas não a induz, e é isso que faz dela uma métrica \emph{fraca} (Definição~\ref{def:fraca}). O completamento de $T_\varphi\Diff(M)$ na norma $L^2(\mu_0)$ é o espaço $L^2(M,\mu_0;\varphi^*TM)$ dos campos mensuráveis ao longo de $\varphi$, que não é um espaço tangente de $\Diff(M)$.
+
+Um vetor tangente em $\varphi$ atribui a cada partícula $x$ uma velocidade no ponto onde ela está, $\varphi(x)$. A métrica é a energia cinética total dessas velocidades, com cada partícula pesando o que $\mu_0$ lhe atribui. Para $U=X\circ\varphi$ e $W=Y\circ\varphi$, a mudança de variáveis dá
 \begin{equation}\label{eq:metrica-push}
 \langle X\circ\varphi,Y\circ\varphi\rangle_\varphi=\int_M\langle X,Y\rangle\,d(\varphi_*\mu_0).
 \end{equation}
