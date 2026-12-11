@@ -61,13 +61,13 @@
 
 Estas notas respondem a uma pergunta: de onde vêm as fórmulas do cálculo de Otto? A conexão de Lott, o tensor $T_{\varphi\psi}$, o termo $3\norm{T}^2$ no numerador da curvatura e a equação das geodésicas aparecem na literatura como resultados de contas: em Lott (2008) e, em linguagem intrínseca, em Gomes, Rodrigues e San Martin (2026). A tese destas notas é que todas elas são uma única coisa vista de vários ângulos: a geometria de uma submersão riemanniana. O espaço de medidas $\Pinf$, com a métrica de Otto, é a base de uma submersão cujo espaço total é o grupo de difeomorfismos de $M$, com uma métrica $L^2$ de geometria muito simples. Cada fórmula de Otto é a fórmula correspondente da teoria de O'Neill, que é a teoria clássica das submersões riemannianas.
 
-O caminho é o seguinte. A Seção 1 revisa o que se usa da teoria de O'Neill e explica cada enunciado. A Seção 2 descreve a estrutura de variedade de Fréchet do grupo de difeomorfismos, constrói o espaço total e mostra que a sua geometria é ``a de $M$ ponto a ponto''. A Seção 3 faz o mesmo com a base $\Pinf$, constrói a submersão e identifica os espaços vertical e horizontal. A Seção 4 deduz, uma a uma, as fórmulas de Otto e Lott. A Seção 5 olha os casos da reta, do círculo e do toro e mostra onde a topologia de $M$ entra. A Seção 6 pergunta qual é o alcance da submersão. Ela mostra que a submersão só enxerga $\Pinf$, com uma topologia que não é a de $W_2$, e a seção mostra como o quadro se estende a todo $P(M)$ quando se troca o espaço total ou a medida de referência. A Seção 7 faz o balanço do que a submersão diz e do que ela não diz sobre a geometria de Wasserstein. A Seção 8 separa o que é formal do que é rigoroso e faz a ponte com o artigo de Sturm. A Seção 9 é uma nota histórica, organizada para situar o estado da arte. O Apêndice A reúne o que é preciso saber sobre espaços e variedades de Fréchet.
+O caminho é o seguinte. A Seção~\ref{sec:oneill} revisa o que se usa da teoria de O'Neill e explica cada enunciado. A Seção~\ref{sec:frechet} desenvolve a análise em espaços de Fréchet e constrói, com provas, a estrutura de grupo de Lie de Fréchet do grupo de difeomorfismos e a estrutura de variedade de $\Pinf$. A Seção~\ref{sec:total} põe a métrica $L^2$ no grupo de difeomorfismos e mostra que a sua geometria é ``a de $M$ ponto a ponto''. A Seção~\ref{sec:submersao} constrói a submersão e identifica os espaços vertical e horizontal. A Seção~\ref{sec:consequencias} deduz, uma a uma, as fórmulas de Otto e Lott. A Seção~\ref{sec:exemplos} olha os casos da reta, do círculo e do toro e mostra onde a topologia de $M$ entra. A Seção~\ref{sec:alcance} pergunta qual é o alcance da submersão. Ela mostra que a submersão só enxerga $\Pinf$, com uma topologia que não é a de $W_2$, e como o quadro se estende a todo $P(M)$ quando se troca o espaço total ou a medida de referência. A Seção~\ref{sec:balanco} faz o balanço do que a submersão diz e do que ela não diz sobre a geometria de Wasserstein. A Seção~\ref{sec:formal} separa o que é formal do que é rigoroso e faz a ponte com o artigo de Sturm. A Seção~\ref{sec:historia} é uma nota histórica, organizada para situar o estado da arte.
 
-\textbf{Aviso sobre rigor.} Tudo o que se passa em $\Diff(M)$ é formal: é a geometria riemanniana de dimensão finita aplicada sem justificativa a uma variedade de Fréchet com uma métrica fraca. As fórmulas obtidas em $\Pinf$ estão provadas rigorosamente por outros caminhos (Seção 8). A submersão é o mapa que explica por que elas têm a forma que têm. Os modelos da Seção 6 (o levantamento lagrangiano, as medidas empíricas e as gaussianas) são, ao contrário, inteiramente rigorosos.
+\textbf{Aviso sobre rigor.} As estruturas de variedade de $\Diff(M)$ e de $\Pinf$ são construídas com provas na Seção~\ref{sec:frechet}. O que é formal é a geometria riemanniana: a teoria de O'Neill, que é de dimensão finita, aplicada a variedades de Fréchet com métricas fracas, sem verificar todas as suas hipóteses (Subseção~\ref{fr:fracas}). As fórmulas obtidas em $\Pinf$ estão provadas rigorosamente por outros caminhos (Seção~\ref{sec:formal}). A submersão é o mapa que explica por que elas têm a forma que têm. Os modelos da Seção~\ref{sec:alcance} (o levantamento lagrangiano, as medidas empíricas e as gaussianas) são, ao contrário, inteiramente rigorosos.
 
 \textbf{Convenções.} $M$ é uma variedade riemanniana fechada e conexa, com conexão de Levi-Civita $\nabla$, curvatura $R(X,Y)=\nabla_X\nabla_Y-\nabla_Y\nabla_X-\nabla_{[X,Y]}$ e medida de volume $\vol$. $\Pinf$ é o conjunto das medidas de probabilidade $\mu=\rho\,\vol$ com $\rho$ suave e positiva. $\Vect(M)$ é o espaço dos campos suaves. Para $\mu\in\Pinf$, $\divg_\mu Z:=\rho^{-1}\divg(\rho Z)$, e $\Pi_\mu$ é a projeção ortogonal de $L^2(M,\mu;TM)$ sobre o fecho dos gradientes $\{\nabla f:f\in C^\infty(M)\}$. Identificamos campos e $1$-formas pela métrica quando conveniente, como em Gomes, Rodrigues e San Martin (2026).
 
-\section{Revisão: submersões riemannianas}
+\section{Revisão: submersões riemannianas}\label{sec:oneill}
 
 Esta seção reúne os quatro fatos da teoria de O'Neill que serão usados: como a conexão da base se obtém da do espaço total, o que é o tensor $A$, a fórmula da curvatura e o comportamento das geodésicas horizontais. A ideia geral é que, numa submersão riemanniana, a base é ``o espaço total visto só nas direções transversais às fibras''. Quase tudo na base se calcula subindo ao espaço total, fazendo a conta lá e projetando de volta.
 
@@ -89,7 +89,7 @@ $$A_UW:=\mathsf H\,\tnabla_{\mathsf HU}(\mathsf VW)+\mathsf V\,\tnabla_{\mathsf 
 O tensor $T$ é a segunda forma fundamental das fibras, e $A$ mede a não integrabilidade da distribuição horizontal.
 \end{definition}
 
-Para não haver confusão com o tensor $T_{\varphi\psi}$ de Gomes, Rodrigues e San Martin (2026), que aparece na Seção 4, escreveremos $T^{\mathrm{ON}}$ para o tensor $T$ de O'Neill a partir daqui. Ele não aparece na curvatura da base e não terá papel abaixo. O protagonista é $A$. A proposição seguinte reúne o que precisamos dele e da submersão.
+Para não haver confusão com o tensor $T_{\varphi\psi}$ de Gomes, Rodrigues e San Martin (2026), que aparece na Seção~\ref{sec:consequencias}, escreveremos $T^{\mathrm{ON}}$ para o tensor $T$ de O'Neill a partir daqui. Ele não aparece na curvatura da base e não terá papel abaixo. O protagonista é $A$. A proposição seguinte reúne o que precisamos dele e da submersão.
 
 \begin{proposition}[O'Neill]\label{prop:oneill}
 Sejam $\tX,\tY$ campos horizontais.
@@ -104,7 +104,7 @@ $$g\big(R^B(X,Y)Y,X\big)=\tilde g\big(\tR(\tX,\tY)\tY,\tX\big)+3\,\big|A_{\tX}\t
 
 Cada item merece uma leitura.
 
-O item (i) diz que $A$ tem duas expressões. A primeira, $\mathsf V\tnabla_{\tX}\tY$, mede quanto a derivada de um campo horizontal escapa para a vertical. A segunda, $\tfrac12\mathsf V[\tX,\tY]$, mede a componente vertical do colchete, isto é, a obstrução de Frobenius para que $\cH$ seja integrável. As duas coincidem porque a parte simétrica de $\tnabla_{\tX}\tY$ é horizontal. Essa igualdade vai reaparecer na Seção 4 como uma identidade entre hessianas e colchetes de gradientes (Proposição~\ref{prop:A}).
+O item (i) diz que $A$ tem duas expressões. A primeira, $\mathsf V\tnabla_{\tX}\tY$, mede quanto a derivada de um campo horizontal escapa para a vertical. A segunda, $\tfrac12\mathsf V[\tX,\tY]$, mede a componente vertical do colchete, isto é, a obstrução de Frobenius para que $\cH$ seja integrável. As duas coincidem porque a parte simétrica de $\tnabla_{\tX}\tY$ é horizontal. Essa igualdade vai reaparecer na Seção~\ref{sec:consequencias} como uma identidade entre hessianas e colchetes de gradientes (Proposição~\ref{prop:A}).
 
 O item (ii) é a receita para a conexão da base: derive no espaço total e projete no horizontal.
 
@@ -116,32 +116,409 @@ O item (iv) diz que as geodésicas da base são as projeções das geodésicas h
 Na fibração de Hopf $S^3\to S^2(\tfrac12)$, o espaço total tem curvatura $1$ e, para $\tX,\tY$ horizontais ortonormais, $|A_{\tX}\tY|=1$. A base tem curvatura $1+3=4$, que é a da esfera de raio $\tfrac12$.
 \end{example}
 
-O exemplo de Hopf mostra o fenômeno central: a base pode ser mais curvada que o espaço total, e o excesso é todo devido à torção da distribuição horizontal. Guarde este exemplo. Na Seção 5, o espaço de medidas do círculo terá exatamente essa estrutura, com o espaço total trocado por um espaço plano. Com os quatro fatos da Proposição~\ref{prop:oneill} em mãos, o resto das notas consiste em construir a submersão certa e aplicá-los.
+O exemplo de Hopf mostra o fenômeno central: a base pode ser mais curvada que o espaço total, e o excesso é todo devido à torção da distribuição horizontal. Guarde este exemplo. Na Seção~\ref{sec:exemplos}, o espaço de medidas do círculo terá exatamente essa estrutura, com o espaço total trocado por um espaço plano. Com os quatro fatos da Proposição~\ref{prop:oneill} em mãos, o resto das notas consiste em construir a submersão certa e aplicá-los.
 
-\section{O espaço total: difeomorfismos com a métrica $L^2$}
+\section{Espaços e variedades de Fréchet}\label{sec:frechet}
 
-Esta seção constrói o espaço total da submersão. A Subseção~\ref{ssec:frechet} diz em que sentido o grupo dos difeomorfismos é uma variedade, e a Subseção~\ref{ssec:metricaL2} introduz a métrica $L^2$ e mostra que a sua geometria é a de $M$, partícula por partícula.
+O resto das notas usa o grupo $\Diff(M)$ e o espaço $\Pinf$ como se fossem variedades riemannianas: fala de espaços tangentes, deriva campos de vetores, calcula colchetes e conexões. Esta seção dá sentido preciso a esse vocabulário. Os dois objetos são variedades modeladas em espaços de Fréchet, e não em espaços de Banach, e boa parte da intuição de dimensão finita continua valendo nesse quadro, mas não toda. O objetivo é construir, de modo linear e com provas, a estrutura de grupo de Lie de Fréchet de $\Diff(M)$ e a estrutura de variedade de $\Pinf$, e registrar com exemplos o que deixa de valer.
 
-\subsection{A estrutura de Fréchet de $\Diff(M)$}\label{ssec:frechet}
+O caminho é o seguinte. A Subseção~\ref{fr:espacos} define os espaços de Fréchet e mostra que $C^\infty(M)$ não é de Banach. A Subseção~\ref{fr:calculo} desenvolve o cálculo diferencial e prova as suas regras básicas. A Subseção~\ref{fr:variedades} define variedades, subvariedades e grupos de Lie de Fréchet. A Subseção~\ref{fr:composicao} prova o resultado analítico que sustenta todo o resto: operadores de composição são suaves. As Subseções~\ref{fr:cmm} e~\ref{fr:diff} constroem a variedade $C^\infty(M,M)$ e o grupo de Lie $\Diff(M)$. A Subseção~\ref{fr:pinf} trata $\Pinf$. A Subseção~\ref{fr:falhas} mostra o que falha em dimensão infinita e enuncia o teorema de Nash--Moser, que é o substituto da função inversa. A Subseção~\ref{fr:fracas} discute as métricas riemannianas fracas, que são as que aparecem nas notas. As referências para esta seção são Hamilton (1982), Kriegl e Michor (1997) e Michor (1980).
 
-Antes de pôr uma métrica em $\Diff(M)$, é preciso dizer em que sentido ele é uma variedade, porque o resto das notas usa o seu espaço tangente, deriva campos nele e calcula colchetes. Esta subseção dá o essencial. As definições completas, os exemplos de falha e o teorema de Nash--Moser estão no Apêndice~\ref{app:frechet}.
+\subsection{Espaços de Fréchet}\label{fr:espacos}
 
-O modelo local dessas variedades é um \emph{espaço de Fréchet}: um espaço vetorial completo cuja topologia é dada por uma sequência de seminormas, e não por uma norma. O exemplo que importa é $C^\infty(M)$, com as seminormas $\norm{f}_k=\sum_{j\leq k}\sup_M|\nabla^jf|$, que não é um espaço de Banach com norma nenhuma (Proposição~\ref{prop:nao-normavel}). O cálculo diferencial é o de Hamilton: derivadas direcionais, com a exigência de que dependam continuamente do ponto e da direção ao mesmo tempo (Subseção~\ref{app:calculo}). A regra da cadeia vale, e com ela todo o vocabulário básico (espaço tangente, diferencial, fibrados) passa sem mudança. O que \emph{não} passa são o teorema da função inversa e o teorema de existência e unicidade para equações diferenciais (Subseção~\ref{app:falhas}). O substituto do primeiro é o teorema de Nash--Moser (Teorema~\ref{thm:nash-moser}). Esse é o primeiro ponto em que a geometria de dimensão infinita pede mais cuidado do que a Seção 1 sugere.
+Começamos pelas seminormas, que fazem o papel que a norma faz num espaço de Banach.
 
-A estrutura de $\Diff(M)$ está construída na Subseção~\ref{app:aplicacoes}, e o resultado é o seguinte. O espaço $C^\infty(M,M)$ é uma variedade de Fréchet, com cartas dadas pela exponencial ponto a ponto: perto de $\varphi$, toda aplicação se escreve como $x\mapsto\exp_{\varphi(x)}X(x)$ para um único campo $X$ ao longo de $\varphi$ (Proposição~\ref{prop:cmn}). O grupo $\Diff(M)$ é aberto em $C^\infty(M,M)$, o seu espaço tangente em $\varphi$ é $\Gamma(\varphi^*TM)=\{X\circ\varphi:\ X\in\Vect(M)\}$, e a composição e a inversão são suaves (Proposição~\ref{prop:diff-lie}). Assim $\Diff(M)$ é um grupo de Lie de Fréchet, com álgebra de Lie $\Vect(M)$. É essa estrutura que dá sentido ao espaço tangente e às derivadas usadas no resto desta seção e nas Seções 3 e 4. Mas pouco da teoria de Lie de dimensão finita sobrevive. A exponencial $X\mapsto\mathrm{Fl}^X_1$ é suave e tem derivada invertível na origem, e mesmo assim não é localmente sobrejetora: já em $\Diff(S^1)$ há difeomorfismos arbitrariamente próximos da identidade que não pertencem a nenhum subgrupo a um parâmetro (Exemplo~\ref{ex:inversa-falha}).
+\begin{definition}
+Uma \emph{seminorma} num espaço vetorial real $F$ é uma função $\norm{\cdot}\colon F\to[0,\infty)$ com $\norm{f+g}\leq\norm{f}+\norm{g}$ e $\norm{cf}=|c|\norm{f}$. Ela pode se anular em vetores não nulos. Um \emph{espaço de Fréchet graduado} é um espaço vetorial $F$ com uma sequência de seminormas
+$$\norm{f}_0\leq\norm{f}_1\leq\norm{f}_2\leq\cdots$$
+tal que (a) $\norm{f}_k=0$ para todo $k$ implica $f=0$, e (b) $F$ é completo para a métrica
+$$d(f,g):=\sum_{k\geq0}2^{-k}\min\big(1,\norm{f-g}_k\big).$$
+\end{definition}
 
-\subsection{A métrica $L^2$ e a geometria do espaço total}\label{ssec:metricaL2}
+Uma sequência $f_j$ converge a $f$ se e somente se $\norm{f_j-f}_k\to0$ para cada $k$ fixo, e os conjuntos $\{f:\norm{f-f_0}_k<\varepsilon\}$ formam uma base de vizinhanças convexas de $f_0$. A métrica $d$ é só um artifício para falar de completude: o que importa é a família de seminormas, e todas as estimativas são feitas com ela. A condição de crescimento não é restrição, porque, dada uma família enumerável qualquer, os máximos $\max_{i\leq k}$ formam uma família crescente com a mesma topologia. Um subespaço vetorial fechado de um espaço de Fréchet, com as mesmas seminormas, é um espaço de Fréchet.
+
+Os exemplos que interessam são espaços de funções suaves. Para descrevê-los, fixe de uma vez por todas um atlas finito $\{(U_i,x_i)\}_{i=1}^{I}$ de $M$ e compactos $K_i\subseteq U_i$ cujos interiores cobrem $M$.
+
+\begin{example}\label{ex:frechet}
+\begin{enumerate}[label=(\arabic*)]
+\item Todo espaço de Banach, com $\norm{\cdot}_k=\norm{\cdot}$ para todo $k$.
+\item $C^\infty(M,\R^b)$, com
+$$\norm{f}_k:=\max_{i\leq I}\ \max_{|\alpha|\leq k}\ \sup_{x_i(K_i)}\big|\partial^\alpha(f\circ x_i^{-1})\big| .$$
+Convergir nesse espaço é convergir uniformemente com todas as derivadas, em cartas. A completude vem de que um limite uniforme de funções $C^k$ cujas derivadas até a ordem $k$ convergem uniformemente é $C^k$. Outro atlas dá uma família de seminormas equivalente, pela regra da cadeia, de modo que a topologia não depende da escolha.
+\item Se $L\subseteq\R^a$ é compacto e é o fecho do seu interior, $C^\infty(L,\R^b)$ é o espaço das funções suaves no interior de $L$ cujas derivadas se estendem continuamente a $L$, com $\norm{F}_k:=\max_{|\alpha|\leq k}\sup_L|\partial^\alpha F|$.
+\item $C^\infty([-1,1])$ é o caso particular $L=[-1,1]$ do exemplo anterior.
+\item $\R^{\mathbb N}$, as sequências reais quaisquer, com $\norm{x}_k=\max_{i\leq k}|x_i|$. Convergência é convergência coordenada a coordenada.
+\end{enumerate}
+\end{example}
+
+O ponto essencial é que esses espaços, exceto o primeiro, não são de Banach com norma nenhuma.
+
+\begin{proposition}\label{prop:nao-normavel}
+Se $\dim M\geq1$, nenhuma norma induz a topologia de $C^\infty(M)$.
+\end{proposition}
+
+\begin{proof}
+Num espaço normado, a bola unitária $B$ é uma vizinhança de $0$ \emph{limitada}: para toda vizinhança $V$ de $0$ existe $c>0$ com $cB\subseteq V$. Basta então mostrar que nenhuma vizinhança de $0$ em $C^\infty(M)$ é limitada. Toda vizinhança de $0$ contém um conjunto da forma $W=\{f:\norm{f}_k<\varepsilon\}$. Numa carta, tome $f_\lambda:=c\,\lambda^{-k}\chi\sin(\lambda x_1)$, com $\chi$ uma função de corte e $c>0$ pequeno. As derivadas de $f_\lambda$ até a ordem $k$ são limitadas por um múltiplo de $c$, uniformemente em $\lambda\geq1$, então $f_\lambda\in W$ para $c$ pequeno. A derivada de ordem $k+1$ cresce como $c\lambda$. Logo $\sup_{f\in W}\norm{f}_{k+1}=\infty$, e nenhum múltiplo de $W$ cabe na vizinhança $\{f:\norm{f}_{k+1}<1\}$.
+\end{proof}
+
+Aplicações lineares contínuas têm uma caracterização por estimativas, que é usada o tempo todo.
+
+\begin{proposition}\label{prop:linear-continua}
+Uma aplicação linear $T\colon F\to G$ entre espaços de Fréchet graduados é contínua se e somente se, para cada $n$, existem $k$ e $C$ com $\norm{Tf}_n\leq C\norm{f}_k$ para todo $f$.
+\end{proposition}
+
+\begin{proof}
+Se as estimativas valem, $T$ é contínua em $0$, logo em todo ponto por linearidade. Reciprocamente, se $T$ é contínua, a imagem inversa da vizinhança $\{g:\norm{g}_n<1\}$ contém uma vizinhança básica $\{f:\norm{f}_k<\delta\}$. Para $f$ com $\norm{f}_k>0$, aplique isso a $\tfrac{\delta}{2}f/\norm{f}_k$ e obtenha $\norm{Tf}_n\leq\tfrac2\delta\norm{f}_k$. Se $\norm{f}_k=0$, então $tf$ está na vizinhança para todo $t$, logo $\norm{Tf}_n<1/t$ para todo $t>0$, e $\norm{Tf}_n=0$.
+\end{proof}
+
+Por exemplo, um operador diferencial linear de ordem $r$ com coeficientes suaves satisfaz $\norm{Pf}_n\leq C_n\norm{f}_{n+r}$, logo é contínuo de $C^\infty(M)$ em $C^\infty(M)$. A perda de $r$ derivadas, que impediria a continuidade de $C^k$ em $C^k$, é absorvida porque se pode tomar $k=n+r$ diferente de $n$. Essa liberdade é a grande vantagem dos espaços de Fréchet, e é por ela que $\Diff(M)$ é um grupo de Lie no cenário $C^\infty$ e não no cenário de Sobolev (Observação~\ref{obs:sobolev}). Do mesmo modo, a multiplicação $C^\infty(M)\times C^\infty(M,\R^b)\to C^\infty(M,\R^b)$ é contínua, pela regra de Leibniz: $\norm{af}_k\leq C_k\norm{a}_k\norm{f}_k$.
+
+Duas ferramentas de espaços de Banach sobrevivem. A primeira é o teorema de Hahn--Banach: os espaços de Fréchet são localmente convexos, e por isso os funcionais lineares contínuos separam pontos. Nos espaços de funções, os funcionais de avaliação $f\mapsto f(x)$ já separam pontos. A segunda é a integral de curvas contínuas.
+
+\begin{lemma}[integral]\label{lem:integral}
+Seja $c\colon[a,b]\to F$ contínua. As somas de Riemann de $c$ convergem a um elemento $\int_a^bc(t)\,dt\in F$, com $\norm{\int_a^bc}_k\leq\int_a^b\norm{c(t)}_k\,dt$, e $T\big(\int_a^bc\big)=\int_a^bT(c(t))\,dt$ para toda aplicação linear contínua $T\colon F\to G$.
+\end{lemma}
+
+\begin{proof}
+Em cada seminorma, $c$ é uniformemente contínua no compacto $[a,b]$, então as somas de Riemann formam uma rede de Cauchy em cada seminorma, e convergem pela completude. A estimativa e a comutação com $T$ valem para as somas de Riemann e passam ao limite.
+\end{proof}
+
+Uma terceira ferramenta \emph{não} sobrevive: não há representação de Riesz, nem dualidade razoável. O dual de um espaço de Fréchet que não é de Banach não é metrizável com a topologia forte, e um produto interno contínuo em $F$ não identifica $F$ com o seu dual. Esse é o ponto que tornará as métricas fracas delicadas na Subseção~\ref{fr:fracas}.
+
+\subsection{Cálculo diferencial}\label{fr:calculo}
+
+A noção de derivada é a mais ingênua possível, a derivada direcional, com uma exigência de continuidade conjunta. Nesta subseção, $F$ e $G$ são espaços de Fréchet e $U\subseteq F$ é aberto.
+
+\begin{definition}
+Seja $P\colon U\to G$ contínua. A \emph{derivada} de $P$ em $f\in U$ na direção $h\in F$ é
+$$DP(f)h:=\lim_{t\to0}\frac{P(f+th)-P(f)}{t},$$
+quando o limite existe. A aplicação $P$ é de classe $C^1$ se $DP(f)h$ existe para todos $f\in U$, $h\in F$, e se $DP\colon U\times F\to G$ é contínua. Ela é de classe $C^{k+1}$ se é $C^1$ e $DP\colon U\times F\to G$ é $C^k$, e é \emph{suave} se é $C^k$ para todo $k$. Uma curva $c\colon(a,b)\to F$ é $C^1$ se $c'(t)=\lim_{s\to0}(c(t+s)-c(t))/s$ existe e é contínua em $t$.
+\end{definition}
+
+Pede-se a continuidade de $DP$ como função de \emph{duas} variáveis, $(f,h)$, e não a continuidade de $f\mapsto DP(f)$ numa topologia de operadores, que nem está disponível. Em espaços de Banach a noção é um pouco mais fraca que a usual: uma aplicação $C^k$ nesse sentido é $C^{k-1}$ no sentido de Fréchet, de modo que as duas noções de $C^\infty$ coincidem. Kriegl e Michor usam outra definição (``uma aplicação é suave se leva curvas suaves em curvas suaves''), que em espaços de Fréchet dá a mesma classe de aplicações suaves.
+
+As regras básicas do cálculo continuam valendo, e as provas mostram como o Lema~\ref{lem:integral} e o teorema de Hahn--Banach substituem as estimativas por normas.
+
+\begin{proposition}\label{prop:calculo}
+Seja $P\colon U\to G$ de classe $C^1$.
+\begin{enumerate}[label=(\roman*)]
+\item (Teorema fundamental) Se o segmento de $f$ a $f+h$ está em $U$, então $P(f+h)-P(f)=\int_0^1DP(f+th)h\,dt$.
+\item $DP(f)h$ é linear em $h$.
+\item (Regra da cadeia) Se $V\subseteq G$ é aberto, $P(U)\subseteq V$ e $Q\colon V\to H$ é $C^1$, então $Q\circ P$ é $C^1$ e $D(Q\circ P)(f)h=DQ(P(f))\,DP(f)h$. O mesmo vale com $C^k$ no lugar de $C^1$.
+\item Aplicações lineares contínuas e bilineares contínuas são suaves, com $DT(f)h=Th$ e $DB(f,g)(h,k)=B(h,g)+B(f,k)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) A curva $c(t)=P(f+th)$ é $C^1$, com $c'(t)=DP(f+th)h$, direto da definição. Para todo funcional linear contínuo $\ell$, a função real $\ell\circ c$ é $C^1$ com derivada $\ell(c'(t))$, logo $\ell(c(1)-c(0))=\int_0^1\ell(c'(t))\,dt=\ell\big(\int_0^1c'\big)$ pelo Lema~\ref{lem:integral}. Como os funcionais separam pontos, $c(1)-c(0)=\int_0^1c'$.
+
+(ii) A homogeneidade $DP(f)(\lambda h)=\lambda DP(f)h$ sai da definição, trocando $t$ por $\lambda t$. Para a aditividade, por (i) e pela homogeneidade,
+$$\frac{P(f+th+tk)-P(f+th)}t=\int_0^1DP(f+th+stk)k\,ds .$$
+A função $(s,t)\mapsto DP(f+th+stk)k$ é contínua no compacto $[0,1]\times[-\varepsilon,\varepsilon]$, logo uniformemente contínua em cada seminorma, e a integral converge a $DP(f)k$ quando $t\to0$. Somando com $(P(f+th)-P(f))/t\to DP(f)h$, obtém-se $DP(f)(h+k)=DP(f)h+DP(f)k$.
+
+(iii) Para $t$ pequeno, o segmento de $P(f)$ a $P(f+th)$ está numa vizinhança convexa de $P(f)$ contida em $V$. Por (i) e (ii),
+$$\frac{Q(P(f+th))-Q(P(f))}t=\int_0^1DQ\big(P(f)+s(P(f+th)-P(f))\big)\,k(t)\,ds,$$
+com $k(t):=\big(P(f+th)-P(f)\big)/t\to DP(f)h$. Pondo $k(0):=DP(f)h$, o integrando é contínuo em $(s,t)\in[0,1]\times[-\varepsilon,\varepsilon]$, e o mesmo argumento de continuidade uniforme dá o limite $DQ(P(f))DP(f)h$. A expressão é contínua em $(f,h)$, por ser composição de aplicações contínuas. O caso $C^k$ segue por indução, aplicando o caso $C^1$ à fórmula da derivada.
+
+(iv) Para $T$ linear, o quociente de diferenças é constante e igual a $Th$. Para $B$ bilinear, $B(f+th,g+tk)-B(f,g)=t\big(B(h,g)+B(f,k)\big)+t^2B(h,k)$. Nos dois casos a derivada é de novo linear ou bilinear contínua, e as derivadas de ordem mais alta são constantes ou nulas.
+\end{proof}
+
+O critério seguinte é a ferramenta mais prática da seção. Ele permite provar que uma aplicação é $C^1$ exibindo uma fórmula integral para as suas diferenças, sem calcular limites diretamente.
+
+\begin{lemma}[critério integral]\label{lem:criterio}
+Sejam $P\colon U\to G$ contínua e $L\colon U\times F\to G$ contínua e linear na segunda variável, tais que
+$$P(f+h)-P(f)=\int_0^1L(f+sh,h)\,ds$$
+sempre que o segmento de $f$ a $f+h$ está em $U$. Então $P$ é $C^1$ e $DP=L$. Se, além disso, $L$ é $C^k$, então $P$ é $C^{k+1}$.
+\end{lemma}
+
+\begin{proof}
+Pela linearidade de $L$ na segunda variável, $(P(f+th)-P(f))/t=\int_0^1L(f+sth,h)\,ds$, que converge a $L(f,h)$ quando $t\to0$ pela continuidade uniforme do integrando em $(s,t)$ num compacto. Logo $DP=L$, que é contínua. A segunda afirmação é a definição de $C^{k+1}$.
+\end{proof}
+
+\subsection{Variedades, subvariedades e grupos de Lie}\label{fr:variedades}
+
+Com o cálculo em mãos, as definições globais são as de dimensão finita, com uma exceção importante na noção de subvariedade.
+
+\begin{definition}
+Uma \emph{variedade de Fréchet} é um espaço de Hausdorff $N$ com um atlas $\{(V_j,\phi_j)\}$, em que cada $\phi_j\colon V_j\to\phi_j(V_j)$ é um homeomorfismo sobre um aberto de um espaço de Fréchet $F_j$ e as mudanças de carta $\phi_l\circ\phi_j^{-1}$ são suaves. Uma aplicação entre variedades de Fréchet é \emph{suave} se é contínua e suave em cartas.
+\end{definition}
+
+\begin{definition}
+Seja $p\in N$. Duas curvas $C^1$ $c_1,c_2$ com $c_1(0)=c_2(0)=p$ são \emph{equivalentes} se $(\phi\circ c_1)'(0)=(\phi\circ c_2)'(0)$ numa carta $\phi$ em torno de $p$. Pela regra da cadeia isso não depende da carta. O \emph{espaço tangente} $T_pN$ é o conjunto das classes, com a estrutura de espaço vetorial e a topologia transportadas de $F_j$ pela bijeção $[c]\mapsto(\phi\circ c)'(0)$. A \emph{diferencial} de uma aplicação suave $\psi$ é $d\psi_p[c]:=[\psi\circ c]$.
+\end{definition}
+
+O fibrado tangente $TN$ é uma variedade de Fréchet, com cartas $T\phi_j$, e um \emph{campo de vetores} é uma seção suave de $TN$. Em cartas, um campo é uma aplicação $A\colon\phi(V)\to F$, e o \emph{colchete} de dois campos é $[A,B]:=DB\cdot A-DA\cdot B$. A simetria da segunda derivada (Proposição~\ref{prop:calculo} aplicada duas vezes, junto com o argumento de dimensão finita) mostra que o colchete não depende da carta.
+
+\begin{definition}
+Um subconjunto $S$ de uma variedade de Fréchet $N$ é uma \emph{subvariedade} se, em torno de cada ponto de $S$, há uma carta $\phi\colon V\to F=F_1\oplus F_2$, com $F_1,F_2$ subespaços fechados e a soma direta topológica, tal que $\phi(V\cap S)=\phi(V)\cap F_1$.
+\end{definition}
+
+A exigência de que $F_1$ tenha um complemento fechado $F_2$ não é automática, nem em espaços de Banach. E, mesmo com o complemento disponível, para concluir que a imagem inversa de um valor regular é subvariedade falta o teorema da função implícita, que não vale em espaços de Fréchet (Subseção~\ref{fr:falhas}).
+
+\begin{definition}
+Um \emph{grupo de Lie de Fréchet} é um grupo $G$ que é uma variedade de Fréchet, com multiplicação $G\times G\to G$ e inversão $G\to G$ suaves. A sua \emph{álgebra de Lie} é $\mathfrak g=T_eG$, com o colchete induzido pelos campos invariantes à esquerda.
+\end{definition}
+
+\subsection{Operadores de composição}\label{fr:composicao}
+
+O resultado analítico que sustenta toda a construção de $\Diff(M)$ é que compor funções suaves é uma operação suave entre espaços de Fréchet. Para formulá-lo sem cartas de $M$, é conveniente mergulhar $M$ num espaço euclidiano. O mergulho é só um artifício de construção: a métrica riemanniana de $M$ continua sendo a dada, e nada do que se constrói depende da escolha.
+
+\textbf{Convenções.} Fixe um mergulho $M\subseteq\R^K$ (Whitney) e $\delta>0$ tal que a vizinhança tubular fechada $\bar K:=\{p\in\R^K:\operatorname{dist}(p,M)\leq\delta\}$ tenha uma retração suave $r\colon\bar K\to M$, a projeção no ponto mais próximo. Então $r|_M=\mathrm{id}$ e $Dr(x)v=v$ para $x\in M$ e $v\in T_xM$. Para $q\in M$, seja $P(q)\colon\R^K\to T_qM$ a projeção ortogonal, que depende suavemente de $q$. Funções $M\to\R^b$ são elementos de $C^\infty(M,\R^b)$, e aplicações $M\to M$ são elementos de $C^\infty(M,\R^K)$ com valores em $M$. Para um aberto $O\subseteq\R^a$, escreva $C^\infty(M,\R^a)_O:=\{u:u(M)\subseteq O\}$, que é aberto, porque $u(M)$ é compacto e a condição só depende de $\sup_M\operatorname{dist}(u(x),\R^a\setminus O)$.
+
+\begin{lemma}[operadores de composição]\label{lem:composicao}
+\begin{enumerate}[label=(\roman*)]
+\item (Composição à esquerda) Seja $O\subseteq\R^a$ aberto e $B\colon O\to\R^b$ suave. A aplicação
+$$\Omega_B\colon C^\infty(M,\R^a)_O\to C^\infty(M,\R^b),\qquad u\mapsto B\circ u,$$
+é suave, com $D\Omega_B(u)h=(DB\circ u)h$, isto é, $x\mapsto DB(u(x))h(x)$.
+\item (Composição conjunta) A aplicação
+$$\mathrm{comp}\colon C^\infty(\bar K,\R^b)\times C^\infty(M,\R^K)_{\operatorname{int}\bar K}\to C^\infty(M,\R^b),\qquad(F,u)\mapsto F\circ u,$$
+é suave, com $D\,\mathrm{comp}(F,u)(G,h)=G\circ u+(DF\circ u)h$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Passo 1: continuidade.} Tratamos (ii). O caso (i) é idêntico, com $F=B$ fixa e $\bar K$ trocado por uma vizinhança compacta de $u_0(M)$ em $O$, que contém $u(M)$ para $u$ perto de $u_0$. Numa carta $x_i$ de $M$, a regra da cadeia iterada (fórmula de Faà di Bruno) escreve
+$$\partial^\alpha\big((F\circ u)\circ x_i^{-1}\big)=\sum_{1\leq|\beta|\leq|\alpha|}(\partial^\beta F\circ u)\cdot\mathcal P_{\alpha\beta}(u),$$
+com $\mathcal P_{\alpha\beta}(u)$ um polinômio universal nas derivadas de $u\circ x_i^{-1}$ de ordens entre $1$ e $|\alpha|$, mais o termo $F\circ u$ quando $\alpha=0$. Se $F_n\to F$ e $u_n\to u$, então
+$$\sup_M|\partial^\beta F_n\circ u_n-\partial^\beta F\circ u|\leq\norm{F_n-F}_{|\beta|}+\sup_M|\partial^\beta F\circ u_n-\partial^\beta F\circ u|,$$
+e o último termo tende a zero pela continuidade uniforme de $\partial^\beta F$ no compacto $\bar K$. Os polinômios $\mathcal P_{\alpha\beta}(u_n)$ convergem uniformemente a $\mathcal P_{\alpha\beta}(u)$. Logo $F_n\circ u_n\to F\circ u$ em cada seminorma.
+
+\emph{Passo 2: a derivada.} Fixe $(F,u)$ e $(G,h)$ com o segmento de $u$ a $u+h$ contido em $C^\infty(M,\R^K)_{\operatorname{int}\bar K}$. Para cada $x\in M$, a função $s\mapsto(F+sG)(u(x)+sh(x))$ é suave em $[0,1]$, com derivada $G(u(x)+sh(x))+D(F+sG)(u(x)+sh(x))h(x)$. Integrando,
+$$\mathrm{comp}(F+G,u+h)-\mathrm{comp}(F,u)=\int_0^1L\big((F+sG,u+sh),(G,h)\big)\,ds,$$
+em que
+$$L\big((F,u),(G,h)\big):=G\circ u+\sum_{j=1}^K(\partial_jF\circ u)\,h^j .$$
+A igualdade vale ponto a ponto, e portanto em $C^\infty(M,\R^b)$, porque as avaliações separam pontos e comutam com a integral (Lema~\ref{lem:integral}). A aplicação $L$ é linear em $(G,h)$ e contínua: ela se escreve com $\mathrm{comp}$, que é contínua pelo Passo 1, com os operadores lineares contínuos $F\mapsto\partial_jF$ e com a multiplicação, que é bilinear contínua. Pelo Lema~\ref{lem:criterio}, $\mathrm{comp}$ é $C^1$ e $D\,\mathrm{comp}=L$.
+
+\emph{Passo 3: indução.} Se $\mathrm{comp}$ é $C^k$, então $L$ é $C^k$, pela regra da cadeia e pela Proposição~\ref{prop:calculo}(iv), e o Lema~\ref{lem:criterio} dá que $\mathrm{comp}$ é $C^{k+1}$. Logo $\mathrm{comp}$ é suave. O caso (i) é o mesmo argumento com $G=0$, e dá $D^k\Omega_B(u)\{h_1,\dots,h_k\}=(D^kB\circ u)\{h_1,\dots,h_k\}$.
+\end{proof}
+
+\begin{remark}[a perda de uma derivada]\label{obs:sobolev}
+Na fórmula $D\,\mathrm{comp}(F,u)(G,h)=G\circ u+(DF\circ u)h$, o segundo termo envolve $DF$: a derivada em relação a $u$ perde uma derivada de $F$. Em $C^\infty$ isso é inofensivo, pela Proposição~\ref{prop:linear-continua}. No cenário de Sobolev $H^s$, com $s>\tfrac{\dim M}2+1$, o grupo $\Diff^s(M)$ é uma variedade de Hilbert e um grupo topológico, e a composição $(\varphi,\psi)\mapsto\varphi\circ\psi$ é suave em $\varphi$, mas só contínua em $\psi$, exatamente por essa perda. Por isso $\Diff^s(M)$ não é um grupo de Lie. Ebin e Marsden (1970) trabalham em $H^s$, onde valem os teoremas de espaços de Hilbert, e depois tomam a interseção sobre todos os $s$. Omori (1974) formalizou essa passagem com os grupos ``ILH''.
+\end{remark}
+
+\subsection{A variedade $C^\infty(M,M)$}\label{fr:cmm}
+
+Agora a construção propriamente dita. A ideia é simples: perto de uma aplicação $\varphi$, as outras aplicações são ``$\varphi$ mais um pequeno campo ao longo de $\varphi$'', e a soma é feita pela exponencial riemanniana de $M$. Seja $\iota>0$ menor que o raio de injetividade de $M$, que é positivo porque $M$ é compacta.
+
+\begin{definition}
+\begin{enumerate}[label=(\roman*)]
+\item A \emph{topologia $C^\infty$} em $C^\infty(M,M)$ é a induzida pela inclusão $C^\infty(M,M)\subseteq C^\infty(M,\R^K)$.
+\item Para $\varphi\in C^\infty(M,M)$, o espaço dos \emph{campos ao longo de $\varphi$} é
+$$\Gamma(\varphi^*TM):=\big\{X\in C^\infty(M,\R^K):\ X(x)\in T_{\varphi(x)}M\ \text{para todo}\ x\in M\big\}.$$
+\end{enumerate}
+\end{definition}
+
+O espaço $\Gamma(\varphi^*TM)$ é um subespaço vetorial fechado de $C^\infty(M,\R^K)$, porque a condição $\big(I-P(\varphi(x))\big)X(x)=0$ é linear e fechada já na topologia $C^0$. Logo é um espaço de Fréchet. As cartas usam duas aplicações suaves auxiliares, definidas em abertos de espaços euclidianos:
+$$\hat E(p,v):=\exp_{r(p)}\big(P(r(p))v\big),\qquad\hat F(p,q):=\exp_{r(p)}^{-1}\big(r(q)\big),$$
+a primeira definida para $p\in\operatorname{int}\bar K$ e $|P(r(p))v|<\iota$, a segunda para $p,q\in\operatorname{int}\bar K$ com $d(r(p),r(q))<\iota$, em que $d$ é a distância riemanniana de $M$ e $\exp^{-1}_a b$ é o único vetor de norma menor que $\iota$ com $\exp_a$ igual a $b$. Para $x\in M$ e $v\in T_xM$, $\hat E(x,v)=\exp_xv$ e $\hat F(x,y)=\exp_x^{-1}y$.
+
+\begin{proposition}[cartas de $C^\infty(M,M)$]\label{prop:cmn}
+Para $\varphi\in C^\infty(M,M)$, sejam
+$$\mathcal U_\varphi:=\{X\in\Gamma(\varphi^*TM):\ |X(x)|<\iota\ \forall x\},\qquad\mathcal V_\varphi:=\{\psi\in C^\infty(M,M):\ d(\varphi(x),\psi(x))<\iota\ \forall x\},$$
+e $\Psi_\varphi\colon\mathcal U_\varphi\to\mathcal V_\varphi$, $\Psi_\varphi(X)(x):=\exp_{\varphi(x)}X(x)$.
+\begin{enumerate}[label=(\roman*)]
+\item $\mathcal U_\varphi$ e $\mathcal V_\varphi$ são abertos, e $\Psi_\varphi$ é uma bijeção, com inversa $\Psi_\varphi^{-1}(\psi)(x)=\exp^{-1}_{\varphi(x)}\psi(x)$.
+\item Como aplicações a valores em $C^\infty(M,\R^K)$, $\Psi_\varphi$ e $\Psi^{-1}_\varphi$ são suaves. Em particular, $\Psi_\varphi$ é um homeomorfismo.
+\item As mudanças de carta $\Psi_\psi^{-1}\circ\Psi_\varphi$ são suaves.
+\end{enumerate}
+Portanto $\{(\mathcal V_\varphi,\Psi_\varphi^{-1})\}$ é um atlas, e $C^\infty(M,M)$ é uma variedade de Fréchet.
+\end{proposition}
+
+\begin{proof}
+(i) Os dois conjuntos são abertos porque $\sup_x|X(x)|$ e $\sup_xd(\varphi(x),\psi(x))$ são contínuos já na topologia $C^0$, e os supremos são atingidos por compacidade. A bijeção é ponto a ponto: como $\iota$ é menor que o raio de injetividade, $\exp_{\varphi(x)}$ é um difeomorfismo da bola de raio $\iota$ de $T_{\varphi(x)}M$ sobre a bola de raio $\iota$ de $M$ em torno de $\varphi(x)$. As aplicações $\Psi_\varphi(X)$ e $\Psi_\varphi^{-1}(\psi)$ são suaves em $x$ porque $\hat E$ e $\hat F$ são suaves.
+
+(ii) Com a notação do Lema~\ref{lem:composicao}(i), $\Psi_\varphi(X)=\Omega_{\hat E}(\varphi,X)$ e $\Psi_\varphi^{-1}(\psi)=\Omega_{\hat F}(\varphi,\psi)$, em que $(\varphi,X)\colon M\to\R^K\times\R^K$. As aplicações $X\mapsto(\varphi,X)$ e $\psi\mapsto(\varphi,\psi)$ são afins e contínuas, logo suaves, e $\Omega_{\hat E}$, $\Omega_{\hat F}$ são suaves pelo lema. A imagem de $\Psi^{-1}_\varphi$ está no subespaço fechado $\Gamma(\varphi^*TM)$, e uma aplicação suave a valores num espaço de Fréchet que toma valores num subespaço fechado é suave como aplicação para o subespaço, porque os quocientes de diferenças, e portanto as derivadas, ficam nele.
+
+(iii) A mudança de carta é $X\mapsto\Omega_{\hat F}\big(\psi,\Omega_{\hat E}(\varphi,X)\big)$, composição de aplicações suaves pela regra da cadeia.
+\end{proof}
+
+A proposição seguinte identifica o espaço tangente e diz como reconhecer aplicações suaves com valores em $C^\infty(M,M)$ sem passar por cartas.
+
+\begin{proposition}\label{prop:tangente-cmm}
+\begin{enumerate}[label=(\roman*)]
+\item $d(\Psi_\varphi)_0X=X$. Portanto $T_\varphi C^\infty(M,M)=\Gamma(\varphi^*TM)$, e o vetor tangente a uma curva $C^1$ $t\mapsto\varphi_t$ é o campo $x\mapsto\partial_t\varphi_t(x)$ ao longo de $\varphi_t$.
+\item A inclusão $C^\infty(M,M)\to C^\infty(M,\R^K)$ é suave.
+\item Se $Z$ é uma variedade de Fréchet e $Q\colon Z\to C^\infty(M,M)$ é contínua e suave como aplicação a valores em $C^\infty(M,\R^K)$, então $Q$ é suave.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Pelo Lema~\ref{lem:composicao}(i), $D\Omega_{\hat E}(\varphi,0)(0,X)=\partial_v\hat E(\varphi,0)X$, e $\partial_v\hat E(x,0)v=\tfrac{d}{dt}\big|_0\exp_x(tv)=v$ para $v\in T_xM$. A afirmação sobre curvas é a mesma conta, já que convergir em $C^\infty(M,\R^K)$ implica convergir ponto a ponto. (ii) Em cartas, a inclusão é $\Psi_\varphi$, suave pela Proposição~\ref{prop:cmn}(ii). (iii) Em cartas, $\Psi_\varphi^{-1}\circ Q=\Omega_{\hat F}\circ(\varphi,Q)$, composição de aplicações suaves. A continuidade de $Q$ garante que $Q^{-1}(\mathcal V_\varphi)$ é aberto.
+\end{proof}
+
+\subsection{O grupo de Lie $\Diff(M)$}\label{fr:diff}
+
+Com $C^\infty(M,M)$ construída, falta mostrar que os difeomorfismos formam um aberto dela e que as operações de grupo são suaves. A abertura é um argumento de compacidade, a suavidade da composição é o Lema~\ref{lem:composicao}, e a suavidade da inversão é a parte mais delicada, resolvida pelo critério integral.
+
+\begin{proposition}\label{prop:diff-aberto}
+$\Diff(M)$ é aberto em $C^\infty(M,M)$.
+\end{proposition}
+
+\begin{proof}
+Como a topologia $C^\infty$ é mais fina que a $C^1$, e esta é metrizável, basta mostrar: se $\psi_n\to\varphi$ em $C^1$ e $\varphi$ é difeomorfismo, então $\psi_n$ é difeomorfismo para $n$ grande.
+
+\emph{Difeomorfismo local.} A função $\psi\mapsto\min\{|D\psi(x)v|:\ x\in M,\ v\in T_xM,\ |v|=1\}$ é contínua em $C^1$, pela compacidade do fibrado unitário, e é positiva em $\varphi$. Logo $D\psi_n(x)$ é injetora, e portanto invertível, para todo $x$ e $n$ grande.
+
+\emph{Injetividade.} Suponha, por absurdo, que há $a_n\neq b_n$ com $\psi_n(a_n)=\psi_n(b_n)$ para infinitos $n$. Passando a subsequências, $a_n\to a$ e $b_n\to b$, e então $\varphi(a)=\varphi(b)$, logo $a=b$. Em cartas em torno de $a$ e de $\varphi(a)$, a desigualdade do valor médio dá, para $y,z$ numa bola $B$ em torno de $a$,
+$$\big|\psi_n(y)-\psi_n(z)-D\varphi(a)(y-z)\big|\leq\sup_B\big\|D\psi_n-D\varphi(a)\big\|\,|y-z|\leq\tfrac12\,\big\|D\varphi(a)^{-1}\big\|^{-1}|y-z|,$$
+para $B$ pequena e $n$ grande, porque $D\psi_n\to D\varphi$ uniformemente e $D\varphi$ é contínua. Então $|\psi_n(y)-\psi_n(z)|\geq\tfrac12\|D\varphi(a)^{-1}\|^{-1}|y-z|$, e $\psi_n$ é injetora em $B$. Isso contradiz $\psi_n(a_n)=\psi_n(b_n)$ com $a_n,b_n\in B$ distintos.
+
+\emph{Sobrejetividade.} Um difeomorfismo local é uma aplicação aberta, então $\psi_n(M)$ é aberto. É também compacto, logo fechado, e $M$ é conexa. Assim $\psi_n(M)=M$, e $\psi_n$ é uma bijeção que é difeomorfismo local, isto é, um difeomorfismo.
+\end{proof}
+
+Como aberto de $C^\infty(M,M)$, $\Diff(M)$ é uma variedade de Fréchet, com $T_\varphi\Diff(M)=\Gamma(\varphi^*TM)$. Como $\varphi$ é invertível, todo $U\in\Gamma(\varphi^*TM)$ se escreve como $U=X\circ\varphi$ com $X:=U\circ\varphi^{-1}\in\Vect(M)$, e portanto
+$$T_\varphi\Diff(M)=\{X\circ\varphi:\ X\in\Vect(M)\}.$$
+
+Para a composição, a fórmula da derivada usa a diferencial de $\varphi$ aplicada a um campo ao longo de $\psi$. Para $\varphi\in C^\infty(M,M)$ e $k\in\Gamma(\psi^*TM)$, escreva $T\varphi\circ k$ para o campo $x\mapsto D\varphi(\psi(x))k(x)$ ao longo de $\varphi\circ\psi$. No mergulho, $T\varphi\circ k=\sum_j\big(\partial_j(\varphi\circ r)\circ\psi\big)k^j$, porque $Dr$ é a identidade em $TM$.
+
+\begin{proposition}[composição]\label{prop:composicao-diff}
+A composição $C^\infty(M,M)\times C^\infty(M,M)\to C^\infty(M,M)$, $(\varphi,\psi)\mapsto\varphi\circ\psi$, é suave, com
+$$D(\varphi\circ\psi)[h,k]=h\circ\psi+T\varphi\circ k,\qquad h\in\Gamma(\varphi^*TM),\ k\in\Gamma(\psi^*TM).$$
+\end{proposition}
+
+\begin{proof}
+A extensão $\mathrm{ext}\colon C^\infty(M,\R^K)\to C^\infty(\bar K,\R^K)$, $f\mapsto f\circ r$, é linear e contínua, pela regra da cadeia. Como $r\circ\psi=\psi$, temos $\varphi\circ\psi=\mathrm{comp}(\mathrm{ext}\,\varphi,\psi)$. Pela Proposição~\ref{prop:tangente-cmm}(ii), pelo Lema~\ref{lem:composicao}(ii) e pela regra da cadeia, a composição é suave como aplicação a valores em $C^\infty(M,\R^K)$, e é contínua. Pela Proposição~\ref{prop:tangente-cmm}(iii), ela é suave a valores em $C^\infty(M,M)$. A fórmula é a do Lema~\ref{lem:composicao}(ii): $(\mathrm{ext}\,h)\circ\psi=h\circ\psi$ e $\big(D(\varphi\circ r)\circ\psi\big)k=D\varphi(\psi)Dr(\psi)k=D\varphi(\psi)k$, porque $k(x)\in T_{\psi(x)}M$.
+\end{proof}
+
+A inversão exige mais cuidado, porque não há teorema da função inversa para reduzi-la à composição. O caminho é provar primeiro a continuidade, depois uma fórmula integral para as diferenças, e então aplicar o critério integral repetidamente.
+
+\begin{proposition}[inversão]\label{prop:inversao-diff}
+A inversão $\mathrm{inv}\colon\Diff(M)\to\Diff(M)$, $\varphi\mapsto\varphi^{-1}$, é suave, com
+$$D\,\mathrm{inv}(\varphi)h=-T(\varphi^{-1})\circ\big(h\circ\varphi^{-1}\big),\qquad h\in\Gamma(\varphi^*TM).$$
+\end{proposition}
+
+\begin{proof}
+\emph{Passo 1: continuidade.} Seja $\varphi_n\to\varphi$ em $\Diff(M)$. Primeiro, $\varphi_n^{-1}\to\varphi^{-1}$ uniformemente. Se não, há $y_n$ e $\varepsilon>0$ com $d(\varphi_n^{-1}(y_n),\varphi^{-1}(y_n))\geq\varepsilon$. Passando a subsequências, $x_n:=\varphi_n^{-1}(y_n)\to x$ e $y_n\to y$. Pela convergência uniforme de $\varphi_n$, $y_n=\varphi_n(x_n)\to\varphi(x)$, então $y=\varphi(x)$ e $\varphi^{-1}(y_n)\to x$, o que contradiz a escolha de $y_n$. Depois, por indução em $k$, $\varphi_n^{-1}\to\varphi^{-1}$ em $C^{k}$. Em cartas, derivar repetidamente a identidade $D(\varphi^{-1})=(D\varphi)^{-1}\circ\varphi^{-1}$ escreve as derivadas de ordem $k+1$ de $\varphi^{-1}$ como expressões contínuas (polinômios e a inversão de matrizes) nas derivadas de ordem até $k+1$ de $\varphi$, calculadas em $\varphi^{-1}$, e nas derivadas de ordem até $k$ de $\varphi^{-1}$. Se $\varphi_n\to\varphi$ em $C^\infty$ e $\varphi_n^{-1}\to\varphi^{-1}$ em $C^k$, cada uma dessas expressões converge uniformemente, pelo argumento do Passo 1 do Lema~\ref{lem:composicao}. Logo $\varphi_n^{-1}\to\varphi^{-1}$ em $C^{k+1}$.
+
+\emph{Passo 2: derivada ao longo de curvas, ponto a ponto.} Seja $s\mapsto\varphi_s$ uma curva $C^1$ em $\Diff(M)$, e ponha $\psi_s:=\varphi_s^{-1}$. A aplicação $(s,x)\mapsto\varphi_s(x)$ é $C^1$ nas duas variáveis, porque $s\mapsto\varphi_s$ e $s\mapsto\partial_s\varphi_s$ são contínuas em $C^1$. Para $y$ fixo, $\psi_s(y)$ é a solução de $\varphi_s(x)=y$, e $D\varphi_s$ é invertível. Pelo teorema da função implícita de dimensão finita, $s\mapsto\psi_s(y)$ é $C^1$, e derivar $\varphi_s(\psi_s(y))=y$ dá
+$$\partial_s\psi_s(y)=-D\varphi_s(\psi_s(y))^{-1}\,\partial_s\varphi_s(\psi_s(y))=Q(\varphi_s,\partial_s\varphi_s)(y),\qquad Q(\varphi,h):=-T(\varphi^{-1})\circ(h\circ\varphi^{-1}).$$
+
+\emph{Passo 3: critério integral.} A aplicação $Q$ é contínua em $(\varphi,h)$: no mergulho, $h\circ\varphi^{-1}=\mathrm{comp}(\mathrm{ext}\,h,\mathrm{inv}\,\varphi)$, e $T(\psi)\circ k=\sum_j\big(\partial_j(\mathrm{ext}\,\psi)\big)|_M\,k^j$, que se escrevem com $\mathrm{inv}$ (contínua pelo Passo 1), $\mathrm{comp}$, operadores lineares contínuos e a multiplicação. Fixe $\varphi_0$ e uma vizinhança convexa $\mathcal W\subseteq\mathcal U_{\varphi_0}$ de $0$ com $\Psi_{\varphi_0}(\mathcal W)\subseteq\Diff(M)$, e considere $R:=\mathrm{inv}\circ\Psi_{\varphi_0}\colon\mathcal W\to C^\infty(M,\R^K)$. Para $X,Y$ com $X,X+Y\in\mathcal W$, a curva $\varphi_s:=\Psi_{\varphi_0}(X+sY)$ é $C^1$ em $\Diff(M)$, com $\partial_s\varphi_s=D\Psi_{\varphi_0}(X+sY)Y$. Integrando o Passo 2 ponto a ponto, e usando que as avaliações separam pontos (Lema~\ref{lem:integral}),
+$$R(X+Y)-R(X)=\int_0^1\Lambda(X+sY,Y)\,ds,\qquad\Lambda(Z,Y):=Q\big(\Psi_{\varphi_0}(Z),\,D\Psi_{\varphi_0}(Z)Y\big).$$
+A aplicação $\Lambda$ é contínua e linear em $Y$. Pelo Lema~\ref{lem:criterio}, $R$ é $C^1$.
+
+\emph{Passo 4: indução.} Se $\mathrm{inv}$ é $C^k$, então $Q$ é $C^k$, pela regra da cadeia e pela suavidade de $\mathrm{comp}$, e portanto $\Lambda$ é $C^k$. O Lema~\ref{lem:criterio} dá que $R$ é $C^{k+1}$. Logo $\mathrm{inv}$ é suave como aplicação a valores em $C^\infty(M,\R^K)$, e, sendo contínua, é suave a valores em $\Diff(M)$ pela Proposição~\ref{prop:tangente-cmm}(iii). A fórmula da derivada é o Passo 2 em $s=0$.
+\end{proof}
+
+As três proposições juntas dão o resultado principal da seção.
+
+\begin{theorem}\label{prop:diff-lie}
+$\Diff(M)$ é um grupo de Lie de Fréchet, com $T_\varphi\Diff(M)=\{X\circ\varphi:\ X\in\Vect(M)\}$ e espaço tangente na identidade $\Vect(M)$. As translações $\varphi\mapsto\varphi\circ\eta$ e $\varphi\mapsto\eta\circ\varphi$ são difeomorfismos de $\Diff(M)$, e, para $X\in\Vect(M)$, o campo invariante à direita $\tX(\varphi):=X\circ\varphi$ é suave e tem fluxo $\varphi\mapsto\mathrm{Fl}^X_t\circ\varphi$.
+\end{theorem}
+
+\begin{proof}
+A estrutura de grupo de Lie é a junção das Proposições~\ref{prop:diff-aberto},~\ref{prop:composicao-diff} e~\ref{prop:inversao-diff}. As translações são restrições da composição, com inversas que também são translações. O campo $\tX$ em $\varphi$ é a imagem de $X$ pela diferencial, na identidade, da translação à direita $\eta\mapsto\eta\circ\varphi$. No mergulho, $\tX(\varphi)=\Omega_{X\circ r}(\varphi)$, que é suave pelo Lema~\ref{lem:composicao}(i). A curva $t\mapsto\mathrm{Fl}^X_t\circ\varphi$ tem derivada $X\circ(\mathrm{Fl}^X_t\circ\varphi)=\tX(\mathrm{Fl}^X_t\circ\varphi)$, pela Proposição~\ref{prop:tangente-cmm}(i).
+\end{proof}
+
+Duas observações completam o quadro. A primeira é sobre o colchete. Com a definição por campos invariantes à esquerda, o colchete da álgebra de Lie de $\Diff(M)$ é o \emph{oposto} do colchete usual de campos de vetores. Em qualquer grupo de Lie, o colchete dos campos invariantes à direita é o oposto do colchete da álgebra, e o Lema~\ref{lem:colchete}, na Seção~\ref{sec:total}, mostra que os campos invariantes à direita $\tX$ têm o colchete usual: $[\tX,\tY]=\widetilde{[X,Y]}$. A conta daquele lema é exatamente a derivada $D\tY(\varphi)U=(DY\circ\varphi)U$ do Lema~\ref{lem:composicao}(i).
+
+A segunda é sobre a exponencial, e mostra quão pouco da teoria de Lie de dimensão finita sobrevive. A exponencial de $\Diff(M)$ é $X\mapsto\mathrm{Fl}^X_1$. Ela existe para todo $X$, o que faz de $\Diff(M)$ um grupo \emph{regular} no sentido de Milnor (1984), e é suave, com derivada na origem igual à identidade, porque $\mathrm{Fl}^{tX}_1=\mathrm{Fl}^X_t$ e $\tfrac{d}{dt}\big|_0\mathrm{Fl}^X_t=X$. Mas ela não é um difeomorfismo local.
+
+\begin{example}[a exponencial de $\Diff(S^1)$ não é localmente sobrejetora]\label{ex:inversa-falha}
+Identifique $S^1=\R/2\pi\mathbb Z$ e, para $n\geq1$ e $0<\varepsilon<1/n$, seja
+$$f_{n,\varepsilon}(\theta):=\theta+\frac\pi n+\varepsilon\sin^2(n\theta).$$
+Como $f'_{n,\varepsilon}=1+\varepsilon n\sin(2n\theta)>0$, $f_{n,\varepsilon}$ é um difeomorfismo. Com $\varepsilon=e^{-n}$, ele converge à identidade em $C^\infty$ quando $n\to\infty$, porque a $k$-ésima derivada de $\varepsilon\sin^2(n\theta)$ é limitada por $\varepsilon(2n)^k$. Mas $f=f_{n,\varepsilon}$ não é $\mathrm{Fl}^X_1$ para nenhum $X$.
+\begin{itemize}
+\item $f$ não tem pontos fixos, porque $f(\theta)-\theta\in(0,2\pi)$. Se fosse $\mathrm{Fl}^X_1$, um zero de $X$ seria ponto fixo, logo $X$ não se anula.
+\item O fluxo de um campo sem zeros no círculo é conjugado a um fluxo de rotações, então $f$ seria conjugado a uma rotação $R_\alpha$.
+\item Os pontos $\theta_k=k\pi/n$ satisfazem $f(\theta_k)=\theta_{k+1}$ e formam uma órbita periódica de período $2n$. Uma rotação com uma órbita de período $2n$ satisfaz $R_\alpha^{2n}=\mathrm{id}$, e então $f^{2n}=\mathrm{id}$.
+\item Mas o levantamento $F(x)=x+\pi/n+\varepsilon\sin^2(nx)$ satisfaz $F(x)\geq x+\pi/n$, com igualdade só em $x\in(\pi/n)\mathbb Z$. Para $x$ fora desse conjunto, $F^{2n}(x)>x+2\pi$, enquanto $F^{2n}(0)=2\pi$. Logo $f^{2n}\neq\mathrm{id}$.
+\end{itemize}
+Há, portanto, difeomorfismos arbitrariamente próximos da identidade fora da imagem da exponencial, embora a sua derivada na origem seja invertível. A correspondência entre subgrupos e subálgebras, que em dimensão finita vem da exponencial, não está disponível.
+\end{example}
+
+\subsection{A variedade $\Pinf$}\label{fr:pinf}
+
+A base da submersão de Otto é muito mais simples que o espaço total, porque é um aberto de um espaço afim.
+
+\begin{definition}[$\Pinf$ como variedade de Fréchet]
+Identificando $\mu=\rho\,\vol$ com a sua densidade,
+$$\Pinf=\Big\{\rho\in C^\infty(M):\ \rho>0,\ \int_M\rho\,d\vol=1\Big\},$$
+que é um aberto, na topologia $C^\infty$, do hiperplano afim $\{\int\rho\,d\vol=1\}$ do espaço de Fréchet $C^\infty(M)$. A \emph{topologia $C^\infty$} em $\Pinf$ é a induzida. O espaço tangente em qualquer ponto é $C^\infty_0(M):=\{h\in C^\infty(M):\ \int_Mh\,d\vol=0\}$.
+\end{definition}
+
+O conjunto é aberto porque $\min_M\rho$ é contínuo já na topologia $C^0$. Uma carta só basta, e $\Pinf$ é convexo, logo contrátil. A métrica de Otto, na Seção~\ref{sec:submersao}, rotula os vetores tangentes por potenciais, e isso se apoia na descrição seguinte do espaço tangente.
+
+\begin{proposition}\label{prop:tangente-Pinf}
+Para cada $\mu=\rho\,\vol\in\Pinf$, a aplicação $f\mapsto V_f(\mu):=-\divg(\rho\nabla f)$ induz um isomorfismo de $C^\infty(M)/\R$ sobre $T_\mu\Pinf=C^\infty_0(M)$.
+\end{proposition}
+
+\begin{proof}
+O operador $L_\rho f:=-\divg(\rho\nabla f)$ é elíptico de segunda ordem e simétrico em $L^2(\vol)$, com $\int fL_\rho f\,d\vol=\int|\nabla f|^2\rho\,d\vol$. O núcleo é formado pelas constantes, porque $M$ é conexa. A imagem está em $C^\infty_0(M)$ pelo teorema da divergência, e é todo $C^\infty_0(M)$ pela teoria de Fredholm do operador elíptico (a imagem é o complemento ortogonal do núcleo do adjunto, que também são as constantes), junto com a regularidade elíptica, que garante que a solução de $L_\rho f=h$ é suave quando $h$ é suave.
+\end{proof}
+
+\subsection{O que falha, e o teorema de Nash--Moser}\label{fr:falhas}
+
+Os dois teoremas de dimensão finita que mais fazem falta são o da função inversa e o de existência e unicidade para equações diferenciais ordinárias. Nos espaços de Banach, os dois se provam por contração numa norma. Nos espaços de Fréchet não há norma para contrair, e os dois falham. O Exemplo~\ref{ex:inversa-falha} já mostrou a falha da função inversa. O exemplo seguinte mostra a das equações diferenciais.
+
+\begin{example}[existência e unicidade falham]\label{ex:edo-falha}
+Em $F=C^\infty([-1,1])$, considere a equação $\partial_tf_t=Pf_t$, com $P(f)=f'$, que é linear e contínua. Para qualquer $g\in C^\infty(\R)$, a família $f_t(x):=g(x+t)$, restrita a $[-1,1]$, é uma solução com dado inicial $g|_{[-1,1]}$. Duas extensões diferentes do mesmo dado inicial, iguais em $[-1,1]$ e diferentes em $(1,2)$, dão duas soluções diferentes para $t>0$. A unicidade falha para uma equação \emph{linear} com campo contínuo. Exemplos parecidos mostram que a existência também pode falhar.
+\end{example}
+
+As duas falhas têm consequências diretas nas notas. A das equações diferenciais significa que um campo de vetores numa variedade de Fréchet pode não ter fluxo. É por isso que as notas usam sempre os campos invariantes à direita $\tX$, cujo fluxo existe e é explícito (Teorema~\ref{prop:diff-lie}). A da função inversa impede de concluir, pelo argumento de dimensão finita, que $\Diff_{\mu_0}(M)=\pi^{-1}(\mu_0)$ é uma subvariedade de $\Diff(M)$ só porque $d\pi$ é sobrejetora (Seção~\ref{sec:submersao}).
+
+O substituto da função inversa é o teorema de Nash--Moser. A ideia é controlar quantas derivadas se perdem a cada passo e mostrar que o método de Newton, com uma suavização cuidadosa a cada passo, converge mesmo assim, porque a convergência quadrática de Newton vence a perda de derivadas. Para enunciá-lo, é preciso a noção de estimativa ``mansa''.
+
+\begin{definition}
+Sejam $F,G$ espaços de Fréchet graduados.
+\begin{enumerate}[label=(\roman*)]
+\item Uma aplicação linear $T\colon F\to G$ é \emph{mansa} se existem $r$ e $b$ tais que, para todo $n\geq b$, $\norm{Tf}_n\leq C_n\norm{f}_{n+r}$. O número $r$ é a perda de derivadas.
+\item Dado um espaço de Banach $B$, $\Sigma(B)$ é o espaço das sequências $(f_k)_{k\geq0}$ em $B$ com $\norm{(f_k)}_n:=\sum_ke^{nk}\norm{f_k}_B<\infty$ para todo $n$. Um espaço de Fréchet graduado é \emph{manso} se é um somando direto de algum $\Sigma(B)$ por aplicações lineares mansas.
+\item Uma aplicação não linear $P\colon U\subseteq F\to G$ é \emph{mansa} se cada ponto de $U$ tem uma vizinhança onde $\norm{P(f)}_n\leq C_n\big(1+\norm{f}_{n+r}\big)$ para $n\geq b$. Ela é \emph{suave mansa} se é suave e todas as suas derivadas $D^kP\colon U\times F^k\to G$ são mansas.
+\end{enumerate}
+\end{definition}
+
+Os espaços $C^\infty(M,\R^b)$, para $M$ compacta, são mansos. Operadores diferenciais, lineares ou não, são suaves mansos, os operadores de composição do Lema~\ref{lem:composicao} também, e a inversa de uma família de operadores elípticos invertíveis também é, com ganho de derivadas. O espaço $\Sigma(B)$ é o modelo: a sequência $(f_k)$ pensa-se como a decomposição de uma função em ``blocos de frequência $e^k$'', e a $n$-ésima seminorma pesa a frequência $e^k$ por $e^{nk}$, como uma derivada de ordem $n$.
+
+\begin{theorem}[Nash--Moser, na forma de Hamilton]\label{thm:nash-moser}
+Sejam $F,G$ espaços de Fréchet mansos, $U\subseteq F$ aberto e $P\colon U\to G$ suave mansa. Suponha que $DP(f)$ é invertível para todo $f\in U$ e que a família das inversas $(f,k)\mapsto DP(f)^{-1}k$ é suave mansa de $U\times G$ em $F$. Então $P$ é localmente invertível, e cada inversa local é suave mansa.
+\end{theorem}
+
+Note duas diferenças com o teorema de dimensão finita. Pede-se a invertibilidade de $DP(f)$ em todos os pontos de um aberto, e não só num ponto, porque a invertibilidade não é uma condição aberta em espaços de Fréchet. E pede-se que as inversas sejam mansas como família, o que é uma estimativa uniforme. No Exemplo~\ref{ex:inversa-falha}, a derivada da exponencial não é invertível em pontos arbitrariamente próximos de $0$, e é isso que o teorema exclui. Hamilton aplica o teorema a vários problemas geométricos, e a estrutura de subgrupo de Lie de $\Diff_{\mu_0}(M)$, que as notas precisam, pode ser obtida por esse caminho.
+
+\subsection{Métricas riemannianas fracas}\label{fr:fracas}
+
+A última peça explica em que sentido a teoria de O'Neill, quando aplicada a $\Diff(M)$ e $\Pinf$, é formal, e por que, mesmo assim, ela dá os resultados certos.
+
+\begin{definition}[métricas fortes e fracas]\label{def:fraca}
+Uma \emph{métrica riemanniana} numa variedade de Fréchet $N$ é uma família suave de produtos internos $g_p$ nos espaços tangentes $T_pN$, contínuos na topologia de $T_pN$. Ela é \emph{forte} se a norma de $g_p$ induz em $T_pN$ a topologia do modelo, e \emph{fraca} caso contrário.
+\end{definition}
+
+Pela Proposição~\ref{prop:nao-normavel}, toda métrica em $\Diff(M)$ ou em $\Pinf$ é fraca. Três coisas que são automáticas para métricas fortes deixam de ser.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{A conexão de Levi-Civita pode não existir.} A fórmula de Koszul,
+$$2\langle\nabla_XY,Z\rangle=X\langle Y,Z\rangle+Y\langle X,Z\rangle-Z\langle X,Y\rangle+\langle[X,Y],Z\rangle-\langle[X,Z],Y\rangle-\langle[Y,Z],X\rangle,$$
+determina $\langle\nabla_XY,Z\rangle$ para todo $Z$ e define um funcional linear em $Z(p)$. Se ele é representado por um vetor de $T_pN$, esse vetor é único e é $\nabla_XY(p)$. Mas, sem a representação de Riesz, nada garante que ele seja representado.
+\item \emph{Projeções ortogonais podem não existir.} Um subespaço fechado de $T_pN$ pode não ter complemento ortogonal dentro de $T_pN$: o complemento ortogonal no completamento de Hilbert de $T_pN$ pode não estar contido em $T_pN$.
+\item \emph{A distância geodésica pode degenerar}, como no exemplo de Michor e Mumford da Subseção~\ref{ssec:topologias}.
+\end{enumerate}
+
+Nas notas, as duas primeiras dificuldades se resolvem por regularidade elíptica, e a terceira pela Proposição~\ref{prop:dotto}. No espaço total, a conexão de Levi-Civita existe e é a derivada pontual da Proposição~\ref{prop:total}, que leva campos suaves em campos suaves. Na base, o ponto é a versão suave da decomposição de Helmholtz--Hodge ponderada.
+
+\begin{proposition}[Hodge suave]\label{prop:hodge-suave}
+Seja $\mu=\rho\,\vol\in\Pinf$. Todo campo suave $Z$ se escreve de modo único como $Z=\nabla f+W$, com $f\in C^\infty(M)/\R$ e $W$ suave com $\divg(\rho W)=0$. A decomposição é ortogonal em $L^2(\mu)$, e as duas projeções são operadores lineares contínuos de $\Vect(M)$ em si mesmo.
+\end{proposition}
+
+\begin{proof}
+Tome $f$ a solução de $-\divg(\rho\nabla f)=-\divg(\rho Z)$, que existe e é suave pela Proposição~\ref{prop:tangente-Pinf}, porque o lado direito tem integral nula. Então $W:=Z-\nabla f$ satisfaz $\divg(\rho W)=0$. A ortogonalidade é a integração por partes $\int\langle\nabla f,W\rangle\,d\mu=-\int f\divg(\rho W)\,d\vol=0$. A continuidade vem de que $Z\mapsto f$ é a composição do operador diferencial $Z\mapsto-\divg(\rho Z)$ com a inversa do operador elíptico $L_\rho$.
+\end{proof}
+
+A proposição diz duas coisas que a teoria de O'Neill usa. Primeiro, o espaço horizontal em $\varphi$ é exatamente $\{\nabla f\circ\varphi:\ f\in C^\infty(M)\}$, sem fecho, e tem o vertical suave como complemento ortogonal, de modo que as projeções $\mathsf H$ e $\mathsf V$ existem dentro do espaço tangente. Segundo, a projeção horizontal de um campo suave é suave, e por isso a fórmula $\nabla^{\mathrm{Otto}}_{V_f}V_g=V_h$, com $\nabla h=\Pi_\mu(\nabla^2g(\nabla f))$, define um campo suave em $\Pinf$: a conexão de Levi-Civita da métrica de Otto existe. Essas são exatamente as hipóteses que, em dimensão finita, a teoria de O'Neill usa de forma implícita. Isso explica por que as contas formais das Seções~\ref{sec:submersao} e~\ref{sec:consequencias} dão os resultados corretos, que Lott (2008) confirmou diretamente em $\Pinf$, sem passar por $\Diff(M)$.
+
+Para fechar a seção, eis onde cada parte dela entra no resto das notas. As Subseções~\ref{fr:espacos} e~\ref{fr:calculo} dão sentido às palavras ``suave'' e ``diferencial''. As Subseções~\ref{fr:composicao} a~\ref{fr:diff} justificam a descrição de $T_\varphi\Diff(M)$, os campos invariantes e as derivadas usadas na Seção~\ref{sec:total}. A Subseção~\ref{fr:pinf} dá a estrutura da base. A Subseção~\ref{fr:falhas} explica por que a estrutura de subgrupo de Lie de $\Diff_{\mu_0}(M)$ exige trabalho. A Subseção~\ref{fr:fracas} mostra que a parte formal da teoria de O'Neill não está nas contas, mas na existência dos objetos que elas manipulam, e que essa existência é garantida aqui pela teoria elíptica.
+
+\section{O espaço total: difeomorfismos com a métrica $L^2$}\label{sec:total}
 
 Queremos um espaço total de geometria simples, que se projete sobre $\Pinf$. A ideia é olhar não para as medidas, mas para as maneiras de produzi-las: cada difeomorfismo $\varphi$ de $M$ empurra uma medida de referência numa medida $\varphi_*\mu_0$. Os difeomorfismos são ``as posições das partículas'', e a medida é ``a densidade dessas partículas''. Muitas configurações de partículas produzem a mesma densidade, e é daí que virão as fibras. Fixe $\mu_0\in\Pinf$.
 
 \begin{definition}
-$\Diff(M)$ é o grupo dos difeomorfismos suaves de $M$, com a sua estrutura de variedade de Fréchet (Subseção~\ref{ssec:frechet}). O espaço tangente em $\varphi$ dessa estrutura é
+$\Diff(M)$ é o grupo dos difeomorfismos suaves de $M$, com a sua estrutura de grupo de Lie de Fréchet (Seção~\ref{sec:frechet}, Teorema~\ref{prop:diff-lie}). O espaço tangente em $\varphi$ dessa estrutura é
 $$T_\varphi\Diff(M)=\Gamma(\varphi^*TM)=\{U\colon M\to TM\ \text{suave}:U(x)\in T_{\varphi(x)}M\}=\{X\circ\varphi:X\in\Vect(M)\},$$
 com a topologia de Fréchet de $\Gamma(\varphi^*TM)$, isto é, a da convergência uniforme de todas as derivadas. A \emph{métrica $L^2(\mu_0)$} é
 $$\langle U,W\rangle_\varphi:=\int_M\big\langle U(x),W(x)\big\rangle_{\varphi(x)}\,d\mu_0(x).$$
 \end{definition}
 
-Há, portanto, duas topologias em $T_\varphi\Diff(M)$. A de Fréchet vem da estrutura de variedade, e é nela que se fazem as derivadas das Seções 2 a 4. A da norma $L^2(\mu_0)$ vem da métrica, e é bem mais grossa: dois campos podem estar próximos em $L^2$ e ter derivadas muito diferentes. A métrica é contínua na topologia de Fréchet, mas não a induz, e é isso que faz dela uma métrica \emph{fraca} (Definição~\ref{def:fraca}). O completamento de $T_\varphi\Diff(M)$ na norma $L^2(\mu_0)$ é o espaço $L^2(M,\mu_0;\varphi^*TM)$ dos campos mensuráveis ao longo de $\varphi$, que não é um espaço tangente de $\Diff(M)$.
+Há, portanto, duas topologias em $T_\varphi\Diff(M)$. A de Fréchet vem da estrutura de variedade, e é nela que se fazem as derivadas das Seções~\ref{sec:total} a~\ref{sec:consequencias}. A da norma $L^2(\mu_0)$ vem da métrica, e é bem mais grossa: dois campos podem estar próximos em $L^2$ e ter derivadas muito diferentes. A métrica é contínua na topologia de Fréchet, mas não a induz, e é isso que faz dela uma métrica \emph{fraca} (Definição~\ref{def:fraca}). O completamento de $T_\varphi\Diff(M)$ na norma $L^2(\mu_0)$ é o espaço $L^2(M,\mu_0;\varphi^*TM)$ dos campos mensuráveis ao longo de $\varphi$, que não é um espaço tangente de $\Diff(M)$.
 
 Um vetor tangente em $\varphi$ atribui a cada partícula $x$ uma velocidade no ponto onde ela está, $\varphi(x)$. A métrica é a energia cinética total dessas velocidades, com cada partícula pesando o que $\mu_0$ lhe atribui. Para $U=X\circ\varphi$ e $W=Y\circ\varphi$, a mudança de variáveis dá
 \begin{equation}\label{eq:metrica-push}
@@ -206,31 +583,7 @@ Note o contraste com a métrica de Arnold. Na hidrodinâmica, $\Diff_{\mu_0}(M)$
 
 A conclusão da seção é que o espaço total não tem nenhuma geometria nova: ele é exatamente tão curvado quanto $M$, ponto a ponto. Se $M$ é plana, ele é plano. Portanto, qualquer curvatura de $\Pinf$ que não venha da curvatura de $M$ terá de vir do quociente, isto é, do tensor $A$. É isso que a próxima seção prepara.
 
-\section{A submersão de Otto}
-
-Esta seção constrói a submersão. A Subseção~\ref{ssec:frechet-pinf} descreve a estrutura de variedade da base $\Pinf$, que é muito mais simples que a de $\Diff(M)$. A Subseção~\ref{ssec:projecao} define a projeção, identifica os espaços vertical e horizontal, mostra pelo truque de Moser que a fibração é suave e globalmente trivial, e introduz a métrica de Otto.
-
-\subsection{A estrutura de Fréchet de $\Pinf$}\label{ssec:frechet-pinf}
-
-A base é muito mais simples que o espaço total, porque $\Pinf$ é um aberto de um espaço afim.
-
-\begin{definition}[$\Pinf$ como variedade de Fréchet]
-Identificando $\mu=\rho\,\vol$ com a sua densidade,
-$$\Pinf=\Big\{\rho\in C^\infty(M):\ \rho>0,\ \int_M\rho\,d\vol=1\Big\},$$
-que é um aberto, na topologia $C^\infty$, do hiperplano afim $\{\int\rho\,d\vol=1\}$ do espaço de Fréchet $C^\infty(M)$. A \emph{topologia $C^\infty$} em $\Pinf$ é a induzida: $\rho_k\to\rho$ se $\rho_k$ e todas as suas derivadas convergem uniformemente às de $\rho$. O espaço tangente em qualquer ponto é $C^\infty_0(M):=\{h\in C^\infty(M):\ \int_Mh\,d\vol=0\}$.
-\end{definition}
-
-Uma carta só basta, e $\Pinf$ é convexo, logo contrátil. A métrica de Otto, na Subseção~\ref{ssec:projecao}, rotula os vetores tangentes por potenciais, e isso se apoia na descrição seguinte do espaço tangente.
-
-\begin{proposition}\label{prop:tangente-Pinf}
-Para cada $\mu=\rho\,\vol\in\Pinf$, a aplicação $f\mapsto V_f(\mu)=-\divg(\rho\nabla f)$ induz um isomorfismo de $C^\infty(M)/\R$ sobre $T_\mu\Pinf=C^\infty_0(M)$.
-\end{proposition}
-
-\begin{proof}
-O operador $L_\rho f:=-\divg(\rho\nabla f)$ é elíptico de segunda ordem e simétrico em $L^2(\vol)$, com $\int fL_\rho f\,d\vol=\int|\nabla f|^2\rho\,d\vol$. O núcleo é formado pelas constantes, porque $M$ é conexa. A imagem está em $C^\infty_0(M)$ pelo teorema da divergência, e é todo $C^\infty_0(M)$ pela teoria de Fredholm do operador elíptico (a imagem é o complemento ortogonal do núcleo do adjunto, que também são as constantes) junto com a regularidade elíptica, que garante que a solução de $L_\rho f=h$ é suave quando $h$ é suave.
-\end{proof}
-
-\subsection{A projeção e os espaços vertical e horizontal}\label{ssec:projecao}
+\section{A submersão de Otto}\label{sec:submersao}
 
 Construído o espaço total, falta a projeção e a identificação dos espaços vertical e horizontal. A projeção é a óbvia: um difeomorfismo é levado na medida que ele produz.
 
@@ -280,7 +633,7 @@ Note que, ao escolher $X_t$ como gradiente, o truque de Moser escolhe um campo \
 (i) Pela fórmula de mudança de variáveis, $\pi(\varphi)=(\rho_0\circ\varphi^{-1})J_{\varphi^{-1}}$, que envolve a inversão, uma composição e derivadas de primeira ordem, todas suaves. A sobrejetividade é a Proposição~\ref{prop:moser}. (ii) Se $\varphi=s(\mu)\circ\eta$ com $\eta\in\Diff_{\mu_0}(M)$, então $\pi(\varphi)=s(\mu)_*\mu_0=\mu$ e $\eta=s(\mu)^{-1}\circ\varphi$. Reciprocamente, $\big(s(\pi\varphi)^{-1}\circ\varphi\big)_*\mu_0=s(\pi\varphi)^{-1}_*\,\pi(\varphi)=\mu_0$. As duas aplicações são composições de $\pi$, $s$, da inversão e da composição. (iii) $\Diff_{\mu_0}(M)=\pi^{-1}(\mu_0)$ é fechado porque $\pi$ é contínua, e $r$ é suave, toma valores em $\Diff_{\mu_0}(M)$ e é a identidade nele.
 \end{proof}
 
-O corolário diz que a fibração de Otto é \emph{globalmente trivial}, como deve ser um fibrado principal sobre uma base contrátil. A trivialização, porém, não é isométrica: $\Phi$ não leva a métrica produto na métrica $L^2(\mu_0)$, e é justamente o tensor $A$ que mede a diferença. Falta uma peça para chamar a situação de fibrado principal de Fréchet no sentido pleno: que $\Diff_{\mu_0}(M)$ seja ele mesmo uma subvariedade de Fréchet, com espaço tangente na identidade igual aos campos de divergência nula para $\mu_0$, e que $\Phi$ seja um difeomorfismo. Isso é verdade, mas exige trabalho. Ebin e Marsden (1970) provaram o análogo no cenário de Sobolev, onde vale o teorema da função implícita em espaços de Hilbert, e passaram ao caso $C^\infty$ tomando a interseção sobre todos os $s$. Omori (1974) e Hamilton (1982) tratam o caso de Fréchet diretamente, este último pelo teorema de Nash--Moser. Toda a Seção 4 se passa dentro dessa estrutura.
+O corolário diz que a fibração de Otto é \emph{globalmente trivial}, como deve ser um fibrado principal sobre uma base contrátil. A trivialização, porém, não é isométrica: $\Phi$ não leva a métrica produto na métrica $L^2(\mu_0)$, e é justamente o tensor $A$ que mede a diferença. Falta uma peça para chamar a situação de fibrado principal de Fréchet no sentido pleno: que $\Diff_{\mu_0}(M)$ seja ele mesmo uma subvariedade de Fréchet, com espaço tangente na identidade igual aos campos de divergência nula para $\mu_0$, e que $\Phi$ seja um difeomorfismo. Isso é verdade, mas exige trabalho. Ebin e Marsden (1970) provaram o análogo no cenário de Sobolev, onde vale o teorema da função implícita em espaços de Hilbert, e passaram ao caso $C^\infty$ tomando a interseção sobre todos os $s$. Omori (1974) e Hamilton (1982) tratam o caso de Fréchet diretamente, este último pelo teorema de Nash--Moser. Toda a Seção~\ref{sec:consequencias} se passa dentro dessa estrutura.
 
 Com o horizontal identificado, a métrica na base fica determinada: ela tem de ser a métrica que torna $d\pi$ isométrica nos gradientes. Essa é a métrica de Otto.
 
@@ -297,9 +650,9 @@ Com a métrica $L^2(\mu_0)$ em $\Diff(M)$ e a métrica de Otto em $\Pinf$, $\pi$
 Pela Proposição~\ref{prop:dpi}, $\widetilde{\nabla f}(\varphi)=\nabla f\circ\varphi$ é horizontal em todo $\varphi$ e $d\pi_\varphi(\nabla f\circ\varphi)=-\divg(\mu\nabla f)=V_f(\mu)$. Logo $\widetilde{\nabla f}$ é básico e se projeta em $V_f$. Por \eqref{eq:metrica-push}, $\langle\widetilde{\nabla f},\widetilde{\nabla g}\rangle_\varphi=\int\langle\nabla f,\nabla g\rangle\,d\mu=\langle V_f,V_g\rangle_\mu$. Como os $\nabla f\circ\varphi$ são densos em $\cH_\varphi$, $d\pi_\varphi|_{\cH_\varphi}$ é uma isometria.
 \end{proof}
 
-O teorema tem duas leituras. A primeira é que a métrica de Otto não é uma escolha: ela é a \emph{única} métrica em $\Pinf$ que torna $\pi$ uma submersão riemanniana, e por isso é a natural. A segunda é que $\Pinf=\Diff(M)/\Diff_{\mu_0}(M)$ com a métrica quociente de uma ação isométrica. Do ponto de vista técnico, o fato mais útil é a segunda frase do enunciado: os levantamentos horizontais dos campos $V_f$ são os campos invariantes $\widetilde{\nabla f}$, cujas derivadas e colchetes a Seção 2 já sabe calcular. Agora é só aplicar a Proposição~\ref{prop:oneill}.
+O teorema tem duas leituras. A primeira é que a métrica de Otto não é uma escolha: ela é a \emph{única} métrica em $\Pinf$ que torna $\pi$ uma submersão riemanniana, e por isso é a natural. A segunda é que $\Pinf=\Diff(M)/\Diff_{\mu_0}(M)$ com a métrica quociente de uma ação isométrica. Do ponto de vista técnico, o fato mais útil é a segunda frase do enunciado: os levantamentos horizontais dos campos $V_f$ são os campos invariantes $\widetilde{\nabla f}$, cujas derivadas e colchetes a Seção~\ref{sec:total} já sabe calcular. Agora é só aplicar a Proposição~\ref{prop:oneill}.
 
-\section{As consequências, uma a uma}
+\section{As consequências, uma a uma}\label{sec:consequencias}
 
 Esta seção aplica os quatro itens da Proposição~\ref{prop:oneill} à submersão de Otto e obtém, nessa ordem, a conexão, o tensor $T$, a curvatura e as geodésicas. Em cada caso a conta tem o mesmo formato: levantar $V_f$ e $V_g$ para $\widetilde{\nabla f}$ e $\widetilde{\nabla g}$, calcular no espaço total pela Proposição~\ref{prop:total} e projetar pela Proposição~\ref{prop:dpi}.
 
@@ -382,9 +735,9 @@ geodésicas horizontais & interpolação de McCann e Hamilton--Jacobi\\
 \end{tabular}
 \end{center}
 
-\section{Reta, círculo, toro e o papel de $b_1$}
+\section{Reta, círculo, toro e o papel de $b_1$}\label{sec:exemplos}
 
-A Seção 4 mostrou que toda a curvatura de $\Pinf$ que não vem de $M$ é o termo $3\norm{T}^2$, e que $T$ vive no espaço vertical. Então, para saber quando $\Pinf$ tem curvatura extra, basta saber quão grande é o espaço vertical. É isso que esta seção faz, primeiro em geral e depois nos três exemplos mais simples.
+A Seção~\ref{sec:consequencias} mostrou que toda a curvatura de $\Pinf$ que não vem de $M$ é o termo $3\norm{T}^2$, e que $T$ vive no espaço vertical. Então, para saber quando $\Pinf$ tem curvatura extra, basta saber quão grande é o espaço vertical. É isso que esta seção faz, primeiro em geral e depois nos três exemplos mais simples.
 
 \begin{proposition}[estrutura do vertical]\label{prop:vertical}
 $\{Z:\divg(\rho Z)=0\}$, identificado a $1$-formas, é $(\Img d)^\perp$ em $L^2(\mu)$, e se decompõe ortogonalmente em
@@ -416,7 +769,7 @@ A conclusão é que a decomposição de $T$ em parte harmônica e parte coexata,
 
 \section{O alcance da submersão}\label{sec:alcance}
 
-Até aqui a submersão foi usada como uma máquina de calcular. Esta seção pergunta qual é exatamente o domínio dessa máquina, e a resposta tem três partes. Primeiro, a imagem de $\pi$ é $\Pinf$ e nada mais, de modo que as medidas singulares ficam fora do quadro (Subseção~\ref{ssec:imagem}). Segundo, a topologia em que $\Pinf$ é uma variedade de Fréchet (Subseção~\ref{ssec:frechet-pinf}) não é a de $W_2$, e a métrica de Otto, sendo fraca, induz uma distância cuja topologia é bem mais grossa (Subseção~\ref{ssec:topologias}). Terceiro, há três maneiras de estender o quadro para fora de $\Pinf$: completar o espaço total (Subseção~\ref{ssec:lagrangiano}), trocar a medida de referência (Subseção~\ref{ssec:empiricas}) ou restringir o espaço total a um pedaço de dimensão finita (Subseção~\ref{ssec:gaussianas}). As três perdem a estrutura de submersão suave em algum lugar, mas guardam a estrutura de quociente, e as três são rigorosas. A última subseção diz o que sobra da descrição infinitesimal da Seção 3 numa medida qualquer.
+Até aqui a submersão foi usada como uma máquina de calcular. Esta seção pergunta qual é exatamente o domínio dessa máquina, e a resposta tem três partes. Primeiro, a imagem de $\pi$ é $\Pinf$ e nada mais, de modo que as medidas singulares ficam fora do quadro (Subseção~\ref{ssec:imagem}). Segundo, a topologia em que $\Pinf$ é uma variedade de Fréchet (Subseção~\ref{fr:pinf}) não é a de $W_2$, e a métrica de Otto, sendo fraca, induz uma distância cuja topologia é bem mais grossa (Subseção~\ref{ssec:topologias}). Terceiro, há três maneiras de estender o quadro para fora de $\Pinf$: completar o espaço total (Subseção~\ref{ssec:lagrangiano}), trocar a medida de referência (Subseção~\ref{ssec:empiricas}) ou restringir o espaço total a um pedaço de dimensão finita (Subseção~\ref{ssec:gaussianas}). As três perdem a estrutura de submersão suave em algum lugar, mas guardam a estrutura de quociente, e as três são rigorosas. A última subseção diz o que sobra da descrição infinitesimal da Seção~\ref{sec:submersao} numa medida qualquer.
 
 \subsection{A imagem de $\pi$}\label{ssec:imagem}
 
@@ -429,7 +782,7 @@ $\pi(\Diff(M))=\Pinf$.
 \begin{proof}
 Escreva $\mu_0=\rho_0\,\vol$ e seja $J_\psi>0$ o jacobiano riemanniano de um difeomorfismo $\psi$, definido por $\psi^*\vol=J_\psi\,\vol$. Pela fórmula de mudança de variáveis,
 $$\varphi_*\mu_0=\big(\rho_0\circ\varphi^{-1}\big)\,J_{\varphi^{-1}}\,\vol ,$$
-e a densidade do lado direito é suave e positiva. Logo $\pi(\Diff(M))\subseteq\Pinf$. A inclusão contrária é o teorema de Moser, já usado na Seção 3 e provado na Proposição~\ref{prop:moser}.
+e a densidade do lado direito é suave e positiva. Logo $\pi(\Diff(M))\subseteq\Pinf$. A inclusão contrária é o teorema de Moser, já usado na Seção~\ref{sec:submersao} e provado na Proposição~\ref{prop:moser}.
 \end{proof}
 
 A proposição tem uma leitura em termos de órbitas que vale a pena registrar. O grupo $\Diff(M)$ age em $P(M)$ por push-forward, $(\varphi,\mu)\mapsto\varphi_*\mu$, e a Proposição~\ref{prop:imagem} diz que $\Pinf$ é \emph{uma única órbita} dessa ação, com estabilizador $\Diff_{\mu_0}(M)$ no ponto $\mu_0$. A ação tem uma infinidade de outras órbitas, porque um difeomorfismo preserva tudo o que é invariante por mudança suave de coordenadas: o número de átomos e os seus pesos, a dimensão do suporte, a geometria do conjunto onde uma densidade suave se anula. Os Diracs, por exemplo, formam uma órbita difeomorfa a $M$, e as medidas $\tfrac12(\delta_x+\delta_y)$ com $x\neq y$ formam outra. A submersão de Otto enxerga exatamente uma órbita, a das medidas mais regulares possíveis.
@@ -438,11 +791,7 @@ Escolher $\mu_0$ singular não resolve o problema: a imagem de $\pi$ passa a ser
 
 \subsection{Duas topologias em $\Pinf$}\label{ssec:topologias}
 
-A Subseção~\ref{ssec:frechet-pinf} deu a $\Pinf$ a topologia $C^\infty$, que é a topologia de variedade e, pelo Corolário~\ref{cor:fibracao}, a topologia quociente. A segunda pergunta é se a métrica de Otto enxerga essa topologia, e a resposta é não. A diferença entre as duas topologias é exatamente o que significa dizer que a métrica de Otto é \emph{fraca}. Para dizer isso com precisão, precisamos da definição seguinte.
-
-\begin{definition}[métricas fortes e fracas]\label{def:fraca}
-Uma \emph{métrica riemanniana} numa variedade de Fréchet $N$ é uma família suave de produtos internos $g_p$ nos espaços tangentes $T_pN$. Ela é \emph{forte} se a norma de $g_p$ induz em $T_pN$ a topologia do modelo, e \emph{fraca} caso contrário.
-\end{definition}
+A Subseção~\ref{fr:pinf} deu a $\Pinf$ a topologia $C^\infty$, que é a topologia de variedade e, pelo Corolário~\ref{cor:fibracao}, a topologia quociente. A segunda pergunta é se a métrica de Otto enxerga essa topologia, e a resposta é não. A diferença entre as duas topologias é exatamente o que significa dizer que a métrica de Otto é \emph{fraca}. A definição de métrica fraca está na Subseção~\ref{fr:fracas} (Definição~\ref{def:fraca}).
 
 Num espaço de Fréchet que não é de Banach nenhuma norma induz a topologia do modelo, então toda métrica riemanniana em $\Diff(M)$ ou em $\Pinf$ é fraca. A métrica de Otto é fraca de um modo bem concreto. A norma $\norm{V_f}_\mu^2=\int|\nabla f|^2\,d\mu$ controla uma única derivada do potencial $f$, e, como a perturbação correspondente da densidade é $\dot\rho=-\divg(\rho\nabla f)$, ela é uma norma do tipo $H^{-1}$ em $\dot\rho$. Uma perturbação muito oscilante, como $\dot\rho=\sin(kx)$ no círculo, tem norma de Otto da ordem de $1/k$, embora seja enorme em $C^\infty$.
 
@@ -614,7 +963,7 @@ O modelo gaussiano é a versão de dimensão finita de tudo o que esta seção d
 
 \subsection{O que sobra da estrutura infinitesimal numa medida qualquer}\label{ssec:infinitesimal}
 
-Por fim, a descrição infinitesimal da Seção 3 sobrevive em parte nas medidas gerais. Esta subseção diz qual parte, e por que ela não é tudo.
+Por fim, a descrição infinitesimal da Seção~\ref{sec:submersao} sobrevive em parte nas medidas gerais. Esta subseção diz qual parte, e por que ela não é tudo.
 
 \begin{definition}
 Para $\mu\in P_2(M)$ qualquer, sejam
@@ -623,7 +972,7 @@ $$\cV_\mu:=\Big\{Z\in L^2(\mu;TM):\ \int_M\langle\nabla f,Z\rangle\,d\mu=0\ \ \f
 $\Pi_\mu$ a projeção ortogonal de $L^2(\mu;TM)$ sobre $\cH_\mu$, e $T_{fg}:=(I-\Pi_\mu)\nabla^2g(\nabla f)$ para $f,g\in C^\infty(M)$.
 \end{definition}
 
-Nenhuma dessas definições usa regularidade de $\mu$, e as duas da Seção 3 são casos particulares. O espaço $\cH_\mu$ é exatamente o espaço tangente $\Tan_\mu P_2(M)$ de Ambrosio, Gigli e Savaré (2005), e as velocidades de curvas absolutamente contínuas vivem nele: para uma tal curva $(\mu_t)$ em $(P_2(M),W_2)$ há, para quase todo $t$, um único campo $v_t\in\cH_{\mu_t}$ que resolve a equação de continuidade, e a velocidade métrica da curva é $\norm{v_t}_{L^2(\mu_t)}$. A decomposição $L^2(\mu;TM)=\cH_\mu\oplus\cV_\mu$ continua sendo a decomposição de Helmholtz--Hodge ponderada.
+Nenhuma dessas definições usa regularidade de $\mu$, e as duas da Seção~\ref{sec:submersao} são casos particulares. O espaço $\cH_\mu$ é exatamente o espaço tangente $\Tan_\mu P_2(M)$ de Ambrosio, Gigli e Savaré (2005), e as velocidades de curvas absolutamente contínuas vivem nele: para uma tal curva $(\mu_t)$ em $(P_2(M),W_2)$ há, para quase todo $t$, um único campo $v_t\in\cH_{\mu_t}$ que resolve a equação de continuidade, e a velocidade métrica da curva é $\norm{v_t}_{L^2(\mu_t)}$. A decomposição $L^2(\mu;TM)=\cH_\mu\oplus\cV_\mu$ continua sendo a decomposição de Helmholtz--Hodge ponderada.
 
 O problema é que, numa medida singular, esse espaço vetorial não esgota as direções em que se pode sair de $\mu$. Para ver o que falta, é preciso a noção métrica de espaço tangente. Num espaço de Alexandrov, duas geodésicas que saem de um ponto $\mu$ formam um ângulo bem definido. O \emph{cone tangente} em $\mu$ é o completamento do cone sobre o espaço das direções, com a distância dada pela lei dos cossenos a partir desses ângulos. Em $P_2(\R^d)$, que é Alexandrov pela Proposição~\ref{prop:alexandrov}, esse cone está bem definido. Para $\mu$ absolutamente contínua, ele é o espaço de Hilbert $\cH_\mu$ (Ambrosio, Gigli e Savaré, 2005), e Gigli (2011) caracterizou as medidas em que o espaço tangente é de Hilbert. Fora delas, o cone é estritamente maior e não é linear.
 
@@ -666,9 +1015,9 @@ Em resumo, a submersão de Otto dá a geometria riemanniana de Wasserstein onde 
 
 \section{O que é formal, o que é rigoroso, e a ponte com Sturm}\label{sec:formal}
 
-O que se fez nas Seções 2 a 5 é um argumento formal, e é importante saber exatamente onde está a falta de rigor e quem a supriu. Também vale ver como o mesmo quadro aparece no artigo de Sturm, que é a leitura natural depois destas notas. A Seção~\ref{sec:historia} situa historicamente os trabalhos citados aqui.
+O que se fez nas Seções~\ref{sec:total} a~\ref{sec:exemplos} é um argumento formal, e é importante saber exatamente onde está a falta de rigor e quem a supriu. Também vale ver como o mesmo quadro aparece no artigo de Sturm, que é a leitura natural depois destas notas. A Seção~\ref{sec:historia} situa historicamente os trabalhos citados aqui.
 
-\textbf{O que é formal.} $\Diff(M)$ é uma variedade de Fréchet (Subseção~\ref{ssec:frechet}), e a métrica $L^2(\mu_0)$ é \emph{fraca}: a topologia que ela induz no espaço tangente é mais grossa que a de Fréchet. Para métricas fracas, nem a existência da conexão de Levi-Civita é automática, e a teoria de O'Neill não se aplica sem mais trabalho. O Apêndice~\ref{app:fracas} mostra que, no caso de Otto, essas existências são garantidas pela teoria elíptica. Ebin e Marsden (Annals, 1970) tornaram rigorosa a geometria de $\Diff_\mu$ trabalhando com difeomorfismos de classe $H^s$, mas isso não cobre automaticamente a submersão inteira.
+\textbf{O que é formal.} $\Diff(M)$ é uma variedade de Fréchet (Subseção~\ref{fr:diff}), e a métrica $L^2(\mu_0)$ é \emph{fraca}: a topologia que ela induz no espaço tangente é mais grossa que a de Fréchet. Para métricas fracas, nem a existência da conexão de Levi-Civita é automática, e a teoria de O'Neill não se aplica sem mais trabalho. A Subseção~\ref{fr:fracas} mostra que, no caso de Otto, essas existências são garantidas pela teoria elíptica. Ebin e Marsden (Annals, 1970) tornaram rigorosa a geometria de $\Diff_\mu$ trabalhando com difeomorfismos de classe $H^s$, mas isso não cobre automaticamente a submersão inteira.
 
 \textbf{O que é rigoroso, e por quem.}
 \begin{itemize}
@@ -698,7 +1047,7 @@ Monge (1781) propôs o problema de levar um monte de terra (os \emph{déblais}) 
 
 \subsection{Hidrodinâmica e grupos de difeomorfismos (1966--1991)}
 
-Arnold (1966) observou que as soluções da equação de Euler de um fluido incompressível e perfeito são as geodésicas do grupo $\Diff_\mu(M)$ com a métrica $L^2$, a mesma métrica da Seção 2 restrita ao subgrupo. Ele calculou a curvatura seccional desse grupo no toro, encontrou muitos planos de curvatura negativa e tirou daí uma explicação geométrica para a imprevisibilidade do tempo meteorológico. Ebin e Marsden (1970) tornaram o quadro rigoroso no cenário de Sobolev $H^s$, onde $\Diff_\mu^s$ é uma subvariedade, usando o argumento de Moser e a decomposição de Hodge. Shnirelman (1985) mostrou o lado patológico da métrica fraca: em dimensão três, $\Diff_\mu$ tem diâmetro $L^2$ finito e há pares de pontos sem geodésica minimizante.
+Arnold (1966) observou que as soluções da equação de Euler de um fluido incompressível e perfeito são as geodésicas do grupo $\Diff_\mu(M)$ com a métrica $L^2$, a mesma métrica da Seção~\ref{sec:total} restrita ao subgrupo. Ele calculou a curvatura seccional desse grupo no toro, encontrou muitos planos de curvatura negativa e tirou daí uma explicação geométrica para a imprevisibilidade do tempo meteorológico. Ebin e Marsden (1970) tornaram o quadro rigoroso no cenário de Sobolev $H^s$, onde $\Diff_\mu^s$ é uma subvariedade, usando o argumento de Moser e a decomposição de Hodge. Shnirelman (1985) mostrou o lado patológico da métrica fraca: em dimensão três, $\Diff_\mu$ tem diâmetro $L^2$ finito e há pares de pontos sem geodésica minimizante.
 
 Foi nesse ambiente que Brenier, estudando versões relaxadas da equação de Euler (os ``escoamentos generalizados'', 1989), provou o teorema da fatoração polar (1987 e 1991). Seja $\Omega\subseteq\R^d$ um domínio limitado com a medida de Lebesgue normalizada $\mathbb P$. Toda aplicação $u\in L^2(\Omega;\R^d)$ tal que $u_*\mathbb P$ é absolutamente contínua se escreve de modo único como
 $$u=\nabla\psi\circ s,$$
@@ -710,9 +1059,9 @@ com $\psi$ convexa e $s\colon\Omega\to\Omega$ preservando $\mathbb P$. Além dis
 
 McCann (1995) estendeu o teorema de Brenier sem hipóteses de momento e, em 1997, introduziu a \emph{interpolação por deslocamento} e a \emph{convexidade por deslocamento}: certos funcionais que não são convexos ao longo de segmentos $(1-t)\mu_0+t\mu_1$ são convexos ao longo das curvas $((1-t)\mathrm{id}+tT)_*\mu_0$, com $T$ o mapa ótimo. Essas curvas são as geodésicas de $W_2$. Jordan, Kinderlehrer e Otto (1998) mostraram que a equação de Fokker--Planck é o fluxo gradiente da energia livre com respeito a $W_2$, por meio de um esquema de discretização no tempo que hoje leva o nome deles.
 
-Otto (2001), estudando a equação dos meios porosos, deu o passo decisivo: tratou $\Pinf$ como uma variedade riemanniana de dimensão infinita, com a métrica da Seção 3, e mostrou que muitas equações de evolução são fluxos gradientes nessa métrica. O formalismo permite calcular gradientes, hessianas e curvaturas por analogia com a geometria de dimensão finita, e é o que os livros de Villani chamam de \emph{cálculo de Otto}. Segundo Lott (2008), o argumento formal de Otto para a curvatura não negativa de $P(\R^n)$ é o de O'Neill. Benamou e Brenier (2000) deram a formulação dinâmica de $W_2$, que é a ponte entre a métrica de Otto e a distância (Proposição~\ref{prop:dotto}). Otto e Villani (2000) usaram o formalismo para adivinhar e depois provar a desigualdade HWI, que relaciona entropia, distância e informação de Fisher, e com ela uma nova prova de que a desigualdade de log-Sobolev implica a de Talagrand. Cordero-Erausquin, McCann e Schmuckenschläger (2001) provaram rigorosamente, em variedades, que curvatura de Ricci não negativa implica a convexidade por deslocamento da entropia, e McCann (2001) estendeu a fatoração polar a variedades riemannianas.
+Otto (2001), estudando a equação dos meios porosos, deu o passo decisivo: tratou $\Pinf$ como uma variedade riemanniana de dimensão infinita, com a métrica da Seção~\ref{sec:submersao}, e mostrou que muitas equações de evolução são fluxos gradientes nessa métrica. O formalismo permite calcular gradientes, hessianas e curvaturas por analogia com a geometria de dimensão finita, e é o que os livros de Villani chamam de \emph{cálculo de Otto}. Segundo Lott (2008), o argumento formal de Otto para a curvatura não negativa de $P(\R^n)$ é o de O'Neill. Benamou e Brenier (2000) deram a formulação dinâmica de $W_2$, que é a ponte entre a métrica de Otto e a distância (Proposição~\ref{prop:dotto}). Otto e Villani (2000) usaram o formalismo para adivinhar e depois provar a desigualdade HWI, que relaciona entropia, distância e informação de Fisher, e com ela uma nova prova de que a desigualdade de log-Sobolev implica a de Talagrand. Cordero-Erausquin, McCann e Schmuckenschläger (2001) provaram rigorosamente, em variedades, que curvatura de Ricci não negativa implica a convexidade por deslocamento da entropia, e McCann (2001) estendeu a fatoração polar a variedades riemannianas.
 
-\emph{Para estas notas.} Esse é o período em que as fórmulas das Seções 3 e 4 foram descobertas, todas formalmente. O Teorema~\ref{thm:otto} é o fundamento do cálculo de Otto, e a Seção 7 lista o que dele foi confirmado.
+\emph{Para estas notas.} Esse é o período em que as fórmulas das Seções~\ref{sec:submersao} e~\ref{sec:consequencias} foram descobertas, todas formalmente. O Teorema~\ref{thm:otto} é o fundamento do cálculo de Otto, e a Seção~\ref{sec:balanco} lista o que dele foi confirmado.
 
 \subsection{A teoria métrica rigorosa (2005--2013)}
 
@@ -722,13 +1071,13 @@ Daí nasceu o filho mais bem-sucedido do cálculo de Otto: a curvatura de Ricci 
 
 Do lado riemanniano, Lott (2008) fez rigorosamente em $\Pinf$ as contas que Otto fazia formalmente: a conexão de Levi-Civita, a curvatura e as geodésicas, sem passar por $\Diff(M)$. É dessa base que partem Gomes, Rodrigues e San Martin (2026), para o círculo, e Gomes (2026), para grupos compactos. Gigli (2011) estudou a estrutura de $P_2(M)$ e caracterizou as medidas em que o espaço tangente é de Hilbert, e Gigli (2012) construiu um cálculo de segunda ordem em $P_2(M)$, com conexão e transporte paralelo ao longo de curvas regulares. Takatsu (2011) estudou a geometria das gaussianas (Subseção~\ref{ssec:gaussianas}). Khesin, Lenells, Misiołek e Preston (2013) trataram explicitamente a projeção $\Diff(M)\to\Pinf$ e mostraram que, trocando a métrica $L^2$ do espaço total por uma métrica do tipo $\dot H^1$, a base ganha a métrica de Fisher--Rao e fica isométrica a um pedaço de uma esfera de dimensão infinita. O texto de revisão de Khesin, Misiołek e Modin (2021) organiza a geometria de Arnold, a de Otto e a de Fisher--Rao como faces da mesma fibração. Por fim, o levantamento lagrangiano ganhou vida própria na teoria dos jogos de campo médio, nas aulas de P.-L. Lions no Collège de France, como ferramenta para derivar funções de medidas (ver as notas de Cardaliaguet).
 
-\emph{Para estas notas.} Esse é o período em que se separou o que vale em todo $P(M)$ (o que é métrico) do que vale só em $\Pinf$ (o que é riemanniano). As Seções 6 e 7 são, em boa parte, um resumo desse período.
+\emph{Para estas notas.} Esse é o período em que se separou o que vale em todo $P(M)$ (o que é métrico) do que vale só em $\Pinf$ (o que é riemanniano). As Seções~\ref{sec:alcance} e~\ref{sec:balanco} são, em boa parte, um resumo desse período.
 
 \subsection{A teoria de regularidade (1992--2011)}
 
 A pergunta ``quando o mapa ótimo entre densidades suaves é suave?'' tem uma história própria. Caffarelli (1992) respondeu em $\R^n$, para destinos convexos. Cordero-Erausquin (1999) tratou o toro plano. Ma, Trudinger e Wang (2005) encontraram, para custos gerais, uma condição de quarta ordem no custo que garante regularidade. Loeper (2009) mostrou que essa condição é também necessária, e que, para o custo $d^2/2$ numa variedade riemanniana, ela implica curvatura seccional não negativa. Em particular, se alguma curvatura seccional é negativa, existem densidades suaves e positivas com mapa ótimo descontínuo. Loeper (2011) provou a regularidade na esfera redonda.
 
-\emph{Para estas notas.} A teoria de regularidade decide quando as geodésicas de $W_2$ entre pontos de $\Pinf$ são projeções de geodésicas de $\Diff(M)$, isto é, quando $\Pinf$ se comporta como um estrato convexo (Seção 7). No toro plano, que é o caso do problema em aberto discutido na Seção~\ref{sec:formal}, a resposta é favorável.
+\emph{Para estas notas.} A teoria de regularidade decide quando as geodésicas de $W_2$ entre pontos de $\Pinf$ são projeções de geodésicas de $\Diff(M)$, isto é, quando $\Pinf$ se comporta como um estrato convexo (Seção~\ref{sec:balanco}). No toro plano, que é o caso do problema em aberto discutido na Seção~\ref{sec:formal}, a resposta é favorável.
 
 \subsection{O estado da arte}
 
@@ -738,14 +1087,14 @@ Para fechar, eis algumas perguntas que estas notas sugerem. Elas são perguntas,
 \begin{itemize}
 \item Como se comporta a curvatura seccional métrica de Sturm nos estratos singulares, por exemplo nas medidas empíricas com colisão (Subseção~\ref{ssec:empiricas}) ou nas gaussianas degeneradas (Subseção~\ref{ssec:gaussianas}), onde os modelos de dimensão finita permitem contas explícitas?
 \item Existe uma teoria de ``estratificação por tipo de órbita'' para $P(M)$ que contenha os exemplos das Subseções~\ref{ssec:empiricas} e~\ref{ssec:gaussianas}, apesar de o estrato regular ter interior vazio?
-\item Que análogos do lema de Kleiner valem em $P(M)$? A Seção 7 mostra que $\Pac$ é convexo no sentido de que as geodésicas que saem de uma medida absolutamente contínua permanecem absolutamente contínuas. O que acontece com as medidas que têm exatamente $k$ átomos, ou com as concentradas em subvariedades de dimensão fixa?
+\item Que análogos do lema de Kleiner valem em $P(M)$? A Seção~\ref{sec:balanco} mostra que $\Pac$ é convexo no sentido de que as geodésicas que saem de uma medida absolutamente contínua permanecem absolutamente contínuas. O que acontece com as medidas que têm exatamente $k$ átomos, ou com as concentradas em subvariedades de dimensão fixa?
 \end{itemize}
 
 \section*{Conclusão}
 
 O resultado destas notas é uma mudança de ponto de vista. As fórmulas do cálculo de Otto deixam de ser contas e passam a ser os quatro fatos de O'Neill aplicados a uma única submersão: a conexão é a do espaço total projetada, $T$ é o tensor $A$, o termo $3\norm{T}^2$ é o termo de O'Neill e as geodésicas são projeções de movimentos partícula por partícula. Como o espaço total tem a geometria de $M$ ponto a ponto, toda a curvatura nova vem do espaço vertical, e a estrutura desse espaço (uma parte topológica de dimensão $b_1$ e uma parte coexata local) explica por que o círculo não é plano e por que os resultados sobre grupos compactos se organizam em parte harmônica e parte coexata.
 
-A segunda metade das notas delimitou o alcance desse quadro. A submersão enxerga exatamente $\Pinf$, uma única órbita de $\Diff(M)$ em $P(M)$, e a enxerga com a topologia $C^\infty$. Nessa topologia, $\Diff(M)$ é um grupo de Lie de Fréchet, $\Pinf$ é um aberto afim, e o truque de Moser mostra que a fibração é suave e globalmente trivial, embora a teoria de Lie e o teorema da função inversa de dimensão finita não estejam disponíveis (Apêndice~\ref{app:frechet}). Na topologia de $W_2$, que é a da distância de Otto, $\Pinf$ é denso, sem interior e com completamento $P(M)$. Completando a submersão, trocando a medida de referência ou restringindo o espaço total, obtêm-se três quadros rigorosos fora de $\Pinf$: o levantamento lagrangiano, em que $W_2$ é a métrica quociente de um espaço de aplicações e a curvatura de Alexandrov não negativa vira o argumento de O'Neill, as medidas empíricas, que são o orbifold $M^n/S_n$, e as gaussianas, que são o cone $M_n(\R)/O(n)$, estratificado pelo posto. Em todos eles, os pontos singulares aparecem como órbitas com estabilizador grande, e a estrutura linear da Seção 3 descreve só uma parte do cone tangente. A conclusão é que a submersão dá a geometria riemanniana de Wasserstein onde ela existe, e a teoria métrica, de Ambrosio, Gigli e Savaré a Sturm, diz em que generalidade essa geometria vale. O texto expositivo que acompanha estas notas e o artigo de Sturm mostram como esse quadro aparece quando se parte só da distância.
+A segunda metade das notas delimitou o alcance desse quadro. A submersão enxerga exatamente $\Pinf$, uma única órbita de $\Diff(M)$ em $P(M)$, e a enxerga com a topologia $C^\infty$. Nessa topologia, $\Diff(M)$ é um grupo de Lie de Fréchet, $\Pinf$ é um aberto afim, e o truque de Moser mostra que a fibração é suave e globalmente trivial, embora a teoria de Lie e o teorema da função inversa de dimensão finita não estejam disponíveis (Seção~\ref{sec:frechet}). Na topologia de $W_2$, que é a da distância de Otto, $\Pinf$ é denso, sem interior e com completamento $P(M)$. Completando a submersão, trocando a medida de referência ou restringindo o espaço total, obtêm-se três quadros rigorosos fora de $\Pinf$: o levantamento lagrangiano, em que $W_2$ é a métrica quociente de um espaço de aplicações e a curvatura de Alexandrov não negativa vira o argumento de O'Neill, as medidas empíricas, que são o orbifold $M^n/S_n$, e as gaussianas, que são o cone $M_n(\R)/O(n)$, estratificado pelo posto. Em todos eles, os pontos singulares aparecem como órbitas com estabilizador grande, e a estrutura linear da Seção~\ref{sec:submersao} descreve só uma parte do cone tangente. A conclusão é que a submersão dá a geometria riemanniana de Wasserstein onde ela existe, e a teoria métrica, de Ambrosio, Gigli e Savaré a Sturm, diz em que generalidade essa geometria vale. O texto expositivo que acompanha estas notas e o artigo de Sturm mostram como esse quadro aparece quando se parte só da distância.
 
 \section*{Exercícios}
 
@@ -798,7 +1147,7 @@ Em $\R^2$, sejam $\mu=\tfrac12(\delta_{(0,0)}+\delta_{(1,1)})$ e $\nu=\tfrac12(\
 \end{exercise}
 
 \begin{exercise}
-Para $n=1$, mostre que $W_2\big(N(0,a^2),N(0,b^2)\big)=|a-b|$ para $a,b\geq0$, e que portanto a família das gaussianas centradas em $\R$ é isométrica à semirreta $[0,\infty)$. Compare com a planura de $P(\R)$ da Seção 5.
+Para $n=1$, mostre que $W_2\big(N(0,a^2),N(0,b^2)\big)=|a-b|$ para $a,b\geq0$, e que portanto a família das gaussianas centradas em $\R$ é isométrica à semirreta $[0,\infty)$. Compare com a planura de $P(\R)$ da Seção~\ref{sec:exemplos}.
 \end{exercise}
 
 \begin{exercise}\label{ex:gauss-curv}
@@ -813,207 +1162,6 @@ Mostre que a homotetia $D_\lambda(x)=\lambda x$ satisfaz $W_2\big((D_\lambda)_*\
 O lema de Kleiner diz que, num quociente $N/G$, o interior de uma geodésica minimizante tem isotropia constante. Formule um análogo para $P(M)$ usando o número de átomos como ``tipo de órbita'' e decida se ele vale. Que papel faz a não unicidade dos acoplamentos ótimos do Exercício~\ref{ex:quadrado}?
 \end{exercise}
 
-\appendix
-
-\section{Espaços e variedades de Fréchet}\label{app:frechet}
-
-Este apêndice reúne o que é preciso saber sobre análise em espaços de Fréchet para ler as Subseções~\ref{ssec:frechet} e~\ref{ssec:frechet-pinf} com segurança e para entender exatamente onde o argumento das Seções 2 a 5 é formal. O objetivo não é desenvolver a teoria, mas dar as definições, os exemplos que aparecem nas notas e, sobretudo, os pontos em que a intuição de dimensão finita (ou de espaços de Banach) falha. A referência principal é o artigo de Hamilton (1982), que é longo mas muito legível. O livro de Kriegl e Michor (1997) trata a mesma matéria num quadro mais geral.
-
-O caminho é o seguinte. A Subseção~\ref{app:espacos} define os espaços e explica por que $C^\infty(M)$ não é de Banach. A Subseção~\ref{app:calculo} define a derivada e lista o que continua valendo. A Subseção~\ref{app:falhas} mostra, com dois exemplos, as duas falhas mais importantes: a do teorema da função inversa e a do teorema de existência e unicidade de equações diferenciais. A Subseção~\ref{app:variedades} define variedades, subvariedades e grupos de Lie. A Subseção~\ref{app:aplicacoes} constrói a variedade $C^\infty(M,N)$ e o grupo $\Diff(M)$. A Subseção~\ref{app:nash-moser} enuncia o teorema de Nash--Moser, que é o substituto da função inversa. A Subseção~\ref{app:fracas} discute as métricas riemannianas fracas e explica por que, apesar delas, as contas das Seções 3 e 4 funcionam.
-
-\subsection{Espaços de Fréchet}\label{app:espacos}
-
-Começamos pelas seminormas, que fazem o papel que a norma faz num espaço de Banach.
-
-\begin{definition}
-Uma \emph{seminorma} num espaço vetorial real $F$ é uma função $\norm{\cdot}\colon F\to[0,\infty)$ com $\norm{f+g}\leq\norm{f}+\norm{g}$ e $\norm{cf}=|c|\norm{f}$. Ela pode se anular em vetores não nulos. Um \emph{espaço de Fréchet graduado} é um espaço vetorial $F$ com uma sequência de seminormas
-$$\norm{f}_0\leq\norm{f}_1\leq\norm{f}_2\leq\cdots$$
-tal que (a) $\norm{f}_k=0$ para todo $k$ implica $f=0$, e (b) $F$ é completo para a métrica
-$$d(f,g):=\sum_{k\geq0}2^{-k}\min\big(1,\norm{f-g}_k\big).$$
-Uma sequência $f_j$ converge a $f$ se e somente se $\norm{f_j-f}_k\to0$ para cada $k$ fixo.
-\end{definition}
-
-A condição de crescimento das seminormas não é restrição: dada uma família enumerável qualquer, os máximos $\max_{i\leq k}$ formam uma família crescente com a mesma topologia. A métrica $d$ é só um artifício para falar de completude. O que importa é a família de seminormas, e todas as estimativas são feitas com elas.
-
-\begin{example}\label{ex:frechet}
-\begin{enumerate}[label=(\arabic*)]
-\item Todo espaço de Banach, com $\norm{\cdot}_k=\norm{\cdot}$ para todo $k$.
-\item $C^\infty(M)$, para $M$ fechada, com $\norm{f}_k:=\sum_{j\leq k}\sup_M|\nabla^jf|$. A completude vem de que limites uniformes de funções $C^k$, com derivadas convergindo uniformemente, são $C^k$.
-\item O espaço $\Gamma(E)$ das seções suaves de um fibrado vetorial $E\to M$, com seminormas definidas do mesmo modo por uma conexão. Em particular, o espaço $\Vect(M)$ dos campos de vetores.
-\item $C^\infty([-1,1])$, as funções suaves num intervalo fechado com derivadas contínuas até a fronteira, com $\norm{f}_k=\sum_{j\leq k}\sup|f^{(j)}|$.
-\item $\R^{\mathbb N}$, as sequências reais quaisquer, com $\norm{x}_k=\max_{i\leq k}|x_i|$. Convergência é convergência coordenada a coordenada.
-\end{enumerate}
-\end{example}
-
-O ponto essencial é que os exemplos (2) a (5) não são espaços de Banach, nem com outra norma qualquer.
-
-\begin{proposition}\label{prop:nao-normavel}
-Se $\dim M\geq1$, nenhuma norma induz a topologia de $C^\infty(M)$.
-\end{proposition}
-
-\begin{proof}
-Num espaço normado, a bola unitária é uma vizinhança de $0$ \emph{limitada}, no sentido de que é absorvida por qualquer outra vizinhança de $0$ depois de multiplicada por um escalar pequeno. Em $C^\infty(M)$, toda vizinhança de $0$ contém um conjunto da forma $\{f:\norm{f}_k<\varepsilon\}$ para algum $k$ e algum $\varepsilon>0$. Esse conjunto contém funções com $\norm{f}_k<\varepsilon$ e $\norm{f}_{k+1}$ arbitrariamente grande, por exemplo oscilações rápidas $c\,\lambda^{-k}\chi\sin(\lambda x_1)$ numa carta, com $\chi$ um corte, $c>0$ pequeno e $\lambda\to\infty$: as derivadas até a ordem $k$ ficam limitadas por um múltiplo de $c$, e a de ordem $k+1$ cresce como $c\lambda$. Então ele não é absorvido pela vizinhança $\{f:\norm{f}_{k+1}<1\}$, e não há vizinhança limitada de $0$.
-\end{proof}
-
-Aplicações lineares contínuas têm uma caracterização por estimativas que é usada o tempo todo.
-
-\begin{proposition}\label{prop:linear-continua}
-Uma aplicação linear $L\colon F\to G$ entre espaços de Fréchet graduados é contínua se e somente se, para cada $n$, existem $k$ e $C$ com $\norm{Lf}_n\leq C\norm{f}_k$ para todo $f$.
-\end{proposition}
-
-Por exemplo, um operador diferencial linear $P$ de ordem $r$ com coeficientes suaves satisfaz $\norm{Pf}_n\leq C_n\norm{f}_{n+r}$, logo é contínuo de $C^\infty(M)$ em $C^\infty(M)$. A perda de $r$ derivadas, que impediria a continuidade de $C^k$ em $C^k$, é absorvida porque se pode tomar $k=n+r$ diferente de $n$. Essa liberdade é a grande vantagem dos espaços de Fréchet, e é por ela que $\Diff(M)$ é um grupo de Lie no cenário $C^\infty$ e não no cenário $H^s$ (Subseção~\ref{app:aplicacoes}).
-
-Duas ferramentas de espaços de Banach sobrevivem sem mudança. O teorema de Hahn--Banach vale, porque os espaços de Fréchet são localmente convexos: os funcionais lineares contínuos separam pontos. E a integral de Riemann de uma curva contínua $[a,b]\to F$ existe, pela completude. Uma terceira ferramenta \emph{não} sobrevive: não há representação de Riesz, nem dualidade razoável. O dual de um espaço de Fréchet que não é de Banach não é um espaço de Fréchet com a topologia forte, e um produto interno contínuo em $F$ não identifica $F$ com o seu dual. Esse é o ponto que tornará as métricas fracas delicadas na Subseção~\ref{app:fracas}.
-
-\subsection{Cálculo diferencial}\label{app:calculo}
-
-A noção de derivada é a mais ingênua possível, a derivada direcional, com uma exigência de continuidade conjunta.
-
-\begin{definition}
-Sejam $F,G$ espaços de Fréchet, $U\subseteq F$ aberto e $P\colon U\to G$ contínua. A \emph{derivada} de $P$ em $f\in U$ na direção $h\in F$ é
-$$DP(f)h:=\lim_{t\to0}\frac{P(f+th)-P(f)}{t},$$
-quando o limite existe. A aplicação $P$ é de classe $C^1$ se $DP(f)h$ existe para todos $f\in U$, $h\in F$, e se $DP\colon U\times F\to G$ é contínua. Iterando, $D^2P(f)\{h,k\}$ é a derivada de $f\mapsto DP(f)h$ na direção $k$, e assim por diante. $P$ é \emph{suave} se é $C^k$ para todo $k$.
-\end{definition}
-
-Note que se pede a continuidade de $DP$ como função de \emph{duas} variáveis, $(f,h)$, e não a continuidade de $f\mapsto DP(f)$ numa topologia de operadores, que nem está disponível. Em espaços de Banach a noção é um pouco mais fraca que a usual: uma aplicação $C^k$ nesse sentido é $C^{k-1}$ no sentido de Fréchet, de modo que as duas noções de $C^\infty$ coincidem. Kriegl e Michor usam outra definição (``uma aplicação é suave se leva curvas suaves em curvas suaves''), que em espaços de Fréchet dá a mesma classe de aplicações suaves.
-
-\begin{proposition}[o que continua valendo]\label{prop:calculo}
-Seja $P\colon U\to G$ de classe $C^1$.
-\begin{enumerate}[label=(\roman*)]
-\item $DP(f)h$ é linear em $h$.
-\item (Teorema fundamental) Se o segmento de $f$ a $f+h$ está em $U$, então $P(f+h)-P(f)=\int_0^1DP(f+th)h\,dt$.
-\item (Regra da cadeia) Se $Q$ também é $C^1$, então $D(Q\circ P)(f)h=DQ(P(f))\,DP(f)h$.
-\item Se $P$ é $C^2$, então $D^2P(f)\{h,k\}$ é bilinear e simétrica em $(h,k)$.
-\end{enumerate}
-\end{proposition}
-
-As provas são as de dimensão finita, usando Hahn--Banach para reduzir afirmações sobre $G$ a afirmações sobre funções reais. Os exemplos que interessam às notas são todos suaves:
-\begin{enumerate}[label=(\alph*)]
-\item aplicações lineares contínuas, como os operadores diferenciais lineares e a projeção $\Pi_\mu$ restrita a campos suaves (Subseção~\ref{app:fracas})
-\item operadores diferenciais não lineares, como $f\mapsto F(x,f,\nabla f,\dots,\nabla^rf)$ com $F$ suave
-\item operadores de composição $X\mapsto\Phi\circ X$ entre espaços de seções, com $\Phi$ uma aplicação suave entre fibrados que preserva as fibras sobre $M$ (o ``lema $\Omega$'')
-\item a inversa de um operador elíptico invertível, como função dos coeficientes, que foi usada na Proposição~\ref{prop:moser}.
-\end{enumerate}
-
-\subsection{O que falha}\label{app:falhas}
-
-Os dois teoremas de dimensão finita que mais fazem falta são o da função inversa e o de existência e unicidade para equações diferenciais ordinárias. Nos espaços de Banach, os dois se provam por contração numa norma. Nos espaços de Fréchet não há norma para contrair, e os dois falham. Os exemplos a seguir são simples e mostram que o problema não é técnico.
-
-\begin{example}[a função inversa falha]\label{ex:inversa-falha}
-A exponencial $\exp\colon\Vect(S^1)\to\Diff(S^1)$, $X\mapsto\mathrm{Fl}^X_1$, é suave e tem derivada na origem igual à identidade (na carta da Proposição~\ref{prop:cmn}, $\mathrm{Fl}^X_1=\mathrm{id}+X+O(X^2)$). Ela não é localmente sobrejetora. Identifique $S^1=\R/2\pi\mathbb Z$ e, para $n\geq1$ e $0<\varepsilon<1/n$, seja
-$$f_{n,\varepsilon}(\theta):=\theta+\frac\pi n+\varepsilon\sin^2(n\theta).$$
-Como $f'_{n,\varepsilon}=1+\varepsilon n\sin(2n\theta)>0$, $f_{n,\varepsilon}$ é um difeomorfismo. Com $\varepsilon=e^{-n}$, ele converge à identidade em $C^\infty$ quando $n\to\infty$, porque a $k$-ésima derivada de $\varepsilon\sin^2(n\theta)$ é limitada por $\varepsilon(2n)^k$. Mas $f_{n,\varepsilon}$ não é $\mathrm{Fl}^X_1$ para nenhum $X$. De fato:
-\begin{itemize}
-\item $f_{n,\varepsilon}$ não tem pontos fixos, porque $f(\theta)-\theta\in(0,2\pi)$. Se fosse $\mathrm{Fl}^X_1$, um zero de $X$ seria ponto fixo, logo $X$ não se anula.
-\item O fluxo de um campo sem zeros no círculo é conjugado a um fluxo de rotações, então $f_{n,\varepsilon}$ seria conjugado a uma rotação $R_\alpha$.
-\item Os pontos $\theta_k=k\pi/n$ satisfazem $f(\theta_k)=\theta_{k+1}$ e formam uma órbita periódica de período $2n$. Uma rotação com uma órbita de período $2n$ satisfaz $R_\alpha^{2n}=\mathrm{id}$, e então $f^{2n}=\mathrm{id}$.
-\item Mas o levantamento $F(x)=x+\pi/n+\varepsilon\sin^2(nx)$ satisfaz $F(x)\geq x+\pi/n$, com igualdade só em $x\in(\pi/n)\mathbb Z$. Para $x$ fora desse conjunto, $F^{2n}(x)>x+2\pi$, enquanto $F^{2n}(0)=2\pi$. Logo $f^{2n}\neq\mathrm{id}$.
-\end{itemize}
-Há, portanto, difeomorfismos arbitrariamente próximos da identidade fora da imagem de $\exp$, embora $D\exp(0)$ seja invertível.
-\end{example}
-
-\begin{example}[existência e unicidade falham]\label{ex:edo-falha}
-Em $F=C^\infty([-1,1])$, considere a equação $\partial_tf_t=Pf_t$, com $P(f)=f'$, que é linear e contínua. Para qualquer $g\in C^\infty(\R)$, a família $f_t(x):=g(x+t)$, restrita a $[-1,1]$, é uma solução com dado inicial $g|_{[-1,1]}$. Duas extensões diferentes do mesmo dado inicial, iguais em $[-1,1]$ e diferentes em $(1,2)$, dão duas soluções diferentes para $t>0$. A unicidade falha para uma equação \emph{linear} com campo contínuo. Exemplos parecidos mostram que a existência também pode falhar.
-\end{example}
-
-As duas falhas têm consequências diretas nas notas. A da função inversa impede de concluir, pelo argumento de dimensão finita, que $\Diff_{\mu_0}(M)=\pi^{-1}(\mu_0)$ é uma subvariedade só porque $d\pi$ é sobrejetora, e é por isso que a Subseção~\ref{ssec:projecao} recorre a Ebin--Marsden, Omori e Hamilton. A das equações diferenciais significa que um campo de vetores numa variedade de Fréchet pode não ter fluxo. É por isso que as notas usam sempre os campos invariantes à direita $\tX(\varphi)=X\circ\varphi$: o fluxo deles existe e é explícito, $\varphi\mapsto\mathrm{Fl}^X_t\circ\varphi$.
-
-\subsection{Variedades, subvariedades e grupos de Lie}\label{app:variedades}
-
-Com o cálculo em mãos, as definições globais são as de dimensão finita, com uma exceção importante na noção de subvariedade.
-
-\begin{definition}
-Uma \emph{variedade de Fréchet} é um espaço de Hausdorff $N$ com um atlas $\{(U_i,\phi_i)\}$, em que $\phi_i\colon U_i\to\phi_i(U_i)$ é um homeomorfismo sobre um aberto de um espaço de Fréchet $F_i$ e as mudanças de carta $\phi_j\circ\phi_i^{-1}$ são suaves. Aplicações suaves entre variedades se definem em cartas. O \emph{espaço tangente} $T_pN$ é o conjunto das classes de curvas suaves por $p$ com a mesma derivada em cartas, identificado com $F_i$ por uma carta. O fibrado tangente $TN$ é uma variedade de Fréchet, e uma aplicação suave $\psi$ tem diferencial $d\psi\colon TN\to TN'$.
-\end{definition}
-
-\begin{definition}
-Um subconjunto $S$ de uma variedade de Fréchet $N$ é uma \emph{subvariedade} se, em torno de cada ponto de $S$, há uma carta $\phi\colon U\to F=F_1\oplus F_2$, com $F_1,F_2$ subespaços fechados e a soma direta topológica, tal que $\phi(U\cap S)=\phi(U)\cap F_1$.
-\end{definition}
-
-A exigência de que $F_1$ tenha um complemento fechado $F_2$ não é automática, nem em espaços de Banach, onde há subespaços fechados sem complemento. Nos exemplos das notas, os complementos vêm de decomposições de Hodge. No espaço tangente $\Vect(M)$ à identidade de $\Diff(M)$, o subespaço dos campos de divergência nula para $\mu_0$ tem como complemento os gradientes (Subseção~\ref{app:fracas}). Mesmo com o complemento disponível, para concluir que $\pi^{-1}(\mu_0)$ é subvariedade falta o teorema da função implícita, que é onde entra a Subseção~\ref{app:nash-moser}.
-
-\begin{definition}
-Um \emph{grupo de Lie de Fréchet} é um grupo $G$ que é uma variedade de Fréchet, com multiplicação $G\times G\to G$ e inversão $G\to G$ suaves. A sua \emph{álgebra de Lie} é $\mathfrak g=T_eG$, com o colchete induzido pelo colchete dos campos invariantes à esquerda.
-\end{definition}
-
-Dois fatos de dimensão finita não sobrevivem. Primeiro, um vetor $\xi\in\mathfrak g$ pode não ter subgrupo a um parâmetro, porque a equação diferencial que o definiria pode não ter solução. Os grupos em que ela sempre tem são chamados \emph{regulares} (Milnor, 1984), e $\Diff(M)$ é regular. Segundo, mesmo quando a exponencial existe, ela pode não ser um difeomorfismo local (Exemplo~\ref{ex:inversa-falha}). Assim, a correspondência entre subgrupos e subálgebras, que em dimensão finita vem da exponencial, não está disponível.
-
-\subsection{Variedades de aplicações e o grupo $\Diff(M)$}\label{app:aplicacoes}
-
-O exemplo central das notas é o espaço de aplicações suaves entre duas variedades. A ideia da construção é simples: perto de uma aplicação $\varphi$, as outras aplicações são ``$\varphi$ mais um pequeno campo ao longo de $\varphi$'', e a soma é feita pela exponencial riemanniana.
-
-\begin{proposition}\label{prop:cmn}
-Sejam $M$ fechada e $N$ uma variedade riemanniana completa. Para $\varphi\in C^\infty(M,N)$, seja $\mathcal U_\varphi\subseteq\Gamma(\varphi^*TN)$ o aberto das seções $X$ com $|X(x)|<\operatorname{inj}(N)$ para todo $x$, e seja
-$$\Psi_\varphi\colon\mathcal U_\varphi\to C^\infty(M,N),\qquad\Psi_\varphi(X)(x):=\exp_{\varphi(x)}X(x).$$
-As inversas das aplicações $\Psi_\varphi$ formam um atlas suave, e $C^\infty(M,N)$ é uma variedade de Fréchet com $T_\varphi C^\infty(M,N)=\Gamma(\varphi^*TN)$.
-\end{proposition}
-
-\begin{proof}[Esboço]
-A mudança de carta $\Psi_\psi^{-1}\circ\Psi_\varphi$ leva $X$ na seção $x\mapsto\exp_{\psi(x)}^{-1}\exp_{\varphi(x)}X(x)$, que é da forma $X\mapsto\Phi\circ X$, com $\Phi$ uma aplicação suave definida num aberto do fibrado $\varphi^*TN$, com valores em $\psi^*TN$, que preserva as fibras sobre $M$. Operadores desse tipo são suaves entre espaços de seções (o lema $\Omega$ do item (c) da Subseção~\ref{app:calculo}). Uma curva suave $\varphi_t$ com $\varphi_0=\varphi$ tem derivada $\partial_t\varphi_t|_{t=0}$, que em cada $x$ é um vetor de $T_{\varphi(x)}N$. Isso identifica o espaço tangente com $\Gamma(\varphi^*TN)$.
-\end{proof}
-
-\begin{proposition}\label{prop:diff-lie}
-Seja $M$ fechada.
-\begin{enumerate}[label=(\roman*)]
-\item $\Diff(M)$ é aberto em $C^\infty(M,M)$.
-\item A composição e a inversão são suaves, de modo que $\Diff(M)$ é um grupo de Lie de Fréchet. A derivada da composição é
-$$D(\varphi\circ\psi)[\delta\varphi,\delta\psi]=\delta\varphi\circ\psi+(D\varphi\circ\psi)\,\delta\psi .$$
-\item A álgebra de Lie é $\Vect(M)$. Com a definição por campos invariantes à esquerda, o colchete é o \emph{oposto} do colchete usual de campos. Os campos invariantes à direita $\tX(\varphi)=X\circ\varphi$ satisfazem $[\tX,\tY]=\widetilde{[X,Y]}$, com o colchete usual (Lema~\ref{lem:colchete}).
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}[Comentários]
-(i) Numa variedade compacta, ser um difeomorfismo é uma condição aberta já em $C^1$: a diferencial invertível é uma condição aberta, e um difeomorfismo local $C^1$-próximo de um difeomorfismo é injetor. (ii) A fórmula da derivada é a regra da cadeia ponto a ponto. O segundo termo contém $D\varphi$, isto é, perde uma derivada de $\varphi$. Em $C^\infty$ isso é inofensivo, pela Proposição~\ref{prop:linear-continua}. No cenário de Sobolev $H^s$, com $s>\tfrac{\dim M}2+1$, o grupo $\Diff^s(M)$ é uma variedade de Hilbert e um grupo topológico, a composição à direita $\varphi\mapsto\varphi\circ\psi$ é suave, mas a composição à esquerda $\psi\mapsto\varphi\circ\psi$ é só contínua, por causa dessa perda. Por isso Ebin e Marsden trabalham em $H^s$ e depois tomam a interseção sobre todos os $s$, e Omori (1974) formalizou essa passagem com os grupos ``ILH''. A suavidade da inversão é a parte mais trabalhosa. As provas estão em Hamilton (1982) e em Kriegl e Michor (1997). (iii) Em qualquer grupo de Lie, o colchete dos campos invariantes à direita é o oposto do colchete da álgebra, definido pelos invariantes à esquerda. Em $\Diff(M)$, os invariantes à direita são os campos $X\circ\varphi$, e o Lema~\ref{lem:colchete} diz que o colchete deles é o colchete usual. Logo o colchete da álgebra é o oposto do usual.
-\end{proof}
-
-\subsection{Espaços mansos e o teorema de Nash--Moser}\label{app:nash-moser}
-
-O substituto do teorema da função inversa é o teorema de Nash--Moser. A ideia é controlar quantas derivadas se perdem a cada passo e mostrar que o método de Newton, com uma suavização cuidadosa a cada passo, converge mesmo assim, porque a convergência quadrática de Newton vence a perda de derivadas. Para enunciá-lo, é preciso a noção de estimativa ``mansa''.
-
-\begin{definition}
-Sejam $F,G$ espaços de Fréchet graduados.
-\begin{enumerate}[label=(\roman*)]
-\item Uma aplicação linear $L\colon F\to G$ é \emph{mansa} se existem $r$ e $b$ tais que, para todo $n\geq b$, $\norm{Lf}_n\leq C_n\norm{f}_{n+r}$. O número $r$ é a perda de derivadas.
-\item Dado um espaço de Banach $B$, $\Sigma(B)$ é o espaço das sequências $(f_k)_{k\geq0}$ em $B$ com $\norm{(f_k)}_n:=\sum_ke^{nk}\norm{f_k}_B<\infty$ para todo $n$. Um espaço de Fréchet graduado é \emph{manso} se é um somando direto de algum $\Sigma(B)$ por aplicações lineares mansas.
-\item Uma aplicação não linear $P\colon U\subseteq F\to G$ é \emph{mansa} se cada ponto de $U$ tem uma vizinhança onde $\norm{P(f)}_n\leq C_n\big(1+\norm{f}_{n+r}\big)$ para $n\geq b$. Ela é \emph{suave mansa} se é suave e todas as suas derivadas $D^kP\colon U\times F^k\to G$ são mansas.
-\end{enumerate}
-\end{definition}
-
-Os espaços $C^\infty(M)$ e $\Gamma(E)$, para $M$ compacta, são mansos. Operadores diferenciais, lineares ou não, são suaves mansos, e a inversa de uma família de operadores elípticos invertíveis também é, com ganho de derivadas. O espaço $\Sigma(B)$ é o modelo: a sequência $(f_k)$ pensa-se como a decomposição de uma função em ``blocos de frequência $e^k$'', e a $n$-ésima seminorma pesa a frequência $e^k$ por $e^{nk}$, como uma derivada de ordem $n$.
-
-\begin{theorem}[Nash--Moser, na forma de Hamilton]\label{thm:nash-moser}
-Sejam $F,G$ espaços de Fréchet mansos, $U\subseteq F$ aberto e $P\colon U\to G$ suave mansa. Suponha que $DP(f)$ é invertível para todo $f\in U$ e que a família das inversas $(f,k)\mapsto DP(f)^{-1}k$ é suave mansa de $U\times G$ em $F$. Então $P$ é localmente invertível, e cada inversa local é suave mansa.
-\end{theorem}
-
-Note duas diferenças com o teorema de dimensão finita. Pede-se a invertibilidade de $DP(f)$ em todos os pontos de um aberto, e não só num ponto, porque a invertibilidade não é uma condição aberta em espaços de Fréchet. E pede-se que as inversas sejam mansas como família, o que é uma estimativa uniforme. No Exemplo~\ref{ex:inversa-falha}, $D\exp(X)$ não é invertível em pontos $X$ arbitrariamente próximos de $0$, e é isso que o teorema exclui. Hamilton aplica o teorema a vários problemas geométricos, e a estrutura de subgrupo de Lie dos difeomorfismos que preservam volume, que é o que as notas precisam, pode ser obtida por esse caminho.
-
-\subsection{Métricas riemannianas fracas}\label{app:fracas}
-
-A última peça explica em que sentido a teoria de O'Neill das Seções 1 a 4 é formal e por que, mesmo assim, ela dá os resultados certos.
-
-Lembre da Definição~\ref{def:fraca}: uma métrica riemanniana numa variedade de Fréchet é \emph{forte} se a norma de cada $g_p$ induz em $T_pN$ a topologia do modelo, e \emph{fraca} caso contrário. Pela Proposição~\ref{prop:nao-normavel}, toda métrica em $\Diff(M)$ ou em $\Pinf$ é fraca. Três coisas que são automáticas para métricas fortes deixam de ser.
-\begin{enumerate}[label=(\arabic*)]
-\item \emph{A conexão de Levi-Civita pode não existir.} A fórmula de Koszul,
-$$2\langle\nabla_XY,Z\rangle=X\langle Y,Z\rangle+Y\langle X,Z\rangle-Z\langle X,Y\rangle+\langle[X,Y],Z\rangle-\langle[X,Z],Y\rangle-\langle[Y,Z],X\rangle,$$
-determina $\langle\nabla_XY,Z\rangle$ para todo $Z$, e define um funcional linear em $Z(p)$. Se ele é representado por um vetor de $T_pN$, esse vetor é único e é $\nabla_XY(p)$. Mas, sem a representação de Riesz, nada garante que ele seja representado.
-\item \emph{Projeções ortogonais podem não existir.} Um subespaço fechado de $T_pN$ pode não ter complemento ortogonal dentro de $T_pN$: o complemento ortogonal no completamento de Hilbert de $T_pN$ pode não estar contido em $T_pN$.
-\item \emph{A distância geodésica pode degenerar}, como no exemplo de Michor e Mumford da Subseção~\ref{ssec:topologias}.
-\end{enumerate}
-
-Nas notas, as duas primeiras dificuldades se resolvem por regularidade elíptica, e a terceira pela Proposição~\ref{prop:dotto}. No espaço total, a conexão de Levi-Civita existe e é a derivada pontual da Proposição~\ref{prop:total}, que leva campos suaves em campos suaves. Na base, o ponto é a versão suave da decomposição de Helmholtz--Hodge ponderada.
-
-\begin{proposition}[Hodge suave]\label{prop:hodge-suave}
-Seja $\mu=\rho\,\vol\in\Pinf$. Todo campo suave $Z$ se escreve de modo único como $Z=\nabla f+W$, com $f\in C^\infty(M)/\R$ e $W$ suave com $\divg(\rho W)=0$. A decomposição é ortogonal em $L^2(\mu)$, e as duas projeções são operadores lineares contínuos de $\Vect(M)$ em si mesmo.
-\end{proposition}
-
-\begin{proof}
-Tome $f$ a solução de $-\divg(\rho\nabla f)=-\divg(\rho Z)$, que existe e é suave pela Proposição~\ref{prop:tangente-Pinf}, porque o lado direito tem integral nula. Então $W:=Z-\nabla f$ satisfaz $\divg(\rho W)=0$. A ortogonalidade é a integração por partes $\int\langle\nabla f,W\rangle\,d\mu=-\int f\divg(\rho W)\,d\vol=0$. A continuidade vem de que $Z\mapsto f$ é a composição do operador diferencial $Z\mapsto-\divg(\rho Z)$ com a inversa do operador elíptico $L_\rho$.
-\end{proof}
-
-A proposição diz duas coisas que a teoria de O'Neill usa. Primeiro, o espaço horizontal em $\varphi$ é exatamente $\{\nabla f\circ\varphi:\ f\in C^\infty(M)\}$, sem fecho, e tem o vertical suave como complemento ortogonal, de modo que as projeções $\mathsf H$ e $\mathsf V$ existem dentro do espaço tangente. Segundo, a projeção horizontal de um campo suave é suave, e por isso a fórmula $\nabla^{\mathrm{Otto}}_{V_f}V_g=V_h$, com $\nabla h=\Pi_\mu(\nabla^2g(\nabla f))$, define um campo suave em $\Pinf$: a conexão de Levi-Civita da métrica de Otto existe. Essas são exatamente as hipóteses que, em dimensão finita, a teoria de O'Neill usa de forma implícita. Isso explica por que as contas formais das Seções 3 e 4 dão os resultados corretos, que Lott (2008) confirmou diretamente em $\Pinf$, sem passar por $\Diff(M)$.
-
-Para fechar, eis onde cada parte deste apêndice entra nas notas. A Subseção~\ref{app:espacos} e a Subseção~\ref{app:calculo} dão sentido às palavras ``suave'' e ``diferencial'' usadas desde a Seção 2. A Subseção~\ref{app:aplicacoes} justifica a descrição de $T_\varphi\Diff(M)$ e os campos invariantes. A Subseção~\ref{app:falhas} e a Subseção~\ref{app:nash-moser} explicam por que a estrutura de subgrupo de Lie de $\Diff_{\mu_0}(M)$ exige trabalho (Subseção~\ref{ssec:frechet}). A Subseção~\ref{app:fracas} mostra que a parte formal das Seções 1 a 4 não está nas contas, que são as de O'Neill, mas na existência dos objetos que elas manipulam, e que essa existência é garantida aqui pela teoria elíptica.
-
 \begin{exercise}
 Complete a prova da Proposição~\ref{prop:nao-normavel}: com $\chi$, $c$ e $\lambda$ como na prova, estime $\norm{c\lambda^{-k}\chi\sin(\lambda x_1)}_k$ e $\norm{c\lambda^{-k}\chi\sin(\lambda x_1)}_{k+1}$ quando $\lambda\to\infty$. Conclua também que a vizinhança $\{f:\norm{f}_k<\varepsilon\}$ não é limitada.
 \end{exercise}
@@ -1023,7 +1171,7 @@ No Exemplo~\ref{ex:inversa-falha}, prove que o fluxo de um campo $X$ sem zeros e
 \end{exercise}
 
 \begin{exercise}
-Deduza a fórmula da derivada da composição na Proposição~\ref{prop:diff-lie}(ii) e use-a para calcular a derivada da inversão em $\varphi$ na direção $\delta\varphi$. Mostre que o resultado perde uma derivada de $\varphi$.
+Verifique a fórmula da derivada da inversão na Proposição~\ref{prop:inversao-diff} derivando a identidade $\varphi\circ\varphi^{-1}=\mathrm{id}$ com a Proposição~\ref{prop:composicao-diff}. Mostre que o resultado perde uma derivada de $\varphi$.
 \end{exercise}
 
 \section*{Referências}
@@ -1052,7 +1200,7 @@ As referências estão em ordem alfabética. O comentário depois de cada uma di
 \item A. M. de Sá Gomes, Displacement convexity of invariant measures and curvature bounds of isometric actions, arXiv:2310.15332. Quocientes por ações isométricas e o termo de O'Neill na curvatura de Ricci.
 \item A. M. de Sá Gomes, The curvature of the Wasserstein space of a compact Lie group, preprint, 2026. A decomposição de $T$ em parte harmônica e parte coexata.
 \item A. M. de Sá Gomes, C. S. Rodrigues, L. A. B. San Martin, The Wasserstein space of the circle is not flat, preprint, 2026. Reescrita intrínseca das contas de Lott, o tensor $T_{\varphi\psi}$ e a curvatura de $P^\infty(S^1)$.
-\item R. Hamilton, The inverse function theorem of Nash and Moser, \emph{Bull. Amer. Math. Soc.} 7 (1982). Cálculo em espaços de Fréchet, $\Diff(M)$ e o teorema de Nash--Moser (Subseção~\ref{ssec:frechet}).
+\item R. Hamilton, The inverse function theorem of Nash and Moser, \emph{Bull. Amer. Math. Soc.} 7 (1982). Cálculo em espaços de Fréchet, $\Diff(M)$ e o teorema de Nash--Moser (Seção~\ref{sec:frechet}).
 \item R. Jordan, D. Kinderlehrer, F. Otto, The variational formulation of the Fokker--Planck equation, \emph{SIAM J. Math. Anal.} 29 (1998).
 \item L. Kantorovich, On the translocation of masses, \emph{Dokl. Akad. Nauk SSSR} 37 (1942).
 \item B. Khesin, J. Lenells, G. Misiołek, S. C. Preston, Geometry of diffeomorphism groups, complete integrability and geometric statistics, \emph{Geom. Funct. Anal.} 23 (2013). A projeção de $\Diff$ sobre as densidades, tratada explicitamente.
@@ -1066,6 +1214,7 @@ As referências estão em ordem alfabética. O comentário depois de cada uma di
 \item R. McCann, A convexity principle for interacting gases, \emph{Adv. Math.} 128 (1997). Interpolação e convexidade por deslocamento.
 \item R. McCann, Polar factorization of maps on Riemannian manifolds, \emph{Geom. Funct. Anal.} 11 (2001).
 \item A. Kriegl, P. Michor, \emph{The Convenient Setting of Global Analysis}, AMS, 1997. $\Diff(M)$ como grupo de Lie de dimensão infinita.
+\item P. W. Michor, \emph{Manifolds of Differentiable Mappings}, Shiva Mathematics Series 3, Shiva Publishing, 1980. Variedades de aplicações, com todas as provas.
 \item P. Michor, D. Mumford, Vanishing geodesic distance on spaces of submanifolds and diffeomorphisms, \emph{Doc. Math.} 10 (2005).
 \item J. Milnor, Remarks on infinite-dimensional Lie groups, em \emph{Relativity, Groups and Topology II} (Les Houches, 1983), North-Holland, 1984. A exponencial de $\Diff(S^1)$ não é localmente sobrejetora.
 \item G. Monge, Mémoire sur la théorie des déblais et des remblais, \emph{Histoire de l'Académie Royale des Sciences de Paris}, 1781.
