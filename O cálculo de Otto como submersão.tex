@@ -158,13 +158,14 @@ $$d(f,g):=\sum_{k\geq0}2^{-k}\min\big(1,\norm{f-g}_k\big).$$
 
 Uma sequência $f_j$ converge a $f$ se e somente se $\norm{f_j-f}_k\to0$ para cada $k$ fixo, e os conjuntos $\{f:\norm{f-f_0}_k<\varepsilon\}$ formam uma base de vizinhanças convexas de $f_0$. A métrica $d$ é só um artifício para falar de completude: o que importa é a família de seminormas, e todas as estimativas são feitas com ela. Exigir que as seminormas cresçam, como em \eqref{eq:crescimento}, não é uma restrição: dada uma família enumerável qualquer de seminormas $p_0,p_1,\dots$, as seminormas $\norm{f}_k:=\max_{i\leq k}p_i(f)$ satisfazem \eqref{eq:crescimento} e definem a mesma topologia. Um subespaço vetorial fechado de um espaço de Fréchet, com as mesmas seminormas, é um espaço de Fréchet.
 
-Os exemplos que interessam são espaços de funções suaves. Para descrevê-los, fixe de uma vez por todas um atlas finito $\{(U_i,x_i)\}_{i=1}^{I}$ de $M$ e compactos $K_i\subseteq U_i$ cujos interiores cobrem $M$.
+Os exemplos que interessam são espaços de funções suaves. Para descrevê-los, fixe de uma vez por todas um atlas finito $\{(U_i,\kappa_i)\}_{i=1}^{N}$ de $M$, que existe porque $M$ é compacta. Aqui $N$ é o número de cartas, os $U_i\subseteq M$ são abertos que cobrem $M$, e $\kappa_i\colon U_i\to\R^m$ é a aplicação de carta, isto é, o sistema de coordenadas em $U_i$. Fixe também compactos $K_i\subseteq U_i$ cujos interiores ainda cobrem $M$. Eles servem para que os supremos abaixo sejam finitos, já que perto da borda de $U_i$ as derivadas em coordenadas podem explodir.
 
 \begin{example}\label{ex:frechet}
 \begin{enumerate}[label=(\arabic*)]
 \item Todo espaço de Banach, com $\norm{\cdot}_k=\norm{\cdot}$ para todo $k$.
 \item $C^\infty(M,\R^b)$, com
-$$\norm{f}_k:=\max_{i\leq I}\ \max_{|\alpha|\leq k}\ \sup_{x_i(K_i)}\big|\partial^\alpha(f\circ x_i^{-1})\big| .$$
+$$\norm{f}_k:=\max_{i\leq N}\ \max_{|\alpha|\leq k}\ \sup_{\kappa_i(K_i)}\big|\partial^\alpha(f\circ\kappa_i^{-1})\big| .$$
+Em palavras, escreve-se $f$ em cada carta, $f\circ\kappa_i^{-1}$, que é uma função num aberto de $\R^m$, toma-se o supremo das suas derivadas parciais de ordem até $k$ no compacto $\kappa_i(K_i)$, e depois o máximo sobre as cartas.
 Convergir nesse espaço é convergir uniformemente com todas as derivadas, em cartas. A completude vem de que um limite uniforme de funções $C^k$ cujas derivadas até a ordem $k$ convergem uniformemente é $C^k$. Outro atlas dá uma família de seminormas equivalente, pela regra da cadeia, de modo que a topologia não depende da escolha.
 \item Se $L\subseteq\R^a$ é compacto e é o fecho do seu interior, $C^\infty(L,\R^b)$ é o espaço das funções suaves no interior de $L$ cujas derivadas se estendem continuamente a $L$, com $\norm{F}_k:=\max_{|\alpha|\leq k}\sup_L|\partial^\alpha F|$.
 \end{enumerate}
@@ -284,9 +285,9 @@ $$\mathrm{comp}\colon C^\infty(\bar K,\R^b)\times C^\infty(M,\R^K)_{\operatornam
 \end{lemma}
 
 \begin{proof}
-\emph{Passo 1: continuidade.} Tratamos (ii). O caso (i) é idêntico, com $F=B$ fixa e $\bar K$ trocado por uma vizinhança compacta de $u_0(M)$ em $O$, que contém $u(M)$ para $u$ perto de $u_0$. Numa carta $x_i$ de $M$, a regra da cadeia iterada (fórmula de Faà di Bruno) escreve
-$$\partial^\alpha\big((F\circ u)\circ x_i^{-1}\big)=\sum_{1\leq|\beta|\leq|\alpha|}(\partial^\beta F\circ u)\cdot\mathcal P_{\alpha\beta}(u),$$
-com $\mathcal P_{\alpha\beta}(u)$ um polinômio universal nas derivadas de $u\circ x_i^{-1}$ de ordens entre $1$ e $|\alpha|$, mais o termo $F\circ u$ quando $\alpha=0$. Se $F_n\to F$ e $u_n\to u$, então
+\emph{Passo 1: continuidade.} Tratamos (ii). O caso (i) é idêntico, com $F=B$ fixa e $\bar K$ trocado por uma vizinhança compacta de $u_0(M)$ em $O$, que contém $u(M)$ para $u$ perto de $u_0$. Numa carta $\kappa_i$ de $M$, a regra da cadeia iterada (fórmula de Faà di Bruno) escreve
+$$\partial^\alpha\big((F\circ u)\circ\kappa_i^{-1}\big)=\sum_{1\leq|\beta|\leq|\alpha|}(\partial^\beta F\circ u)\cdot\mathcal P_{\alpha\beta}(u),$$
+com $\mathcal P_{\alpha\beta}(u)$ um polinômio universal nas derivadas de $u\circ\kappa_i^{-1}$ de ordens entre $1$ e $|\alpha|$, mais o termo $F\circ u$ quando $\alpha=0$. Se $F_n\to F$ e $u_n\to u$, então
 $$\sup_M|\partial^\beta F_n\circ u_n-\partial^\beta F\circ u|\leq\norm{F_n-F}_{|\beta|}+\sup_M|\partial^\beta F\circ u_n-\partial^\beta F\circ u|,$$
 e o último termo tende a zero pela continuidade uniforme de $\partial^\beta F$ no compacto $\bar K$. Os polinômios $\mathcal P_{\alpha\beta}(u_n)$ convergem uniformemente a $\mathcal P_{\alpha\beta}(u)$. Logo $F_n\circ u_n\to F\circ u$ em cada seminorma.
 
