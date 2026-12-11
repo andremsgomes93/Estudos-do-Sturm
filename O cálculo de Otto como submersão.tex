@@ -149,12 +149,14 @@ Começamos pelas seminormas, que fazem o papel que a norma faz num espaço de Ba
 
 \begin{definition}
 Uma \emph{seminorma} num espaço vetorial real $F$ é uma função $\norm{\cdot}\colon F\to[0,\infty)$ com $\norm{f+g}\leq\norm{f}+\norm{g}$ e $\norm{cf}=|c|\norm{f}$. Ela pode se anular em vetores não nulos. Um \emph{espaço de Fréchet graduado} é um espaço vetorial $F$ com uma sequência de seminormas
-$$\norm{f}_0\leq\norm{f}_1\leq\norm{f}_2\leq\cdots$$
+\begin{equation}\label{eq:crescimento}
+\norm{f}_0\leq\norm{f}_1\leq\norm{f}_2\leq\cdots
+\end{equation}
 tal que (a) $\norm{f}_k=0$ para todo $k$ implica $f=0$, e (b) $F$ é completo para a métrica
 $$d(f,g):=\sum_{k\geq0}2^{-k}\min\big(1,\norm{f-g}_k\big).$$
 \end{definition}
 
-Uma sequência $f_j$ converge a $f$ se e somente se $\norm{f_j-f}_k\to0$ para cada $k$ fixo, e os conjuntos $\{f:\norm{f-f_0}_k<\varepsilon\}$ formam uma base de vizinhanças convexas de $f_0$. A métrica $d$ é só um artifício para falar de completude: o que importa é a família de seminormas, e todas as estimativas são feitas com ela. A condição de crescimento não é restrição, porque, dada uma família enumerável qualquer, os máximos $\max_{i\leq k}$ formam uma família crescente com a mesma topologia. Um subespaço vetorial fechado de um espaço de Fréchet, com as mesmas seminormas, é um espaço de Fréchet.
+Uma sequência $f_j$ converge a $f$ se e somente se $\norm{f_j-f}_k\to0$ para cada $k$ fixo, e os conjuntos $\{f:\norm{f-f_0}_k<\varepsilon\}$ formam uma base de vizinhanças convexas de $f_0$. A métrica $d$ é só um artifício para falar de completude: o que importa é a família de seminormas, e todas as estimativas são feitas com ela. Exigir que as seminormas cresçam, como em \eqref{eq:crescimento}, não é uma restrição: dada uma família enumerável qualquer de seminormas $p_0,p_1,\dots$, as seminormas $\norm{f}_k:=\max_{i\leq k}p_i(f)$ satisfazem \eqref{eq:crescimento} e definem a mesma topologia. Um subespaço vetorial fechado de um espaço de Fréchet, com as mesmas seminormas, é um espaço de Fréchet.
 
 Os exemplos que interessam são espaços de funções suaves. Para descrevê-los, fixe de uma vez por todas um atlas finito $\{(U_i,x_i)\}_{i=1}^{I}$ de $M$ e compactos $K_i\subseteq U_i$ cujos interiores cobrem $M$.
 
