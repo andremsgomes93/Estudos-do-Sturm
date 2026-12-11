@@ -40,6 +40,14 @@
 \newcommand{\divg}{\operatorname{div}}
 \newcommand{\Sec}{\mathrm{Sec}}
 \newcommand{\Gram}{\operatorname{Gram}}
+\newcommand{\Pac}{P^{\mathrm{ac}}(M)}
+\newcommand{\Lei}{\operatorname{Lei}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Tan}{\operatorname{Tan}}
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\PSD}{\mathrm{PSD}}
+\newcommand{\dOtto}{d_{\mathrm{Otto}}}
 
 \title{O cálculo de Otto como submersão riemanniana\\[3pt] \large Notas de estudo: de onde vêm a conexão de Lott, o tensor $T$ e o termo $3\|T\|^2$}
 \date{}
@@ -52,9 +60,9 @@
 
 Estas notas respondem a uma pergunta: de onde vêm as fórmulas do cálculo de Otto? A conexão de Lott, o tensor $T_{\phi\psi}$, o termo $3\norm{T}^2$ no numerador da curvatura e a equação das geodésicas aparecem, nos seus artigos, como resultados de contas. A tese destas notas é que todas elas são uma única coisa vista de vários ângulos: a geometria de uma submersão riemanniana. O espaço de medidas $\Pinf$, com a métrica de Otto, é a base de uma submersão cujo espaço total é o grupo de difeomorfismos de $M$, com uma métrica $L^2$ de geometria muito simples. Cada fórmula de Otto é a fórmula correspondente da teoria de O'Neill, que é a teoria das submersões riemannianas e é parte da sua formação.
 
-O caminho é o seguinte. A Seção 1 revisa o que se usa da teoria de O'Neill e explica cada enunciado. A Seção 2 constrói o espaço total e mostra que a sua geometria é ``a de $M$ ponto a ponto''. A Seção 3 constrói a submersão e identifica os espaços vertical e horizontal. A Seção 4 deduz, uma a uma, as fórmulas de Otto e Lott. A Seção 5 olha os casos da reta, do círculo e do toro e mostra onde a topologia de $M$ entra. A Seção 6 separa o que é formal do que é rigoroso e faz a ponte com o artigo de Sturm.
+O caminho é o seguinte. A Seção 1 revisa o que se usa da teoria de O'Neill e explica cada enunciado. A Seção 2 constrói o espaço total e mostra que a sua geometria é ``a de $M$ ponto a ponto''. A Seção 3 constrói a submersão e identifica os espaços vertical e horizontal. A Seção 4 deduz, uma a uma, as fórmulas de Otto e Lott. A Seção 5 olha os casos da reta, do círculo e do toro e mostra onde a topologia de $M$ entra. A Seção 6 pergunta qual é o alcance da submersão. Ela só enxerga $\Pinf$, com uma topologia que não é a de $W_2$, e a seção mostra como o quadro se estende a todo $P(M)$ quando se troca o espaço total ou a medida de referência. A Seção 7 faz o balanço do que a submersão diz e do que ela não diz sobre a geometria de Wasserstein. A Seção 8 separa o que é formal do que é rigoroso e faz a ponte com o artigo de Sturm. A Seção 9 é uma nota histórica, organizada para situar o estado da arte.
 
-\textbf{Aviso sobre rigor.} Tudo o que se passa em $\Diff(M)$ é formal: é a geometria riemanniana de dimensão finita aplicada sem justificativa a uma variedade de Fréchet com uma métrica fraca. As fórmulas obtidas em $\Pinf$ estão provadas rigorosamente por outros caminhos (Seção 6). A submersão é o mapa que explica por que elas têm a forma que têm.
+\textbf{Aviso sobre rigor.} Tudo o que se passa em $\Diff(M)$ é formal: é a geometria riemanniana de dimensão finita aplicada sem justificativa a uma variedade de Fréchet com uma métrica fraca. As fórmulas obtidas em $\Pinf$ estão provadas rigorosamente por outros caminhos (Seção 8). A submersão é o mapa que explica por que elas têm a forma que têm. Os modelos da Seção 6 (o levantamento lagrangiano, as medidas empíricas e as gaussianas) são, ao contrário, inteiramente rigorosos.
 
 \textbf{Convenções.} $M$ é uma variedade riemanniana fechada e conexa, com conexão de Levi-Civita $\nabla$, curvatura $R(X,Y)=\nabla_X\nabla_Y-\nabla_Y\nabla_X-\nabla_{[X,Y]}$ e medida de volume $\vol$. $\Pinf$ é o conjunto das medidas de probabilidade $\mu=\rho\,\vol$ com $\rho$ suave e positiva. $\Vect(M)$ é o espaço dos campos suaves. Para $\mu\in\Pinf$, $\divg_\mu Z:=\rho^{-1}\divg(\rho Z)$, e $\Pi_\mu$ é a projeção ortogonal de $L^2(M,\mu;TM)$ sobre o fecho dos gradientes $\{\nabla f:f\in C^\infty(M)\}$. Identificamos campos e $1$-formas pela métrica quando conveniente, como no seu artigo.
 
@@ -341,9 +349,269 @@ Em $\T^n$, na medida uniforme, o vertical contém as translações (campos const
 
 A conclusão é que a decomposição do seu artigo dos grupos em parte harmônica e parte coexata não é uma decomposição técnica: ela é a decomposição do espaço vertical da submersão de Otto em sua parte topológica e sua parte local.
 
-\section{O que é formal, o que é rigoroso, e a ponte com Sturm}
+\section{O alcance da submersão}\label{sec:alcance}
 
-Tudo o que foi feito até aqui é um argumento formal, e é importante saber exatamente onde está a falta de rigor e quem a supriu. Também vale ver como o mesmo quadro aparece no artigo de Sturm, que é a próxima leitura.
+Até aqui a submersão foi usada como uma máquina de calcular. Esta seção pergunta qual é exatamente o domínio dessa máquina, e a resposta tem três partes. Primeiro, a imagem de $\pi$ é $\Pinf$ e nada mais, de modo que as medidas singulares ficam fora do quadro (Subseção~\ref{ssec:imagem}). Segundo, a topologia em que $\Pinf$ é uma variedade não é a de $W_2$, e a métrica de Otto, sendo fraca, induz uma distância cuja topologia é bem mais grossa (Subseção~\ref{ssec:topologias}). Terceiro, há três maneiras de estender o quadro para fora de $\Pinf$: completar o espaço total (Subseção~\ref{ssec:lagrangiano}), trocar a medida de referência (Subseção~\ref{ssec:empiricas}) ou restringir o espaço total a um pedaço de dimensão finita (Subseção~\ref{ssec:gaussianas}). As três perdem a estrutura de submersão suave em algum lugar, mas guardam a estrutura de quociente, e as três são rigorosas. A última subseção diz o que sobra da descrição infinitesimal da Seção 3 numa medida qualquer.
+
+\subsection{A imagem de $\pi$}\label{ssec:imagem}
+
+O fato mais simples já decide a pergunta. Lembre que $\mu_0\in\Pinf$ está fixa e que $\pi(\varphi)=\varphi_*\mu_0$.
+
+\begin{proposition}\label{prop:imagem}
+$\pi(\Diff(M))=\Pinf$.
+\end{proposition}
+
+\begin{proof}
+Escreva $\mu_0=\rho_0\,\vol$ e seja $J_\psi>0$ o jacobiano riemanniano de um difeomorfismo $\psi$, definido por $\psi^*\vol=J_\psi\,\vol$. Pela fórmula de mudança de variáveis,
+$$\varphi_*\mu_0=\big(\rho_0\circ\varphi^{-1}\big)\,J_{\varphi^{-1}}\,\vol ,$$
+e a densidade do lado direito é suave e positiva. Logo $\pi(\Diff(M))\subseteq\Pinf$. A inclusão contrária é o teorema de Moser, já usado na Seção 3.
+\end{proof}
+
+A proposição tem uma leitura em termos de órbitas que vale a pena registrar. O grupo $\Diff(M)$ age em $P(M)$ por push-forward, $(\varphi,\mu)\mapsto\varphi_*\mu$, e a Proposição~\ref{prop:imagem} diz que $\Pinf$ é \emph{uma única órbita} dessa ação, com estabilizador $\Diff_{\mu_0}(M)$ no ponto $\mu_0$. A ação tem uma infinidade de outras órbitas, porque um difeomorfismo preserva tudo o que é invariante por mudança suave de coordenadas: o número de átomos e os seus pesos, a dimensão do suporte, a geometria do conjunto onde uma densidade suave se anula. Os Diracs, por exemplo, formam uma órbita difeomorfa a $M$, e as medidas $\tfrac12(\delta_x+\delta_y)$ com $x\neq y$ formam outra. A submersão de Otto enxerga exatamente uma órbita, a das medidas mais regulares possíveis.
+
+Escolher $\mu_0$ singular não resolve o problema: a imagem de $\pi$ passa a ser a órbita de $\mu_0$, que é outro pedaço de $P(M)$, em geral pequeno. Esse caminho é instrutivo mesmo assim, e será seguido na Subseção~\ref{ssec:empiricas}.
+
+\subsection{Duas topologias em $\Pinf$}\label{ssec:topologias}
+
+A segunda pergunta é em que sentido $\Pinf$ é um espaço. Há duas topologias naturais nele, e a diferença entre elas é exatamente o que significa dizer que a métrica de Otto é \emph{fraca}. Começamos pela topologia de variedade.
+
+\begin{definition}[topologia $C^\infty$]
+Identificando $\mu=\rho\,\vol$ com a sua densidade,
+$$\Pinf=\Big\{\rho\in C^\infty(M):\ \rho>0,\ \int_M\rho\,d\vol=1\Big\},$$
+que é um aberto do hiperplano afim $\{\int\rho\,d\vol=1\}$ do espaço de Fréchet $C^\infty(M)$. A \emph{topologia $C^\infty$} em $\Pinf$ é a induzida: $\rho_k\to\rho$ se $\rho_k$ e todas as suas derivadas convergem uniformemente às de $\rho$.
+\end{definition}
+
+Essa é a topologia em que $\Pinf$ é uma variedade, modelada num espaço de Fréchet, e em que $\pi$ é suave. As provas do teorema de Moser fornecem seções locais suaves de $\pi$, de modo que $\pi$ é um fibrado principal com fibra $\Diff_{\mu_0}(M)$ e a topologia $C^\infty$ é a topologia quociente vinda de $\Diff(M)$. No cenário de Sobolev isso está em Ebin e Marsden (1970), e no de Fréchet em Hamilton (1982). Toda a Seção 4 se passa nessa topologia.
+
+A métrica de Otto, porém, não enxerga essa topologia. Para dizer isso com precisão, precisamos da definição seguinte.
+
+\begin{definition}[métricas fortes e fracas]
+Uma \emph{métrica riemanniana} numa variedade de Fréchet $N$ é uma família suave de produtos internos $g_p$ nos espaços tangentes $T_pN$. Ela é \emph{forte} se a norma de $g_p$ induz em $T_pN$ a topologia do modelo, e \emph{fraca} caso contrário.
+\end{definition}
+
+Num espaço de Fréchet que não é de Banach nenhuma norma induz a topologia do modelo, então toda métrica riemanniana em $\Diff(M)$ ou em $\Pinf$ é fraca. A métrica de Otto é fraca de um modo bem concreto. A norma $\norm{V_f}_\mu^2=\int|\nabla f|^2\,d\mu$ controla uma única derivada do potencial $f$, e, como a perturbação correspondente da densidade é $\dot\rho=-\divg(\rho\nabla f)$, ela é uma norma do tipo $H^{-1}$ em $\dot\rho$. Uma perturbação muito oscilante, como $\dot\rho=\sin(kx)$ no círculo, tem norma de Otto da ordem de $1/k$, embora seja enorme em $C^\infty$.
+
+Uma métrica riemanniana, forte ou fraca, define comprimentos de curvas e portanto uma distância.
+
+\begin{definition}[distância de Otto]
+Para $\mu,\nu\in\Pinf$,
+$$\dOtto(\mu,\nu):=\inf\Big\{\int_0^1\norm{\dot\mu_t}_{\mu_t}\,dt\ :\ (\mu_t)_{t\in[0,1]}\ \text{curva suave em}\ \Pinf,\ \mu_0=\mu,\ \mu_1=\nu\Big\},$$
+em que ``suave'' se refere à topologia $C^\infty$ e $\norm{\cdot}_{\mu_t}$ é a norma de Otto.
+\end{definition}
+
+O resultado central da subseção é que essa distância é a de Wasserstein. Ele está por trás da frase, frequente na literatura, de que ``$W_2$ é a distância riemanniana da métrica de Otto''.
+
+\begin{proposition}\label{prop:dotto}
+$\dOtto(\mu,\nu)=W_2(\mu,\nu)$ para todos $\mu,\nu\in\Pinf$.
+\end{proposition}
+
+\begin{proof}[Esboço]
+A ferramenta é a fórmula de Benamou e Brenier (2000), que escreve $W_2$ como o mínimo de uma energia cinética:
+$$W_2^2(\mu,\nu)=\min\Big\{\int_0^1\!\!\int_M|v_t|^2\,d\mu_t\,dt\ :\ \partial_t\mu_t+\divg(\mu_tv_t)=0,\ \mu_0=\mu,\ \mu_1=\nu\Big\},$$
+com o mínimo sobre curvas absolutamente contínuas em $(P(M),W_2)$ e campos $v_t\in L^2(\mu_t;TM)$.
+
+($\geq$) Uma curva suave em $\Pinf$ tem velocidade $\dot\mu_t=V_{f_t}(\mu_t)=-\divg(\mu_t\nabla f_t)$ e norma $\norm{\dot\mu_t}_{\mu_t}^2=\int|\nabla f_t|^2\,d\mu_t$. Então $(\mu_t,\nabla f_t)$ resolve a equação de continuidade, e a energia da curva é pelo menos $W_2^2(\mu,\nu)$. Reparametrizando com velocidade constante, a energia passa a ser o quadrado do comprimento, e o comprimento é pelo menos $W_2(\mu,\nu)$.
+
+($\leq$) Seja $(\mu_t)$ a geodésica de McCann de $\mu$ a $\nu$ em $(P(M),W_2)$. Ela tem comprimento $W_2(\mu,\nu)$, mas nada garante que seja suave ou fique em $\Pinf$. Regulariza-se em duas etapas. Aplicando o semigrupo do calor $H_\varepsilon$, obtém-se a curva $H_\varepsilon\mu_t$, formada por densidades suaves e positivas. Se $\mathrm{Ric}\geq K$, o semigrupo é $e^{-K\varepsilon}$-lipschitziano em $W_2$ (von Renesse e Sturm, 2005), e o comprimento cresce no máximo pelo fator $e^{-K\varepsilon}$. Depois, estende-se a curva como constante perto dos extremos e faz-se uma convolução no tempo, o que a torna suave em $t$ sem mudar os extremos. A energia de Benamou e Brenier não cresce nesse passo, porque o integrando $(\rho,m)\mapsto|m|^2/\rho$, escrito em termos da densidade $\rho$ e do momento $m=\rho v$, é conjuntamente convexo, e a norma de Otto de uma curva suave é a menor energia entre todos os campos que resolvem a equação de continuidade. Por fim, os extremos $H_\varepsilon\mu$ e $H_\varepsilon\nu$ se ligam a $\mu$ e $\nu$ pelas próprias trajetórias do calor, que ficam em $\Pinf$ e têm comprimento $O(\varepsilon)$, já que a velocidade de Otto da trajetória do calor é a raiz da informação de Fisher, finita em densidades suaves e positivas. Fazendo $\varepsilon\to0$, obtém-se $\dOtto(\mu,\nu)\leq W_2(\mu,\nu)$.
+\end{proof}
+
+A Proposição~\ref{prop:dotto} diz que a topologia métrica de $(\Pinf,\dOtto)$ é a de $W_2$. Como $M$ é compacta, $W_2$ metriza a convergência fraca de medidas (Villani, 2009, Teorema 6.9): $\mu_k\to\mu$ se e somente se $\int h\,d\mu_k\to\int h\,d\mu$ para toda $h$ contínua. Essa topologia é muito mais grossa que a $C^\infty$, e a proposição seguinte mede a diferença.
+
+\begin{proposition}\label{prop:interior}
+Em $(P(M),W_2)$:
+\begin{enumerate}[label=(\roman*)]
+\item $\Pinf$ é denso.
+\item $\Pinf$ tem interior vazio.
+\item $\Pinf$ não é completo, e o seu completamento é $P(M)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Para $\mu\in P(M)$, $H_\varepsilon\mu\in\Pinf$ e $H_\varepsilon\mu\to\mu$ em $W_2$ quando $\varepsilon\to0$. (ii) Dados $\mu\in\Pinf$, $x\in M$ e $\varepsilon\in(0,1)$, a medida $\mu_\varepsilon:=(1-\varepsilon)\mu+\varepsilon\delta_x$ tem um átomo e portanto não está em $\Pinf$. O acoplamento que deixa a massa $(1-\varepsilon)\mu$ parada e leva $\varepsilon\mu$ a $\delta_x$ custa no máximo $\varepsilon\operatorname{diam}(M)^2$, de modo que $W_2(\mu,\mu_\varepsilon)\leq\sqrt\varepsilon\operatorname{diam}(M)\to0$. Toda bola de $W_2$ em torno de $\mu$ contém medidas fora de $\Pinf$. (iii) A sequência $H_{1/k}\delta_x$ está em $\Pinf$, é de Cauchy em $W_2$ e converge a $\delta_x\notin\Pinf$. Como $P(M)$ é compacto, logo completo, e $\Pinf$ é denso, o completamento é $P(M)$.
+\end{proof}
+
+O item (ii) merece atenção, porque ele é a principal diferença em relação aos quocientes de dimensão finita e vai reaparecer na Seção~\ref{sec:balanco}. Num quociente $N/G$ de uma variedade por um grupo compacto de isometrias, a parte principal é aberta e densa. Em $P(M)$, a parte ``boa'' é densa mas não contém bola nenhuma.
+
+\begin{remark}[métricas fracas podem se comportar mal]
+Não é automático que uma métrica fraca induza uma distância que separe pontos. Michor e Mumford (2005) mostraram que a métrica $L^2$ no espaço das curvas planas módulo reparametrização tem distância geodésica identicamente nula: há caminhos de comprimento arbitrariamente pequeno entre quaisquer duas curvas. No contexto mais próximo destas notas, Shnirelman (1985) mostrou que o grupo dos difeomorfismos do cubo tridimensional que preservam volume, com a métrica $L^2$ de Arnold, tem diâmetro finito e contém pares de pontos sem geodésica minimizante. A Proposição~\ref{prop:dotto} diz que a métrica de Otto não sofre desses males, e isso é um fato específico dela, não uma consequência de alguma teoria geral.
+\end{remark}
+
+O mesmo fenômeno ocorre no espaço total, e é por ele que a próxima subseção começa. A métrica $L^2(\mu_0)$ em $\Diff(M)$ é fraca, e o comprimento de qualquer caminho $(\varphi_t)$ em $\Diff(M)$ é pelo menos
+$$d_{L^2}(\varphi_0,\varphi_1):=\Big(\int_Md\big(\varphi_0(x),\varphi_1(x)\big)^2\,d\mu_0(x)\Big)^{1/2}.$$
+De fato, pela desigualdade de Minkowski para integrais,
+$$\int_0^1\Big(\int_M|\partial_t\varphi_t(x)|^2\,d\mu_0\Big)^{1/2}dt\ \geq\ \Big(\int_M\Big(\int_0^1|\partial_t\varphi_t(x)|\,dt\Big)^2d\mu_0\Big)^{1/2}\ \geq\ d_{L^2}(\varphi_0,\varphi_1),$$
+porque cada partícula percorre pelo menos a distância entre as suas posições inicial e final. A topologia de $d_{L^2}$ é a da convergência em $L^2(\mu_0)$, muito mais grossa que a $C^\infty$, e $\Diff(M)$ não é completo para ela. Ele está contido no espaço métrico completo $L^2(M,\mu_0;M)$ das aplicações mensuráveis $X\colon M\to M$ (módulo igualdade $\mu_0$-q.t.p.), com a mesma distância. Para domínios de $\R^d$ com $d\geq2$, Brenier e Gangbo (2003) mostraram que os difeomorfismos são densos nas aplicações de classe $L^p$, de modo que, nesse caso, o espaço maior é exatamente o completamento do espaço total. Em dimensão $1$ isso falha: no círculo, os limites $L^2$ de difeomorfismos são aplicações monótonas. Para o que segue, não importa qual é o fecho exato de $\Diff(M)$, porque o espaço maior inteiro já se projeta sobre todo $P(M)$.
+
+\subsection{Completando a submersão: o levantamento lagrangiano}\label{ssec:lagrangiano}
+
+A ideia desta subseção é fazer com a submersão o que a subseção anterior fez com $\Pinf$: completá-la. O espaço total passa a ser o espaço de todas as aplicações mensuráveis, e a projeção passa a ser ``tomar a lei''. A estrutura diferenciável se perde, mas a estrutura de quociente métrico sobrevive e cobre todo $P(M)$. O ganho é que o argumento de O'Neill, que era formal, vira uma prova.
+
+\begin{definition}[levantamento lagrangiano]
+Seja $(\Omega,\mathbb P)$ um espaço de probabilidade padrão sem átomos, por exemplo $[0,1]$ com a medida de Lebesgue ou o próprio $(M,\mu_0)$. Em $L^2(\Omega;M)$, o espaço das aplicações mensuráveis $X\colon\Omega\to M$ módulo igualdade $\mathbb P$-q.t.p., use a distância
+$$\norm{X-Y}:=\Big(\int_\Omega d\big(X(\omega),Y(\omega)\big)^2\,d\mathbb P(\omega)\Big)^{1/2}.$$
+O \emph{levantamento lagrangiano} é a aplicação $\Lei\colon L^2(\Omega;M)\to P(M)$, $\Lei(X):=X_*\mathbb P$. O grupo $\Aut(\Omega,\mathbb P)$ das bijeções bimensuráveis de $\Omega$ que preservam $\mathbb P$, módulo conjuntos nulos, age em $L^2(\Omega;M)$ por $X\mapsto X\circ\sigma$.
+\end{definition}
+
+Com $\Omega=(M,\mu_0)$, o espaço $L^2(\Omega;M)$ contém $\Diff(M)$, a aplicação $\Lei$ estende $\pi$ e o grupo $\Aut(\Omega,\mathbb P)$ contém $\Diff_{\mu_0}(M)$. O levantamento lagrangiano é, portanto, a submersão de Otto com os difeomorfismos trocados por aplicações quaisquer e os difeomorfismos que preservam medida trocados por automorfismos quaisquer. Na teoria dos jogos de campo médio, com $M=\R^d$, ele é conhecido como o \emph{levantamento de Lions}, e é usado para derivar funções de medidas (ver as notas de Cardaliaguet). O nome ``lagrangiano'' vem da mecânica dos fluidos: descrever um fluido pelas posições das partículas é a descrição lagrangiana, e descrevê-lo pela densidade é a descrição euleriana. A submersão de Otto é a passagem de uma à outra.
+
+\begin{proposition}\label{prop:lagrangiano}
+\begin{enumerate}[label=(\roman*)]
+\item $\Lei$ é sobrejetora sobre $P(M)$.
+\item $\Lei$ é $1$-lipschitziana: $W_2(\Lei X,\Lei Y)\leq\norm{X-Y}$.
+\item $W_2(\mu,\nu)=\min\big\{\norm{X-Y}:\ \Lei X=\mu,\ \Lei Y=\nu\big\}$.
+\item A ação de $\Aut(\Omega,\mathbb P)$ é isométrica e preserva as fibras de $\Lei$. Cada fibra é o fecho de qualquer uma das órbitas que ela contém.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Toda medida de probabilidade de Borel num espaço polonês é a lei de alguma aplicação mensurável definida num espaço padrão sem átomos. (ii) O par $(X,Y)$ empurra $\mathbb P$ num acoplamento de $\Lei X$ e $\Lei Y$, cujo custo é $\norm{X-Y}^2$. (iii) A desigualdade $\leq$ é (ii). Para a outra, tome um acoplamento ótimo $\gamma$ de $\mu$ e $\nu$. Como $\Omega$ é padrão e sem átomos, existe $(X,Y)\colon\Omega\to M\times M$ com lei $\gamma$, e então $\norm{X-Y}^2=\int d^2\,d\gamma=W_2^2(\mu,\nu)$. (iv) Como $\sigma$ preserva $\mathbb P$, $\norm{X\circ\sigma-Y\circ\sigma}=\norm{X-Y}$ e $(X\circ\sigma)_*\mathbb P=X_*\mathbb P$. A afirmação sobre os fechos é um lema clássico: se $X$ e $Y$ têm a mesma lei, existem $\sigma_k\in\Aut(\Omega,\mathbb P)$ com $X\circ\sigma_k\to Y$ (ver as notas de Cardaliaguet).
+\end{proof}
+
+O item (iii) é a afirmação de que $W_2$ é a \emph{métrica quociente}: a distância entre duas medidas é a menor distância entre as fibras correspondentes. Isso é a versão métrica de ``$\pi$ é uma submersão riemanniana''. O item (iv) tem uma sutileza que não existe em dimensão finita: as fibras são fechos de órbitas, e não órbitas.
+
+\begin{example}[a aplicação dobradora]
+Em $\Omega=[0,1)$ com Lebesgue, sejam $X(\omega)=\omega$ e $Y(\omega)=2\omega\bmod1$. As duas têm lei igual à de Lebesgue, logo estão na mesma fibra. Mas $Y$ não está na órbita de $X$, que é formada por bijeções, porque $Y$ é dois-para-um. E $X$ não está na órbita de $Y$, porque $Y\circ\sigma$ continua dois-para-um para toda bijeção $\sigma$. A fibra contém pelo menos duas órbitas, e cada uma é densa nela (Exercício~\ref{ex:dobradora}).
+\end{example}
+
+Os estabilizadores também contam uma história, e ela é a da estratificação. Se $\mu$ tem um átomo de massa $m$ num ponto $p$, toda $X$ com lei $\mu$ vale $p$ num conjunto de medida $m$, e qualquer automorfismo que só embaralha pontos desse conjunto fixa $X$. O estabilizador é enorme. Se $\mu$ não tem átomos, $(M,\mu)$ é isomorfo a $(\Omega,\mathbb P)$ módulo conjuntos nulos, e a fibra contém aplicações essencialmente injetoras, cujo estabilizador é trivial. As medidas atômicas fazem, assim, o papel das órbitas singulares de uma ação isométrica.
+
+Quando $M=\R^d$ (trocando $P$ por $P_2$, porque $\R^d$ não é compacto), o espaço total $L^2(\Omega;\R^d)$ é um espaço de Hilbert, logo plano, e a Proposição~\ref{prop:lagrangiano} diz que $P_2(\R^d)$ é um quociente métrico de um espaço plano. A heurística de O'Neill, ``um quociente não diminui a curvatura'', vira então um teorema. Para enunciá-lo, use a seguinte definição.
+
+\begin{definition}[curvatura de Alexandrov não negativa]
+Um espaço métrico geodésico $(Z,d)$ tem \emph{curvatura não negativa no sentido de Alexandrov} se, para toda geodésica de velocidade constante $(z_t)_{t\in[0,1]}$ e todo ponto $w\in Z$,
+$$d^2(w,z_t)\ \geq\ (1-t)\,d^2(w,z_0)+t\,d^2(w,z_1)-t(1-t)\,d^2(z_0,z_1)\qquad(0\leq t\leq1).$$
+\end{definition}
+
+Num espaço de Hilbert a desigualdade é uma igualdade: é a identidade
+$$\norm{(1-t)x+ty-w}^2=(1-t)\norm{x-w}^2+t\norm{y-w}^2-t(1-t)\norm{x-y}^2 ,$$
+que é uma forma da lei do paralelogramo. A definição pede que os triângulos de $Z$ sejam ``mais gordos'' que os do plano.
+
+\begin{proposition}[Ambrosio, Gigli e Savaré]\label{prop:alexandrov}
+$(P_2(\R^d),W_2)$ tem curvatura não negativa no sentido de Alexandrov.
+\end{proposition}
+
+\begin{proof}
+Toda geodésica de velocidade constante em $P_2(\R^d)$ é da forma $\mu_t=\big((1-t)x+ty\big)_*\gamma$, para algum acoplamento ótimo $\gamma$ de $\mu_0$ e $\mu_1$. Fixe $\nu$ e $t$, e seja $\eta$ um acoplamento ótimo de $\mu_t$ e $\nu$. Pelo lema de colagem, existe uma medida de probabilidade $\lambda$ em $(\R^d)^3$, nas variáveis $(x,y,z)$, tal que $(x,y)_*\lambda=\gamma$ e $\big((1-t)x+ty,\,z\big)_*\lambda=\eta$. Em $\Omega=((\R^d)^3,\lambda)$, sejam $X_0=x$, $X_1=y$, $Y=z$ e $X_t=(1-t)X_0+tX_1$. Por construção, $\norm{X_t-Y}=W_2(\mu_t,\nu)$ e $\norm{X_0-X_1}=W_2(\mu_0,\mu_1)$, enquanto $\norm{X_i-Y}\geq W_2(\mu_i,\nu)$ pela Proposição~\ref{prop:lagrangiano}(ii). A identidade do paralelogramo em $L^2(\Omega;\R^d)$ dá
+\begin{align*}
+W_2^2(\mu_t,\nu)&=(1-t)\norm{X_0-Y}^2+t\norm{X_1-Y}^2-t(1-t)\norm{X_0-X_1}^2\\
+&\geq(1-t)\,W_2^2(\mu_0,\nu)+t\,W_2^2(\mu_1,\nu)-t(1-t)\,W_2^2(\mu_0,\mu_1). \qedhere
+\end{align*}
+\end{proof}
+
+Lida no levantamento, a prova é a fórmula de O'Neill na versão métrica. Em cima, no espaço plano, a identidade do paralelogramo vale com igualdade. Embaixo, as distâncias são ínfimos sobre as fibras. Os dois termos que envolvem $\nu$ e os extremos só podem diminuir ao descer, enquanto o lado esquerdo e o termo $W_2^2(\mu_0,\mu_1)$ são realizados exatamente pelo levantamento escolhido. O que se ganha ao minimizar nas fibras é o análogo métrico do termo $3|A|^2$. Para $M$ curva, um argumento do mesmo tipo, com a curvatura de $M$ aparecendo partícula a partícula como na Proposição~\ref{prop:total}, mostra que $P_2(M)$ tem curvatura de Alexandrov não negativa quando $M$ tem curvatura seccional não negativa (Sturm, 2006, e Lott e Villani, 2009).
+
+\subsection{Trocando a medida de referência: as medidas empíricas}\label{ssec:empiricas}
+
+A segunda maneira de sair de $\Pinf$ é manter o espaço total e trocar $\mu_0$ por uma medida singular. A imagem de $\pi$ passa a ser a órbita de $\mu_0$. No caso mais simples, o das medidas empíricas, tudo é de dimensão finita e rigoroso, e a estratificação aparece de forma transparente.
+
+\begin{definition}
+Para $n\geq1$, seja $E_n(M):=\big\{\tfrac1n\sum_{i=1}^n\delta_{x_i}:\ x_1,\dots,x_n\in M\big\}$, o conjunto das medidas empíricas de $n$ pontos, permitindo pontos repetidos. Em $M^n$ use a distância produto $d_{M^n}(x,y)^2=\sum_id(x_i,y_i)^2$, e em $M^n/S_n$ a distância quociente $\bar d([x],[y])=\min_{\sigma\in S_n}d_{M^n}(x,\sigma\cdot y)$, em que $\sigma\cdot y=(y_{\sigma(1)},\dots,y_{\sigma(n)})$.
+\end{definition}
+
+\begin{proposition}\label{prop:empiricas}
+Para $x,y\in M^n$,
+$$W_2^2\Big(\tfrac1n\sum_i\delta_{x_i},\ \tfrac1n\sum_i\delta_{y_i}\Big)=\frac1n\min_{\sigma\in S_n}\sum_{i=1}^nd\big(x_i,y_{\sigma(i)}\big)^2 .$$
+Em particular, $[x]\mapsto\tfrac1n\sum_i\delta_{x_i}$ é uma isometria de $\big(M^n/S_n,\ \bar d/\sqrt n\big)$ sobre $(E_n(M),W_2)$.
+\end{proposition}
+
+\begin{proof}
+Todo acoplamento das duas medidas se escreve como $\tfrac1n\sum_{i,j}b_{ij}\,\delta_{(x_i,y_j)}$, com $(b_{ij})$ uma matriz biestocástica. Se há pontos repetidos, a massa de um átomo pode ser repartida entre as suas cópias de qualquer maneira, e a afirmação continua válida. O custo $\tfrac1n\sum_{i,j}b_{ij}\,d(x_i,y_j)^2$ é linear em $(b_{ij})$, logo atinge o mínimo num ponto extremo do conjunto das matrizes biestocásticas. Pelo teorema de Birkhoff e von Neumann, os pontos extremos são as matrizes de permutação.
+\end{proof}
+
+Na linguagem da submersão, a situação é a seguinte. Com $\mu_0=\tfrac1n\sum_i\delta_{x_i}$ e os $x_i$ distintos, a métrica $L^2(\mu_0)$ em $\Diff(M)$ só enxerga os valores $\varphi(x_1),\dots,\varphi(x_n)$, e é degenerada. Descartando as direções que ela não vê, o espaço total se reduz à imagem da avaliação $\varphi\mapsto(\varphi(x_1),\dots,\varphi(x_n))$ em $M^n$, a métrica se reduz à métrica produto dividida por $n$, e o grupo $\Diff_{\mu_0}(M)$ se reduz às permutações. A órbita de $\mu_0$ é o conjunto das medidas empíricas de $n$ pontos distintos, $(M^n\setminus\Delta)/S_n$, e a Proposição~\ref{prop:empiricas} diz que $W_2$ é nela a métrica quociente.
+
+O fecho dessa órbita em $W_2$ é $E_n(M)$, onde os pontos podem colidir, e é aí que aparece a estratificação. Se as coordenadas de $x\in M^n$ se agrupam em classes de pontos coincidentes com tamanhos $n_1,\dots,n_k$, o estabilizador de $x$ em $S_n$ é conjugado a $S_{n_1}\times\cdots\times S_{n_k}$. Os estratos por tipo de órbita de $M^n/S_n$ são, portanto, indexados pelas partições de $n$, e cada estrato é um tipo de colisão. O estrato principal é o das configurações sem colisão. Nele a ação é livre, e $M^n/S_n$ é localmente isométrico a $M^n$ com a métrica dividida por $n$, uma variedade riemanniana honesta. O estrato mínimo é o dos Diracs, com estabilizador $S_n$ inteiro. Este é um exemplo de dimensão finita, totalmente rigoroso, de um pedaço de $P(M)$ organizado exatamente como o quociente de uma ação isométrica com vários tipos de órbita, que é o assunto do seu artigo sobre estratificação. Como $E_n(M)\subseteq E_{kn}(M)$ e a união dos $E_n(M)$ é densa em $P(M)$, esses quocientes finitos aproximam o espaço de Wasserstein inteiro.
+
+Uma diferença com o caso das variedades merece registro. Entre duas medidas de $E_n(M)$ sempre existe uma geodésica de $W_2$ contida em $E_n(M)$: basta escolher a permutação ótima e mover cada átomo por uma geodésica de $M$. Mas, quando o acoplamento ótimo não é único, existem também geodésicas que saem de $E_n(M)$, porque partem a massa de um átomo (Exercício~\ref{ex:quadrado}).
+
+\subsection{Restringindo o espaço total: o modelo gaussiano}\label{ssec:gaussianas}
+
+A terceira maneira é restringir o espaço total a um pedaço de dimensão finita, mantendo a medida de referência regular. Em $\R^n$, com $\mu_0$ a gaussiana padrão, as aplicações lineares fazem esse papel. O resultado é um modelo em que a submersão de Otto é, ao mesmo tempo, rigorosa, explícita e estratificada, e ele vale como laboratório para tudo o que esta seção discute. Para ele saímos das convenções de que $M$ é fechada e usamos $M=\R^n$.
+
+Seja $\mu_0=N(0,I)$, a gaussiana padrão em $\R^n$, e veja cada matriz $A\in M_n(\R)$ como a aplicação linear $x\mapsto Ax$. Então
+$$A_*N(0,I)=N(0,AA^T)\qquad\text{e}\qquad\int_{\R^n}|Ax|^2\,dN(0,I)(x)=\tr(AA^T)=\norm{A}_F^2 ,$$
+de modo que a métrica $L^2(\mu_0)$ restrita às matrizes é a métrica de Frobenius, que é euclidiana. A projeção é $A\mapsto AA^T$, com imagem o cone $\PSD(n)$ das matrizes simétricas semidefinidas positivas, identificado com o conjunto das gaussianas centradas, inclusive as degeneradas. O grupo $O(n)$ age à direita, $A\mapsto AU$, por isometrias, e preserva a projeção. Pela decomposição polar, $AA^T=BB^T$ se e somente se $B=AU$ para algum $U\in O(n)$, então as fibras são exatamente as órbitas. Note que $O(n)$ é o subgrupo de $\Diff_{\mu_0}(\R^n)$ formado pelas aplicações lineares.
+
+\begin{proposition}\label{prop:gaussianas}
+\begin{enumerate}[label=(\roman*)]
+\item Para $A,B\in M_n(\R)$,
+$$W_2\big(N(0,AA^T),N(0,BB^T)\big)=\min_{U\in O(n)}\norm{A-BU}_F .$$
+Assim, $\big(M_n(\R)/O(n),\ \text{distância quociente}\big)$ é isométrico ao conjunto das gaussianas centradas com a distância $W_2$, e vale a fórmula de Bures--Wasserstein
+$$W_2^2\big(N(0,\Sigma_1),N(0,\Sigma_2)\big)=\tr\Sigma_1+\tr\Sigma_2-2\tr\big(\Sigma_1^{1/2}\Sigma_2\Sigma_1^{1/2}\big)^{1/2}.$$
+\item Em $A\in GL(n)$, o espaço vertical é $\{A\Omega:\ \Omega^T=-\Omega\}$ e o horizontal é $\{SA:\ S^T=S\}$. A restrição $GL(n)\to\PD(n)$ é uma submersão riemanniana de dimensão finita sobre o cone das matrizes definidas positivas.
+\item O estabilizador de uma matriz $A$ de posto $k$ é conjugado a $O(n-k)$. Os estratos de $M_n(\R)/O(n)=\PSD(n)$ por tipo de órbita são os conjuntos de matrizes de posto fixo.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) A desigualdade $\leq$ vem de que $x\mapsto(Ax,BUx)$ define um acoplamento. Para a outra, suponha $A$ invertível. O mapa ótimo de $N(0,AA^T)$ para $N(0,BB^T)$ é linear, $y\mapsto Ty$, com $T$ simétrica definida positiva. Então $TA(TA)^T=BB^T$, logo $TA=BU$ para algum $U\in O(n)$, e $W_2^2=\int|Ax-TAx|^2\,dN(0,I)=\norm{A-BU}_F^2$. O caso singular segue por continuidade, e a fórmula de Bures--Wasserstein é clássica (ver Bhatia, Jain e Lim, 2019). (ii) O espaço tangente à órbita $A\,O(n)$ é $\{A\Omega\}$, com $\Omega$ antissimétrica. Uma matriz $B$ é ortogonal a todos eles se e somente se $\tr(B^TA\Omega)=0$ para toda $\Omega$ antissimétrica, isto é, se $A^TB$ é simétrica. Com $A$ invertível e $S:=BA^{-1}$, a condição $A^TB=B^TA$ equivale a $S^T=S$. (iii) $AU=A$ se e somente se a imagem de $U-I$ está em $\ker A$. Para $v\perp\ker A$ isso dá $|Uv|^2=|v|^2+|(U-I)v|^2$, logo $Uv=v$. Então $U$ é a identidade em $(\ker A)^\perp$ e preserva $\ker A$, onde é um elemento arbitrário de $O(n-k)$.
+\end{proof}
+
+O item (ii) diz que o horizontal do modelo gaussiano é o horizontal de Otto restrito: $SAx=\nabla f(Ax)$ para $f(y)=\tfrac12\langle Sy,y\rangle$, isto é, os vetores horizontais são os gradientes de formas quadráticas, transportados partícula a partícula, exatamente como na Proposição~\ref{prop:dpi}(iv). Como o mapa ótimo entre gaussianas centradas é linear, a família gaussiana é totalmente geodésica em $P_2(\R^n)$, e a curvatura de $\PD(n)$ com a métrica de Bures--Wasserstein é a curvatura de Otto de $P_2(\R^n)$ nos planos gerados por potenciais quadráticos. Takatsu (2011) estudou essa geometria em detalhe e mostrou que ela tem curvatura seccional não negativa, como a heurística de O'Neill prevê, já que o espaço total é plano. O Exercício~\ref{ex:gauss-curv} pede uma conta explícita.
+
+O item (iii) dá a estratificação. O estrato principal, de posto $n$, é $\PD(n)$, onde a ação é livre e a métrica é riemanniana. Os outros estratos são as gaussianas concentradas em subespaços de dimensão $k<n$, e o estrato mínimo é o ponto $\Sigma=0$, o Dirac $\delta_0$, com estabilizador $O(n)$ inteiro. Para $n=1$, o quociente $M_1(\R)/O(1)$ é a semirreta $[0,\infty)$, com o Dirac no vértice, e é plana, como $P(\R)$ deve ser.
+
+\begin{remark}[a curvatura não é limitada superiormente]
+A homotetia $x\mapsto\lambda x$ de $\R^n$ multiplica $W_2$ por $\lambda$ e preserva as gaussianas, então multiplica as curvaturas seccionais por $\lambda^{-2}$. Como há planos de curvatura positiva já para $n=2$ (o Exercício~\ref{ex:gauss-curv} encontra um com curvatura $3/4$ em $N(0,I)$), a curvatura de Otto de $P_2(\R^n)$, $n\geq2$, não é limitada superiormente: ela explode perto de $\delta_0$, o vértice do cone. Isso é coerente com O'Neill, cujo termo $3|A|^2$ só aumenta a curvatura: quocientes preservam cotas inferiores, não superiores.
+\end{remark}
+
+O modelo gaussiano é a versão de dimensão finita de tudo o que esta seção descreveu, com uma diferença decisiva. Aqui o estrato principal $\PD(n)$ é \emph{aberto} em $\PSD(n)$. Em $P(M)$, o papel análogo cabe a $\Pinf$, que tem interior vazio (Proposição~\ref{prop:interior}). É essa diferença que impede de transferir para $P(M)$, sem mais trabalho, os argumentos que funcionam para quocientes de dimensão finita.
+
+\subsection{O que sobra da estrutura infinitesimal numa medida qualquer}\label{ssec:infinitesimal}
+
+Por fim, a descrição infinitesimal da Seção 3 sobrevive em parte nas medidas gerais. Esta subseção diz qual parte, e por que ela não é tudo.
+
+\begin{definition}
+Para $\mu\in P_2(M)$ qualquer, sejam
+$$\cH_\mu:=\overline{\{\nabla f:\ f\in C^\infty(M)\}}^{L^2(\mu)},$$
+$$\cV_\mu:=\Big\{Z\in L^2(\mu;TM):\ \int_M\langle\nabla f,Z\rangle\,d\mu=0\ \ \forall f\in C^\infty(M)\Big\},$$
+$\Pi_\mu$ a projeção ortogonal de $L^2(\mu;TM)$ sobre $\cH_\mu$, e $T_{fg}:=(I-\Pi_\mu)\nabla^2g(\nabla f)$ para $f,g\in C^\infty(M)$.
+\end{definition}
+
+Nenhuma dessas definições usa regularidade de $\mu$, e as duas da Seção 3 são casos particulares. O espaço $\cH_\mu$ é exatamente o espaço tangente $\Tan_\mu P_2(M)$ de Ambrosio, Gigli e Savaré (2005), e as velocidades de curvas absolutamente contínuas vivem nele: para uma tal curva $(\mu_t)$ em $(P_2(M),W_2)$ há, para quase todo $t$, um único campo $v_t\in\cH_{\mu_t}$ que resolve a equação de continuidade, e a velocidade métrica da curva é $\norm{v_t}_{L^2(\mu_t)}$. A decomposição $L^2(\mu;TM)=\cH_\mu\oplus\cV_\mu$ continua sendo a decomposição de Helmholtz--Hodge ponderada.
+
+O problema é que, numa medida singular, esse espaço vetorial não esgota as direções em que se pode sair de $\mu$. Para ver o que falta, é preciso a noção métrica de espaço tangente. Num espaço de Alexandrov, duas geodésicas que saem de um ponto $\mu$ formam um ângulo bem definido. O \emph{cone tangente} em $\mu$ é o completamento do cone sobre o espaço das direções, com a distância dada pela lei dos cossenos a partir desses ângulos. Em $P_2(\R^d)$, que é Alexandrov pela Proposição~\ref{prop:alexandrov}, esse cone está bem definido. Para $\mu$ absolutamente contínua, ele é o espaço de Hilbert $\cH_\mu$ (Ambrosio, Gigli e Savaré, 2005), e Gigli (2011) caracterizou as medidas em que o espaço tangente é de Hilbert. Fora delas, o cone é estritamente maior e não é linear.
+
+\begin{example}[o Dirac]
+Em $\mu=\delta_x$, tem-se $L^2(\delta_x;TM)=T_xM$, e todo vetor de $T_xM$ é $\nabla f(x)$ para alguma $f$. Então $\cH_{\delta_x}=T_xM$, $\cV_{\delta_x}=0$ e $T_{fg}=0$. A fórmula de O'Neill daria, nos planos de $T_xM$, a curvatura de $M$, e isso é coerente, porque $x\mapsto\delta_x$ é um mergulho isométrico e totalmente geodésico de $M$ em $P_2(M)$. Mas as geodésicas que saem de $\delta_x$ são da forma $t\mapsto\big(v\mapsto\exp_x(tv)\big)_*\nu$, com $\nu$ uma medida em $T_xM$, e a direção de saída é a medida $\nu$, não um vetor. O cone tangente é $P_2(T_xM)$, e $\cH_{\delta_x}=T_xM$ é só o pedaço dos Diracs $\delta_v$, que correspondem às translações rígidas de $\delta_x$. Em $\R^d$ isso é visível sem contas: $P_2(\R^d)$ é um cone de vértice $\delta_0$ pelas homotetias, e por isso é o seu próprio cone tangente em $\delta_0$. No modelo gaussiano, o cone tangente de $\PSD(n)$ em $0$ é o próprio $\PSD(n)$, que é o pedaço gaussiano de $P_2(\R^n)$.
+\end{example}
+
+A moral é que, numa medida singular, as quantidades da submersão (o horizontal, o vertical, o tensor $A$) continuam definidas, mas descrevem só a parte linear da geometria. As direções em que a massa se espalha, que são a maior parte do cone tangente, não são vetores e escapam ao quadro.
+
+\section{O que a submersão descreve da geometria de Wasserstein}\label{sec:balanco}
+
+A Seção~\ref{sec:alcance} pode deixar a impressão de que a submersão de Otto não descreve a geometria de Wasserstein, já que ela vive num subconjunto de interior vazio, com outra topologia. Essa impressão está errada, mas a correção precisa ser feita com cuidado. A frase certa é: $(\Pinf,g_{\mathrm{Otto}})$ é uma variedade riemanniana fraca cujo completamento métrico é $(P(M),W_2)$, e os invariantes que a submersão calcula são os invariantes corretos de $W_2$ nos pontos de $\Pinf$. Esta seção separa o que isso dá do que não dá, e termina comparando a situação com a dos quocientes de dimensão finita.
+
+\subsection{O que a submersão acerta}
+
+São quatro coisas, cada uma confirmada por um resultado rigoroso.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{A distância.} A distância riemanniana da métrica de Otto é $W_2$ (Proposição~\ref{prop:dotto}). Nenhuma informação métrica se perde: $W_2$ em todo $P(M)$ é a extensão por continuidade de $\dOtto$.
+\item \textbf{As geodésicas.} As projeções das geodésicas horizontais, $(\exp(t\nabla f))_*\mu_0$, são geodésicas de $W_2$ enquanto $\exp(t\nabla f)$ é um difeomorfismo (Proposição~\ref{prop:geodesicas}). Para $\mu\in\Pinf$, a geodésica de $W_2$ de $\mu$ a qualquer $\nu$ é única e da forma $(\exp(t\nabla\psi))_*\mu$ (McCann, 2001), e quando $\psi$ é suave ela é a projeção de uma geodésica horizontal.
+\item \textbf{A curvatura.} A fórmula do Teorema~\ref{thm:curvatura} é a de Lott (2008). A curvatura seccional métrica de Sturm coincide com ela nas densidades suaves de $\R^n$ (Seção~\ref{sec:formal}). E a previsão de Otto, ``curvatura não negativa quando $M$ tem curvatura não negativa'', é um teorema para todo $P_2(M)$ (Proposição~\ref{prop:alexandrov} e Lott e Villani, Sturm).
+\item \textbf{A análise.} A equação do calor como fluxo gradiente da entropia (Jordan, Kinderlehrer e Otto, 1998), a convexidade por deslocamento (McCann, 1997) e as desigualdades funcionais de Otto e Villani (2000) foram primeiro adivinhadas com o cálculo de Otto e depois provadas por argumentos de transporte.
+\end{enumerate}
+
+\subsection{O que a submersão não vê}
+
+São três coisas, e todas vêm da Seção~\ref{sec:alcance}.
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Os pontos singulares.} Em medidas fora de $\Pinf$, e principalmente nas que têm átomos, o cone tangente não é linear (Subseção~\ref{ssec:infinitesimal}). Nenhuma submersão suave produz isso.
+\item \textbf{As geodésicas que saem do quadro.} Há duas maneiras de isso acontecer. A primeira é o tempo: $\exp(t\nabla f)$ deixa de ser difeomorfismo quando as partículas se cruzam, e a curva $(\exp(t\nabla f))_*\mu_0$ deixa de ser minimizante quando $\exp(t\nabla f)$ deixa de ser um mapa ótimo, isto é, quando $-tf$ deixa de ser $c$-côncava para o custo $c=d^2/2$ (na convenção de McCann, os mapas ótimos são os da forma $\exp(-\nabla\phi)$ com $\phi$ $c$-côncava). A Proposição~\ref{prop:geodesicas} só vale para tempos curtos. A segunda é mais séria: a geodésica de $W_2$ entre duas densidades suaves pode nem nascer no quadro. Em variedades onde a condição de Ma, Trudinger e Wang falha, o que acontece sempre que alguma curvatura seccional é negativa, existem densidades suaves e positivas cujo mapa ótimo é descontínuo (Loeper, 2009). O potencial ótimo $\psi$ então não é suave, e a geodésica não é a projeção de nenhuma geodésica de $\Diff(M)$. No toro plano (Cordero-Erausquin, 1999) e na esfera redonda (Loeper, 2011), a teoria de regularidade garante que o mapa ótimo entre densidades suaves e positivas é um difeomorfismo suave, e esse problema não ocorre.
+\item \textbf{Os fenômenos globais.} A estrutura dos estratos singulares, o modo como as geodésicas os atravessam e o lugar de corte são propriedades do completamento, e não aparecem em contas locais em $\Pinf$.
+\end{enumerate}
+
+\subsection{A comparação com os quocientes de dimensão finita}
+
+No cenário da sua tese, um quociente $N/G$ de uma variedade riemanniana por um grupo compacto de isometrias, a parte principal é aberta, densa e convexa. A convexidade é o lema de Kleiner: ao longo do interior de uma geodésica minimizante entre duas órbitas, o tipo de isotropia é constante e não maior que o dos extremos. Por isso a geometria riemanniana da parte principal controla bem o quociente inteiro.
+
+Em $P(M)$, duas dessas três propriedades falham para $\Pinf$: ele é denso, mas tem interior vazio (Proposição~\ref{prop:interior}), e não é convexo em geral (item (2) acima). Existe, porém, um análogo métrico do lema de Kleiner, para uma classe maior. Se $\mu_0$ é absolutamente contínua, então toda geodésica de $W_2$ que sai de $\mu_0$ é formada por medidas absolutamente contínuas para $t\in[0,1)$ (Cordero-Erausquin, McCann e Schmuckenschläger, 2001, e Villani, 2009, Teorema 8.7), e nessas medidas o cone tangente é de Hilbert. Do ponto de vista métrico, portanto, o ``estrato regular'' de $P(M)$ não é $\Pinf$, mas o conjunto $\Pac$ das medidas absolutamente contínuas. O conjunto $\Pinf$ é o pedaço dele onde as contas riemannianas fazem sentido literal. Note que $\Pac$ também tem interior vazio, pela mesma prova da Proposição~\ref{prop:interior}(ii).
+
+Em resumo, a submersão de Otto dá a geometria riemanniana de Wasserstein onde ela existe, e essa geometria é a correta. A geometria de Wasserstein completa é métrica, e a parte riemanniana é um subconjunto denso, sem interior e não necessariamente convexo. Por isso os resultados rigorosos sobre $P(M)$ inteiro (a curvatura de Alexandrov, a curvatura de Ricci sintética e agora a curvatura seccional de Sturm) são formulados e provados com a distância, e a submersão funciona como guia: ela diz qual fórmula esperar, e a teoria métrica diz em que generalidade a fórmula vale.
+
+\section{O que é formal, o que é rigoroso, e a ponte com Sturm}\label{sec:formal}
+
+O que se fez nas Seções 2 a 5 é um argumento formal, e é importante saber exatamente onde está a falta de rigor e quem a supriu. Também vale ver como o mesmo quadro aparece no artigo de Sturm, que é a próxima leitura. A Seção~\ref{sec:historia} situa historicamente os trabalhos citados aqui.
 
 \textbf{O que é formal.} $\Diff(M)$ é uma variedade de Fréchet, e a métrica $L^2(\mu_0)$ é \emph{fraca}: a topologia que ela induz no espaço tangente é mais grossa que a de Fréchet. Para métricas fracas, nem a existência da conexão de Levi-Civita é automática, e a teoria de O'Neill não se aplica sem mais trabalho. Ebin e Marsden (Annals, 1970) tornaram rigorosa a geometria de $\Diff_\mu$ trabalhando com difeomorfismos de classe $H^s$, mas isso não cobre automaticamente a submersão inteira.
 
@@ -361,11 +629,68 @@ Tudo o que foi feito até aqui é um argumento formal, e é importante saber exa
 \end{itemize}
 A prova de Sturm do Teorema 3.24 também tem uma leitura na submersão. O mapa não ótimo $U_t=(\mathrm{Id}+t\nabla\psi)\circ(\mathrm{Id}+t\nabla\varphi)^{-1}$ é um deslocamento no espaço total, e a fatoração polar $U_t=T_t\circ S_t$, com $S_t$ preservando a medida, é a decomposição desse deslocamento em uma parte horizontal ($T_t$, o mapa ótimo) e uma parte vertical ($S_t$, ao longo da fibra). O ganho de quarta ordem no custo é o quanto se economiza ao descartar a componente vertical, e é por isso que ele é medido por $|A|^2$.
 
-A diferença de ponto de vista é que Otto e Lott partem da estrutura suave e calculam, enquanto Sturm parte só da distância e prova que, em $\R^n$, o resultado é o mesmo. O problema em aberto do toro, discutido no texto expositivo, é provar essa mesma coincidência num espaço onde a parte harmônica do vertical não é nula.
+A diferença de ponto de vista é que Otto e Lott partem da estrutura suave e calculam, enquanto Sturm parte só da distância e prova que, em $\R^n$, o resultado é o mesmo. Por ser métrica, a definição de Sturm faz sentido em qualquer medida de $P_2$, inclusive nas que nenhuma submersão suave alcança (Seção~\ref{sec:alcance}), e é exatamente isso que permite a ela ir além do formalismo de Otto. O Teorema 3.24 é o caso em que as duas descrições se sobrepõem: densidades suaves, onde a submersão funciona. O problema em aberto do toro, discutido no texto expositivo, é provar essa mesma coincidência num espaço onde a parte harmônica do vertical não é nula.
+
+\section{Nota histórica e estado da arte}\label{sec:historia}
+
+Esta seção conta como as ideias destas notas apareceram, em que ordem e por quê. O objetivo não é completude bibliográfica, mas situar cada peça usada acima, para que fique claro o que é antigo, o que é recente e o que está em aberto. A história tem cinco fios que se cruzam: o problema de transporte, a hidrodinâmica nos grupos de difeomorfismos, o formalismo riemanniano de Otto, a teoria métrica rigorosa e a teoria de regularidade. Cada subseção termina dizendo o que aquele fio significa para estas notas.
+
+\subsection{O problema de transporte (1781--1970)}
+
+Monge (1781) propôs o problema de levar um monte de terra (os \emph{déblais}) a um buraco (os \emph{remblais}) minimizando o custo total, e formulou-o em termos de \emph{mapas}: cada grão vai para um lugar determinado. O problema é difícil porque o conjunto dos mapas que empurram uma medida na outra não é convexo nem fechado em nenhuma topologia útil, e pode até ser vazio, por exemplo quando a origem é um Dirac e o destino não é. Kantorovich (1942) relaxou o problema trocando mapas por \emph{acoplamentos}, medidas no produto com as marginais dadas. O problema relaxado é linear, tem solução e tem uma teoria de dualidade. Esse trabalho faz parte da teoria da alocação ótima de recursos que rendeu a Kantorovich o prêmio Nobel de economia de 1975. A distância $W_p$ apareceu depois em vários contextos, e o nome ``Wasserstein'' vem de um trabalho de Vaserstein (1969) sobre campos de Markov, popularizado por Dobrushin (1970).
+
+\emph{Para estas notas.} A passagem de Monge a Kantorovich é a passagem dos difeomorfismos às aplicações mensuráveis e depois aos acoplamentos, isto é, o completamento da Subseção~\ref{ssec:lagrangiano}. A Proposição~\ref{prop:lagrangiano}(iii) diz que, sobre um espaço de probabilidade sem átomos, os dois pontos de vista dão a mesma distância. A falta de mapas entre um Dirac e uma medida difusa é o fenômeno que faz de $\delta_x$ um ponto singular, com cone tangente não linear.
+
+\subsection{Hidrodinâmica e grupos de difeomorfismos (1966--1991)}
+
+Arnold (1966) observou que as soluções da equação de Euler de um fluido incompressível e perfeito são as geodésicas do grupo $\Diff_\mu(M)$ com a métrica $L^2$, a mesma métrica da Seção 2 restrita ao subgrupo. Ele calculou a curvatura seccional desse grupo no toro, encontrou muitos planos de curvatura negativa e tirou daí uma explicação geométrica para a imprevisibilidade do tempo meteorológico. Ebin e Marsden (1970) tornaram o quadro rigoroso no cenário de Sobolev $H^s$, onde $\Diff_\mu^s$ é uma subvariedade, usando o argumento de Moser e a decomposição de Hodge. Shnirelman (1985) mostrou o lado patológico da métrica fraca: em dimensão três, $\Diff_\mu$ tem diâmetro $L^2$ finito e há pares de pontos sem geodésica minimizante.
+
+Foi nesse ambiente que Brenier, estudando versões relaxadas da equação de Euler (os ``escoamentos generalizados'', 1989), provou o teorema da fatoração polar (1987 e 1991). Seja $\Omega\subseteq\R^d$ um domínio limitado com a medida de Lebesgue normalizada $\mathbb P$. Toda aplicação $u\in L^2(\Omega;\R^d)$ tal que $u_*\mathbb P$ é absolutamente contínua se escreve de modo único como
+$$u=\nabla\psi\circ s,$$
+com $\psi$ convexa e $s\colon\Omega\to\Omega$ preservando $\mathbb P$. Além disso, $s$ é a projeção $L^2$ de $u$ sobre o conjunto das aplicações que preservam medida, e $\nabla\psi$ é o mapa ótimo de $\mathbb P$ para $u_*\mathbb P$. Esse é o teorema de Brenier, frequentemente enunciado só na segunda parte.
+
+\emph{Para estas notas.} A fatoração polar é a decomposição horizontal-vertical do levantamento lagrangiano, uma década antes de o formalismo de Otto existir. No levantamento sobre $(\Omega,\mathbb P)$, a identidade está na fibra de $\mathbb P$, e $u$ e $\nabla\psi$ estão na mesma fibra, a de $u_*\mathbb P$. O ponto $\nabla\psi$ é o ponto dessa fibra mais próximo da identidade, à distância $W_2(\mathbb P,u_*\mathbb P)$, e o segmento de $\mathrm{id}$ a $\nabla\psi$ é horizontal, porque $\nabla\psi-\mathrm{id}=\nabla(\psi-\tfrac12|x|^2)$ é um gradiente. É exatamente o que acontece numa submersão riemanniana: a distância de um ponto a uma fibra é realizada por uma geodésica horizontal. A componente $s$ é o deslocamento ao longo da fibra. A mesma estrutura reaparece na prova do Teorema 3.24 de Sturm, discutida na Seção~\ref{sec:formal}, como a fatoração $U_t=T_t\circ S_t$. A relação com Arnold também é visível: Arnold olha para a fibra $\Diff_\mu$ como variedade e estuda as suas geodésicas, enquanto Otto olha para a base.
+
+\subsection{O formalismo de Otto (1995--2001)}
+
+McCann (1995) estendeu o teorema de Brenier sem hipóteses de momento e, em 1997, introduziu a \emph{interpolação por deslocamento} e a \emph{convexidade por deslocamento}: certos funcionais que não são convexos ao longo de segmentos $(1-t)\mu_0+t\mu_1$ são convexos ao longo das curvas $((1-t)\mathrm{id}+tT)_*\mu_0$, com $T$ o mapa ótimo. Essas curvas são as geodésicas de $W_2$. Jordan, Kinderlehrer e Otto (1998) mostraram que a equação de Fokker--Planck é o fluxo gradiente da energia livre com respeito a $W_2$, por meio de um esquema de discretização no tempo que hoje leva o nome deles.
+
+Otto (2001), estudando a equação dos meios porosos, deu o passo decisivo: tratou $\Pinf$ como uma variedade riemanniana de dimensão infinita, com a métrica da Seção 3, e mostrou que muitas equações de evolução são fluxos gradientes nessa métrica. O formalismo permite calcular gradientes, hessianas e curvaturas por analogia com a geometria de dimensão finita, e é o que os livros de Villani chamam de \emph{cálculo de Otto}. Segundo Lott (2008), o argumento formal de Otto para a curvatura não negativa de $P(\R^n)$ é o de O'Neill. Benamou e Brenier (2000) deram a formulação dinâmica de $W_2$, que é a ponte entre a métrica de Otto e a distância (Proposição~\ref{prop:dotto}). Otto e Villani (2000) usaram o formalismo para adivinhar e depois provar a desigualdade HWI, que relaciona entropia, distância e informação de Fisher, e com ela uma nova prova de que a desigualdade de log-Sobolev implica a de Talagrand. Cordero-Erausquin, McCann e Schmuckenschläger (2001) provaram rigorosamente, em variedades, que curvatura de Ricci não negativa implica a convexidade por deslocamento da entropia, e McCann (2001) estendeu a fatoração polar a variedades riemannianas.
+
+\emph{Para estas notas.} Esse é o período em que as fórmulas das Seções 3 e 4 foram descobertas, todas formalmente. O Teorema~\ref{thm:otto} é o fundamento do cálculo de Otto, e a Seção 7 lista o que dele foi confirmado.
+
+\subsection{A teoria métrica rigorosa (2005--2013)}
+
+O livro de Ambrosio, Gigli e Savaré (2005) construiu a teoria dos fluxos gradientes em espaços métricos e a aplicou a $(P_2(\R^d),W_2)$. Ali estão o espaço tangente $\Tan_\mu$ como fecho dos gradientes (Subseção~\ref{ssec:infinitesimal}), a caracterização das curvas absolutamente contínuas pela equação de continuidade e a curvatura de Alexandrov não negativa de $P_2(\R^d)$ (Proposição~\ref{prop:alexandrov}). Von Renesse e Sturm (2005) mostraram que, numa variedade, $\mathrm{Ric}\geq K$ equivale à $K$-convexidade da entropia ao longo das geodésicas de $W_2$, e à contração $e^{-Kt}$ do fluxo do calor em $W_2$.
+
+Daí nasceu o filho mais bem-sucedido do cálculo de Otto: a curvatura de Ricci sintética. Sturm (2006) e Lott e Villani (2009) definiram, independentemente, cotas inferiores de Ricci para espaços métricos com medida, pela convexidade de funcionais de entropia em $P_2(X)$. Os dois trabalhos provam também que $P_2(X)$ tem curvatura de Alexandrov não negativa se e somente se $X$ tem. Essa teoria se desenvolveu depois nos espaços $\mathrm{RCD}$ (Ambrosio, Gigli e Savaré, 2014, e muitos outros), que hoje são uma área em si.
+
+Do lado riemanniano, Lott (2008) fez rigorosamente em $\Pinf$ as contas que Otto fazia formalmente: a conexão de Levi-Civita, a curvatura e as geodésicas, sem passar por $\Diff(M)$. É dessa base que partem os seus artigos. Gigli (2011) estudou a estrutura de $P_2(M)$ e caracterizou as medidas em que o espaço tangente é de Hilbert, e Gigli (2012) construiu um cálculo de segunda ordem em $P_2(M)$, com conexão e transporte paralelo ao longo de curvas regulares. Takatsu (2011) estudou a geometria das gaussianas (Subseção~\ref{ssec:gaussianas}). Khesin, Lenells, Misiołek e Preston (2013) trataram explicitamente a projeção $\Diff(M)\to\Pinf$ e mostraram que, trocando a métrica $L^2$ do espaço total por uma métrica do tipo $\dot H^1$, a base ganha a métrica de Fisher--Rao e fica isométrica a um pedaço de uma esfera de dimensão infinita. O texto de revisão de Khesin, Misiołek e Modin (2021) organiza a geometria de Arnold, a de Otto e a de Fisher--Rao como faces da mesma fibração. Por fim, o levantamento lagrangiano ganhou vida própria na teoria dos jogos de campo médio, nas aulas de P.-L. Lions no Collège de France, como ferramenta para derivar funções de medidas (ver as notas de Cardaliaguet).
+
+\emph{Para estas notas.} Esse é o período em que se separou o que vale em todo $P(M)$ (o que é métrico) do que vale só em $\Pinf$ (o que é riemanniano). As Seções 6 e 7 são, em boa parte, um resumo desse período.
+
+\subsection{A teoria de regularidade (1992--2011)}
+
+A pergunta ``quando o mapa ótimo entre densidades suaves é suave?'' tem uma história própria. Caffarelli (1992) respondeu em $\R^n$, para destinos convexos. Cordero-Erausquin (1999) tratou o toro plano. Ma, Trudinger e Wang (2005) encontraram, para custos gerais, uma condição de quarta ordem no custo que garante regularidade. Loeper (2009) mostrou que essa condição é também necessária, e que, para o custo $d^2/2$ numa variedade riemanniana, ela implica curvatura seccional não negativa. Em particular, se alguma curvatura seccional é negativa, existem densidades suaves e positivas com mapa ótimo descontínuo. Loeper (2011) provou a regularidade na esfera redonda.
+
+\emph{Para estas notas.} A teoria de regularidade decide quando as geodésicas de $W_2$ entre pontos de $\Pinf$ são projeções de geodésicas de $\Diff(M)$, isto é, quando $\Pinf$ se comporta como um estrato convexo (Seção 7). No toro plano, que é o caso do seu problema em aberto, a resposta é favorável.
+
+\subsection{O estado da arte}
+
+O preprint de Sturm (2026) define a curvatura seccional de espaços de Wasserstein (e de Hellinger--Kantorovich) usando só a distância, decompõe-na em parte levantada e parte torcida e mostra que, nas densidades suaves de $\R^n$, ela coincide com a fórmula de O'Neill e Otto. É o primeiro passo para fazer, no nível da curvatura seccional, o que Sturm, Lott e Villani fizeram para a curvatura de Ricci: trocar uma fórmula riemanniana formal por uma definição métrica que faz sentido em todo o espaço. Os seus trabalhos se situam nesse ponto. A reescrita intrínseca das contas de Lott, o artigo do círculo e o dos grupos compactos tratam o lado riemanniano em $\Pinf$, e o problema do toro é a pergunta de se o lado métrico de Sturm reproduz esse lado riemanniano quando o vertical tem parte harmônica.
+
+Para fechar, eis algumas perguntas que estas notas sugerem. Elas são perguntas, não um levantamento da literatura, e vale verificar o que já se sabe sobre cada uma antes de investir nelas.
+\begin{itemize}
+\item Como se comporta a curvatura seccional métrica de Sturm nos estratos singulares, por exemplo nas medidas empíricas com colisão (Subseção~\ref{ssec:empiricas}) ou nas gaussianas degeneradas (Subseção~\ref{ssec:gaussianas}), onde os modelos de dimensão finita permitem contas explícitas?
+\item Existe uma teoria de ``estratificação por tipo de órbita'' para $P(M)$ que contenha os exemplos das Subseções~\ref{ssec:empiricas} e~\ref{ssec:gaussianas}, apesar de o estrato regular ter interior vazio?
+\item Que análogos do lema de Kleiner valem em $P(M)$? A Seção 7 mostra que $\Pac$ é convexo no sentido de que as geodésicas que saem de uma medida absolutamente contínua permanecem absolutamente contínuas. O que acontece com as medidas que têm exatamente $k$ átomos, ou com as concentradas em subvariedades de dimensão fixa?
+\end{itemize}
 
 \section*{Conclusão}
 
-O resultado destas notas é uma mudança de ponto de vista. As fórmulas do cálculo de Otto deixam de ser contas e passam a ser os quatro fatos de O'Neill aplicados a uma única submersão: a conexão é a do espaço total projetada, $T$ é o tensor $A$, o termo $3\norm{T}^2$ é o termo de O'Neill e as geodésicas são projeções de movimentos partícula por partícula. Como o espaço total tem a geometria de $M$ ponto a ponto, toda a curvatura nova vem do espaço vertical, e a estrutura desse espaço (uma parte topológica de dimensão $b_1$ e uma parte coexata local) explica por que o círculo não é plano e por que os seus resultados se organizam em parte harmônica e parte coexata. A próxima leitura, o texto expositivo e o artigo de Sturm, mostra como esse quadro aparece quando se parte só da distância.
+O resultado destas notas é uma mudança de ponto de vista. As fórmulas do cálculo de Otto deixam de ser contas e passam a ser os quatro fatos de O'Neill aplicados a uma única submersão: a conexão é a do espaço total projetada, $T$ é o tensor $A$, o termo $3\norm{T}^2$ é o termo de O'Neill e as geodésicas são projeções de movimentos partícula por partícula. Como o espaço total tem a geometria de $M$ ponto a ponto, toda a curvatura nova vem do espaço vertical, e a estrutura desse espaço (uma parte topológica de dimensão $b_1$ e uma parte coexata local) explica por que o círculo não é plano e por que os seus resultados se organizam em parte harmônica e parte coexata.
+
+A segunda metade das notas delimitou o alcance desse quadro. A submersão enxerga exatamente $\Pinf$, uma única órbita de $\Diff(M)$ em $P(M)$, e a enxerga com a topologia $C^\infty$. Na topologia de $W_2$, que é a da distância de Otto, $\Pinf$ é denso, sem interior e com completamento $P(M)$. Completando a submersão, trocando a medida de referência ou restringindo o espaço total, obtêm-se três quadros rigorosos fora de $\Pinf$: o levantamento lagrangiano, em que $W_2$ é a métrica quociente de um espaço de aplicações e a curvatura de Alexandrov não negativa vira o argumento de O'Neill, as medidas empíricas, que são o orbifold $M^n/S_n$, e as gaussianas, que são o cone $M_n(\R)/O(n)$, estratificado pelo posto. Em todos eles, os pontos singulares aparecem como órbitas com estabilizador grande, e a estrutura linear da Seção 3 descreve só uma parte do cone tangente. A conclusão é que a submersão dá a geometria riemanniana de Wasserstein onde ela existe, e a teoria métrica, de Ambrosio, Gigli e Savaré a Sturm, diz em que generalidade essa geometria vale. A próxima leitura, o texto expositivo e o artigo de Sturm, mostra como esse quadro aparece quando se parte só da distância.
 
 \section*{Exercícios}
 
@@ -397,17 +722,89 @@ Em $\T^n$ com a medida uniforme, mostre que a fibra $\Diff_{\mu_0}(\T^n)$ conté
 Seja $G$ um grupo de Lie compacto agindo isometricamente em $M$. Então $G$ age em $\Diff(M)$ pela esquerda e em $\Pinf$ por push-forward, e $\pi$ é equivariante. Como a submersão de Otto interage com o quociente $M\to M/G$ que você estuda no artigo das ações isométricas? Há dois tensores $A$ em jogo: o de Otto e o de $M\to M/G$.
 \end{exercise}
 
+\begin{exercise}
+Complete o esboço da Proposição~\ref{prop:dotto}. Em particular, verifique que a convolução no tempo de uma solução $(\rho_t,m_t)$ da equação de continuidade ainda é uma solução, e que a energia $\int_0^1\!\int|m_t|^2/\rho_t$ não cresce, usando a convexidade conjunta de $(\rho,m)\mapsto|m|^2/\rho$.
+\end{exercise}
+
+\begin{exercise}
+Mostre que o conjunto $\Pac$ das medidas absolutamente contínuas é denso e tem interior vazio em $(P(M),W_2)$, e que as medidas com uma quantidade finita de átomos também formam um conjunto denso.
+\end{exercise}
+
+\begin{exercise}\label{ex:dobradora}
+Em $\Omega=[0,1)$ com Lebesgue, seja $Y(\omega)=2\omega\bmod1$. Construa bijeções $\sigma_k$ que preservam a medida, afins por partes em intervalos diádicos, com $\norm{\sigma_k-Y}_{L^2}\leq2^{-k+1}$. Conclua que $Y$ está no fecho da órbita da identidade, embora não esteja na órbita.
+\end{exercise}
+
+\begin{exercise}
+Na fatoração polar $u=\nabla\psi\circ s$ de Brenier, mostre que $\norm{u-s}=\norm{\nabla\psi-\mathrm{id}}=W_2(\mathbb P,u_*\mathbb P)$. Interprete as duas igualdades na linguagem de submersões: distância de um ponto a uma fibra.
+\end{exercise}
+
+\begin{exercise}\label{ex:quadrado}
+Em $\R^2$, sejam $\mu=\tfrac12(\delta_{(0,0)}+\delta_{(1,1)})$ e $\nu=\tfrac12(\delta_{(1,0)}+\delta_{(0,1)})$. Mostre que os dois acoplamentos por permutação têm o mesmo custo, que todo acoplamento é ótimo e que a geodésica induzida pelo acoplamento $\tfrac14\sum_{i,j}\delta_{(x_i,y_j)}$ sai de $E_2(\R^2)$ para $0<t<1$.
+\end{exercise}
+
+\begin{exercise}
+Para $n=1$, mostre que $W_2\big(N(0,a^2),N(0,b^2)\big)=|a-b|$ para $a,b\geq0$, e que portanto a família das gaussianas centradas em $\R$ é isométrica à semirreta $[0,\infty)$. Compare com a planura de $P(\R)$ da Seção 5.
+\end{exercise}
+
+\begin{exercise}\label{ex:gauss-curv}
+Em $\mu=N(0,I_2)$, tome $f(y)=\tfrac12y_1^2$ e $g(y)=y_1y_2$. Use o Teorema~\ref{thm:curvatura} para mostrar que a curvatura seccional de Otto do plano gerado por $V_f$ e $V_g$ é $3/4$. Sugestão: $\nabla^2g(\nabla f)$ é o campo linear $y\mapsto(0,y_1)$, a sua projeção sobre os gradientes é $y\mapsto\tfrac12(y_2,y_1)$ e o Gram vale $2$.
+\end{exercise}
+
+\begin{exercise}
+Mostre que a homotetia $D_\lambda(x)=\lambda x$ satisfaz $W_2\big((D_\lambda)_*\mu,(D_\lambda)_*\nu\big)=\lambda W_2(\mu,\nu)$ em $P_2(\R^d)$. Deduza que $P_2(\R^d)$ é um cone de vértice $\delta_0$ e que o seu cone tangente em $\delta_0$ é ele mesmo.
+\end{exercise}
+
+\begin{exercise}[para pensar]
+O lema de Kleiner diz que, num quociente $N/G$, o interior de uma geodésica minimizante tem isotropia constante. Formule um análogo para $P(M)$ usando o número de átomos como ``tipo de órbita'' e decida se ele vale. Que papel faz a não unicidade dos acoplamentos ótimos do Exercício~\ref{ex:quadrado}?
+\end{exercise}
+
 \section*{Referências}
 
+As referências estão em ordem alfabética. O comentário depois de cada uma diz onde ela entra nestas notas.
+
 \begin{itemize}
-\item A. L. Besse, \emph{Einstein Manifolds}, Springer, 1987, Capítulo 9 (submersões riemannianas e O'Neill).
-\item F. Otto, The geometry of dissipative evolution equations: the porous medium equation, \emph{Comm. PDE} 26 (2001). A origem da métrica e do argumento formal.
-\item J. Lott, Some geometric calculations on Wasserstein space, \emph{Comm. Math. Phys.} 277 (2008). Conexão e curvatura rigorosas em $\Pinf$.
-\item B. Khesin, J. Lenells, G. Misiołek, S. C. Preston, Geometry of diffeomorphism groups, complete integrability and geometric statistics, \emph{GAFA} 23 (2013). A submersão de $\Diff$ sobre o espaço de densidades, tratada explicitamente.
-\item V. Arnold, B. Khesin, \emph{Topological Methods in Hydrodynamics}, Springer. O grupo $\Diff_\mu$ e a métrica de Arnold.
+\item L. Ambrosio, N. Gigli, G. Savaré, \emph{Gradient Flows in Metric Spaces and in the Space of Probability Measures}, Birkhäuser, 2005 (2.\,ed. 2008). Espaço tangente $\Tan_\mu$, curvas absolutamente contínuas, curvatura de Alexandrov de $P_2(\R^d)$ (Subseções~\ref{ssec:lagrangiano} e~\ref{ssec:infinitesimal}).
+\item L. Ambrosio, N. Gigli, G. Savaré, Metric measure spaces with Riemannian Ricci curvature bounded from below, \emph{Duke Math. J.} 163 (2014). Os espaços $\mathrm{RCD}$.
+\item V. Arnold, Sur la géométrie différentielle des groupes de Lie de dimension infinie et ses applications à l'hydrodynamique des fluides parfaits, \emph{Ann. Inst. Fourier} 16 (1966). Euler como geodésicas de $\Diff_\mu$.
+\item V. Arnold, B. Khesin, \emph{Topological Methods in Hydrodynamics}, Springer, 1998. O grupo $\Diff_\mu$ e a métrica de Arnold.
+\item J.-D. Benamou, Y. Brenier, A computational fluid mechanics solution to the Monge--Kantorovich mass transfer problem, \emph{Numer. Math.} 84 (2000). A formulação dinâmica usada na Proposição~\ref{prop:dotto}.
+\item A. L. Besse, \emph{Einstein Manifolds}, Springer, 1987, Capítulo 9. Submersões riemannianas e O'Neill.
+\item R. Bhatia, T. Jain, Y. Lim, On the Bures--Wasserstein distance between positive definite matrices, \emph{Expo. Math.} 37 (2019). O modelo gaussiano.
+\item Y. Brenier, Décomposition polaire et réarrangement monotone des champs de vecteurs, \emph{C. R. Acad. Sci. Paris} 305 (1987), e Polar factorization and monotone rearrangement of vector-valued functions, \emph{Comm. Pure Appl. Math.} 44 (1991). A fatoração polar.
+\item Y. Brenier, The least action principle and the related concept of generalized flows for incompressible perfect fluids, \emph{J. Amer. Math. Soc.} 2 (1989). Escoamentos generalizados.
+\item Y. Brenier, W. Gangbo, $L^p$ approximation of maps by diffeomorphisms, \emph{Calc. Var. PDE} 16 (2003). Densidade dos difeomorfismos (Subseção~\ref{ssec:topologias}).
+\item L. Caffarelli, The regularity of mappings with a convex potential, \emph{J. Amer. Math. Soc.} 5 (1992).
+\item P. Cardaliaguet, Notes on mean field games (a partir das aulas de P.-L. Lions no Collège de France), 2010, revisadas em 2013. O levantamento de Lions e o lema dos fechos de órbitas.
+\item D. Cordero-Erausquin, Sur le transport de mesures périodiques, \emph{C. R. Acad. Sci. Paris} 329 (1999). O toro plano.
+\item D. Cordero-Erausquin, R. McCann, M. Schmuckenschläger, A Riemannian interpolation inequality à la Borell, Brascamp and Lieb, \emph{Invent. Math.} 146 (2001).
+\item R. Dobrushin, Prescribing a system of random variables by conditional distributions, \emph{Theory Probab. Appl.} 15 (1970).
 \item D. Ebin, J. Marsden, Groups of diffeomorphisms and the motion of an incompressible fluid, \emph{Ann. of Math.} 92 (1970). O cenário $H^s$.
-\item N. Gigli, Second order analysis on $(P_2(M),W_2)$, \emph{Mem. AMS} 216 (2012).
-\item K.-T. Sturm, Sectional curvature for Kantorovich--Wasserstein and Hellinger--Kantorovich geometries, arXiv:2606.14318.
+\item N. Gigli, On the inverse implication of Brenier--McCann theorems and the structure of $(P_2(M),W_2)$, \emph{Methods Appl. Anal.} 18 (2011). Quando o espaço tangente é de Hilbert.
+\item N. Gigli, Second order analysis on $(P_2(M),W_2)$, \emph{Mem. Amer. Math. Soc.} 216 (2012).
+\item R. Hamilton, The inverse function theorem of Nash and Moser, \emph{Bull. Amer. Math. Soc.} 7 (1982). O cenário de Fréchet.
+\item R. Jordan, D. Kinderlehrer, F. Otto, The variational formulation of the Fokker--Planck equation, \emph{SIAM J. Math. Anal.} 29 (1998).
+\item L. Kantorovich, On the translocation of masses, \emph{Dokl. Akad. Nauk SSSR} 37 (1942).
+\item B. Khesin, J. Lenells, G. Misiołek, S. C. Preston, Geometry of diffeomorphism groups, complete integrability and geometric statistics, \emph{Geom. Funct. Anal.} 23 (2013). A projeção de $\Diff$ sobre as densidades, tratada explicitamente.
+\item B. Khesin, G. Misiołek, K. Modin, Geometric hydrodynamics and infinite-dimensional Newton's equations, \emph{Bull. Amer. Math. Soc.} 58 (2021). Arnold, Otto e Fisher--Rao numa mesma fibração.
+\item G. Loeper, On the regularity of solutions of optimal transportation problems, \emph{Acta Math.} 202 (2009).
+\item G. Loeper, Regularity of optimal maps on the sphere: the quadratic cost and the reflector antenna, \emph{Arch. Ration. Mech. Anal.} 199 (2011).
+\item J. Lott, Some geometric calculations on Wasserstein space, \emph{Comm. Math. Phys.} 277 (2008). Conexão e curvatura rigorosas em $\Pinf$.
+\item J. Lott, C. Villani, Ricci curvature for metric-measure spaces via optimal transport, \emph{Ann. of Math.} 169 (2009).
+\item X.-N. Ma, N. Trudinger, X.-J. Wang, Regularity of potential functions of the optimal transportation problem, \emph{Arch. Ration. Mech. Anal.} 177 (2005).
+\item R. McCann, Existence and uniqueness of monotone measure-preserving maps, \emph{Duke Math. J.} 80 (1995).
+\item R. McCann, A convexity principle for interacting gases, \emph{Adv. Math.} 128 (1997). Interpolação e convexidade por deslocamento.
+\item R. McCann, Polar factorization of maps on Riemannian manifolds, \emph{Geom. Funct. Anal.} 11 (2001).
+\item P. Michor, D. Mumford, Vanishing geodesic distance on spaces of submanifolds and diffeomorphisms, \emph{Doc. Math.} 10 (2005).
+\item G. Monge, Mémoire sur la théorie des déblais et des remblais, \emph{Histoire de l'Académie Royale des Sciences de Paris}, 1781.
+\item F. Otto, The geometry of dissipative evolution equations: the porous medium equation, \emph{Comm. PDE} 26 (2001). A origem da métrica e do argumento formal.
+\item F. Otto, C. Villani, Generalization of an inequality by Talagrand and links with the logarithmic Sobolev inequality, \emph{J. Funct. Anal.} 173 (2000).
+\item M.-K. von Renesse, K.-T. Sturm, Transport inequalities, gradient estimates, entropy and Ricci curvature, \emph{Comm. Pure Appl. Math.} 58 (2005).
+\item A. Shnirelman, On the geometry of the group of diffeomorphisms and the dynamics of an ideal incompressible fluid, \emph{Math. USSR Sb.} 56 (1987), original russo de 1985.
+\item K.-T. Sturm, On the geometry of metric measure spaces I e II, \emph{Acta Math.} 196 (2006).
+\item K.-T. Sturm, Sectional curvature for Kantorovich--Wasserstein and Hellinger--Kantorovich geometries, arXiv:2606.14318 (2026).
+\item A. Takatsu, Wasserstein geometry of Gaussian measures, \emph{Osaka J. Math.} 48 (2011).
+\item L. Vaserstein, Markov processes over denumerable products of spaces describing large systems of automata, \emph{Problems Inform. Transmission} 5 (1969).
+\item C. Villani, \emph{Topics in Optimal Transportation}, AMS, 2003, e \emph{Optimal Transport, Old and New}, Springer, 2009. Referências gerais. O Teorema 6.9 e o Teorema 8.7 do segundo são citados acima.
 \end{itemize}
 
 \end{document}
